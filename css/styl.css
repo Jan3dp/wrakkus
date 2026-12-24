@@ -1,0 +1,147 @@
+/* Voorkoms: ’n seekaart. Land is sandgeel, vlak water ligblou, en die merke is kaartpers. */
+@font-face { font-family: Rokkitt; src: url(rokkitt.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --papier: #fbf8ee; --land: #f1dca0; --see: #1b5f7a; --nag: #0f3448; --ink: #1d2b33;
+  --pers: #a3195b; --wrak: #6b4a35; --lyn: #b9c6c4; --warm: #d9482b; --lou: #f0b23c; --koud: #4b86b8;
+  color-scheme: light; font: 112.5%/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  color: var(--ink); background: var(--papier); -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2, h3, .kaartkop, .eindkop { font-family: Rokkitt, Rockwell, Georgia, serif; line-height: 1.1; text-wrap: balance; }
+p { text-wrap: pretty; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+a { color: var(--pers); }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 4px solid var(--pers); outline-offset: 2px; }
+.klein { font-size: .85rem; color: #4a5a62; }
+
+/* Die blad */
+#blad { max-width: 60rem; margin: 0 auto; padding: 0 1rem 3rem; }
+.balk { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; padding: .5rem 0; }
+.terug { flex: 1 0 100%; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.terug::before { content: ""; width: .6rem; height: .6rem; margin-right: .5rem; border: solid; border-width: 0 0 3px 3px; transform: rotate(45deg); }
+.taalry { flex: 1; display: flex; flex-wrap: wrap; column-gap: .1rem; margin-left: -.55rem; }
+.taalry button { min-height: 44px; padding: 0 .55rem; border: 0; background: none; font-size: .95rem; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--lyn); }
+.taalry button[aria-pressed="true"] { font-weight: 700; text-decoration: underline 3px var(--pers); }
+.klankknop { align-self: start; min-height: 44px; padding: 0 .8rem; border: 2px solid var(--nag); background: none; font-weight: 600; font-size: .95rem; }
+.klankknop[aria-pressed="false"] { text-decoration: line-through; opacity: .7; }
+h1 { font-size: clamp(2.5rem, 11vw, 4.6rem); font-weight: 800; overflow-wrap: anywhere; }
+h2 { font-size: 2rem; font-weight: 700; }
+section { margin-top: 2.8rem; }
+.kop { margin: .8rem 0 1.3rem; }
+.onder { font-size: 1.25rem; max-width: 34rem; margin-top: .4rem; }
+.proef { max-width: 34rem; margin-top: .6rem; }
+.nota { max-width: 34rem; margin-top: .7rem; padding: .5rem .8rem; background: var(--land); font-size: .95rem; }
+.skepe { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: 1.8rem 1.3rem; margin-top: 1rem; }
+.skepe a { display: block; color: inherit; text-decoration: none; }
+.skipprent { position: relative; display: block; }
+.skepe a:hover .skipkop, .volgende:hover .skipkop { text-decoration: underline 3px var(--pers); }
+.merk { position: absolute; right: .5rem; bottom: .5rem; padding: .1rem .7rem; background: var(--land); font-weight: 700; font-size: .95rem; }
+.skipkop { display: block; margin-top: .5rem; font: 700 1.5rem/1.1 Rokkitt, Rockwell, Georgia, serif; }
+.skipnaam { display: block; margin-top: .1rem; color: #40535c; }
+.oor { max-width: 38rem; padding-top: 1.2rem; border-top: 2px solid var(--lyn); }
+.oor p { margin-top: .6rem; }
+
+/* ’n Wrak se eie bladsy */
+.groottoneel { width: calc(100% + 2rem); max-width: none; margin: 0 -1rem; aspect-ratio: 8 / 5; max-height: 62vh; object-fit: cover; object-position: 50% 65%; }
+.storie { margin: 0 0 2.6rem; max-width: 36rem; font-size: 1.25rem; }
+.storie p + p { margin-top: .9rem; }
+.feite { max-width: 38rem; margin-top: .6rem; }
+.feite li { padding: .8rem 0; border-top: 1px solid var(--lyn); }
+.bron { font-size: .88rem; color: #40535c; margin-top: .15rem; }
+.volgende { display: grid; grid-template-columns: minmax(8rem, 15rem) 1fr; gap: 1.1rem; align-items: center; margin-top: 2.8rem; color: inherit; text-decoration: none; }
+
+/* Knoppies en die speelkaart */
+.groot { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 56px; padding: .4rem 1.6rem; border: 3px solid var(--pers); background: var(--pers); color: #fff; font-size: 1.15rem; font-weight: 700; }
+.groot.lig { background: none; color: var(--pers); }
+.knopry { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .3rem; }
+.skakel { min-height: 44px; border: 0; background: none; color: var(--pers); font-weight: 600; text-decoration: underline; }
+.skakel:empty { display: none; }
+.teken { display: inline-flex; } .teken svg { width: 1.6rem; fill: currentColor; }
+.spelkaart { display: grid; background: var(--nag); color: #fff; }
+.spelkaart > img { width: 100%; aspect-ratio: 9 / 7; max-height: 68vh; object-fit: cover; object-position: 60% 75%; }
+.kaartsê { display: grid; justify-items: start; align-content: center; gap: .3rem; padding: 1.1rem 1.2rem 1.4rem; font-size: 1.15rem; }
+.kaartkop { font-size: 2rem; font-weight: 700; }
+.beginspel { margin-top: .7rem; }
+@media (min-width: 760px) { .spelkaart { grid-template-columns: 1.7fr 1fr; } .kaartsê { padding: 1.6rem; } }
+
+/* Die speletjie oor die hele skerm */
+html.speloop { overflow: hidden; }
+.volspel { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--papier); color: var(--ink); }
+.volspel[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.volspel > header { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: max(.2rem, env(safe-area-inset-top)) .7rem .2rem 1rem; }
+.volspel > header .kaartkop { font-size: 1.5rem; }
+.maaktoe { flex: none; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; background: none; }
+.maaktoe svg { width: 2.1rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.volplek { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.terugstorie { justify-self: center; margin: .5rem 0 max(.6rem, env(safe-area-inset-bottom)); background: none; color: var(--pers); }
+.volspel:has(.spelklaar[hidden]) > .terugstorie { display: none; } /* net as ’n vlak klaar is; anders neem dit plek van die bord af */
+.speelveld { display: grid; justify-items: center; gap: .55rem; padding: 0 .7rem 1rem; text-align: center; }
+.vlakke { display: flex; width: min(100%, 30rem); }
+.pil { flex: 1; min-width: 0; min-height: 52px; padding: .2rem; border: 2px solid var(--nag); background: none; line-height: 1.2; }
+.pil + .pil { border-left: 0; }
+.pil b, .pil small { display: block; }
+.pil[aria-pressed="true"] { background: var(--nag); color: #fff; }
+.hoe { max-width: 32rem; font-size: 1rem; }
+.leer .hoe { min-height: 4.2em; display: grid; place-content: center; font-size: 1.25rem; line-height: 1.35; font-weight: 700; }
+.leer .spelsê { display: none; }
+.bord { position: relative; display: grid; width: min(100%, 34rem, max(17rem, calc(100dvh - 22rem))); aspect-ratio: 1; border: 3px solid var(--nag); background: #ecd9a6; }
+.leer .bord { width: min(100%, 26rem, max(16rem, calc(100dvh - 20rem))); }
+.blok { min-width: 0; min-height: 0; padding: 0; border: 1px solid rgb(255 255 255 / .55); background: url(../beelde/water.svg) var(--px) var(--py) / calc(var(--n) * 100%); font: 700 1.35rem/1 Rokkitt, Rockwell, serif; color: var(--ink); }
+.blok:not(.oop):hover { filter: brightness(1.12); }
+.blok:focus-visible { z-index: 3; outline-color: #fff; box-shadow: 0 0 0 7px var(--pers); }
+.blok.oop { border-color: #cdb272; background-image: url(../beelde/sand.svg); cursor: default; }
+.blok.oop::after { content: ""; display: block; margin: auto; border-radius: 50%; }
+.blok.raak::after { width: 62%; height: 46%; border-radius: 30% 50% 40% 20%; background: var(--wrak); border: 3px solid #3a2618; transform: rotate(-12deg); }
+.blok.ver1::after { width: 68%; aspect-ratio: 1; background: var(--warm); }
+.blok.ver2::after { width: 46%; aspect-ratio: 1; background: var(--lou); border: 2px solid #8d5f0c; }
+.blok.ver3::after { width: 24%; aspect-ratio: 1; background: #2467a0; }
+.blok.teiken { z-index: 2; box-shadow: 0 0 0 5px #ffe58a; }
+.leer .blok:not(.teiken):not(.oop) { filter: brightness(.8); }
+.rand { display: grid; place-items: center; font: 700 1.25rem/1 Rokkitt, Rockwell, serif; background: var(--nag); color: #fff; }
+.rand.vol { color: #8fb0be; font-weight: 400; }
+.wrakvorm { z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.wrakvorm .romp { fill: var(--wrak); stroke: #3a2618; stroke-width: 4; } .wrakvorm .rib { stroke: #4a3122; stroke-width: 4; }
+.wrakvorm .gat { fill: #20140d; } .wrakvorm .ketel { fill: #c08a3e; stroke: #3a2618; stroke-width: 3; } .wrakvorm .mas { stroke: #3a2618; stroke-width: 8; stroke-linecap: round; fill: none; }
+.spelsê { min-height: 1.5em; font-size: 1.2rem; font-weight: 700; }
+.spelklaar { display: grid; justify-items: center; gap: .5rem; }
+.eindkop { font-size: 1.8rem; font-weight: 700; }
+.vel { position: fixed; inset: auto 0 0; z-index: 9; max-height: 82dvh; overflow-y: auto; display: grid; grid-template-columns: minmax(12rem, 22rem) minmax(0, 30rem); justify-content: center; align-items: center; gap: 1.4rem; padding: 0 1rem max(1rem, env(safe-area-inset-bottom)) 0; background: var(--papier); border-top: 5px solid var(--pers); }
+.vel img { width: 100%; max-height: 78dvh; object-fit: cover; }
+.velteks { display: grid; justify-items: start; gap: .4rem; padding: .8rem 0; }
+.etiket { font-weight: 700; color: #40535c; }
+
+/* Die duik */
+.duikveld { position: relative; overflow: hidden; width: min(100%, 56rem, max(18rem, calc((100dvh - 15rem) * 4 / 3))); touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.duikveld > img { width: 100%; }
+.donker { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--x) var(--y), transparent 0 9%, rgb(4 18 28 / .5) 17%, rgb(4 18 28 / .95) 27%); transition: opacity 1.2s; }
+.duikveld.lig .donker { opacity: 0; }
+.ding { position: absolute; width: max(13%, 50px); aspect-ratio: 1; padding: 0; border: 0; background: none; transform: translate(-50%, -50%); cursor: inherit; z-index: 0; }
+.donker { z-index: 1; }
+.ding.gevind { z-index: 2; filter: drop-shadow(0 0 6px #ffe58a); }
+.ding.gloei { z-index: 2; }
+.ding.gloei img { opacity: .5; }
+.ding:focus-visible { z-index: 2; outline-color: #ffe58a; }
+.duikwat { min-height: 6.2rem; max-width: 34rem; }
+.vonds { font-size: 1.2rem; font-weight: 600; }
+
+@media (max-width: 560px) { .vel { grid-template-columns: 1fr; gap: 0; padding: 0 0 max(.6rem, env(safe-area-inset-bottom)); } .vel img { max-height: 30dvh; object-fit: cover; object-position: 50% 70%; } .velteks { padding: .8rem 1rem .4rem; } .volgende { grid-template-columns: 8rem 1fr; } }
+@media (max-width: 480px) { .taalry button { padding: 0 .4rem; font-size: .9rem; } .taalry { margin-left: -.4rem; } }
+@media (max-height: 440px) { .velteks h2 { font-size: 1.5rem; } .vel .groot { min-height: 46px; padding: .2rem 1rem; font-size: 1rem; } }
+@media (max-width: 380px) { .blok, .rand { font-size: 1.1rem; } .pil { font-size: .95rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .blok.pieng { animation: pieng .7s ease-out; }
+  .blok.teiken { animation: teiken 1s ease-in-out infinite alternate; }
+  .wrakvorm.nuut { animation: opkom .6s ease-out; }
+  .ding.gloei img { animation: gloei 1.4s ease-in-out infinite alternate; }
+  .vel { animation: op .35s .5s ease-out backwards; }
+}
+@keyframes pieng { from { box-shadow: 0 0 0 0 #fff; z-index: 2; } to { box-shadow: 0 0 0 2.6rem transparent; z-index: 2; } }
+@keyframes teiken { from { box-shadow: 0 0 0 2px #ffe58a; } to { box-shadow: 0 0 0 9px #ffe58a; filter: brightness(1.3); } }
+@keyframes opkom { from { opacity: 0; } }
+@keyframes gloei { from { opacity: .05; } to { opacity: .55; } }
+@keyframes op { from { transform: translateY(100%); } }

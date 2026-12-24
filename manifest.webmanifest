@@ -1,0 +1,10 @@
+{
+  "id": "/wrakkus/", "name": "Wreck Coast / Wrakkus", "short_name": "Wreck Coast",
+  "description": "Trial site: find the shipwrecks of the coast around Cape St Francis.",
+  "start_url": "./index.html", "scope": "./", "display": "standalone",
+  "background_color": "#fbf8ee", "theme_color": "#fbf8ee",
+  "icons": [
+    { "src": "ikoon/ikoon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "ikoon/ikoon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

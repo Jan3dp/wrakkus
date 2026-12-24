@@ -1,0 +1,42 @@
+# Wreck Coast / Wrakkus (proef 0.2)
+
+’n Proefwebwerf oor skeepswrakke om Kaap St Francis, in Engels, Afrikaans, isiXhosa, Duits en Nederlands. Dit is **nie** ’n amptelike museumwebwerf nie. Die feite moet nog deur kenners nagegaan word.
+
+Gewone statiese werf: geen bediener, rekening of analitika nie. Kyk plaaslik met `python -m http.server 8000` in hierdie vouer, en maak `http://localhost:8000/` oop.
+
+## Aanlyn sit
+
+Die lêers in hierdie vouer is die webwerf self. Maak ’n repo met die naam `wrakkus`, stoot dit, en kies by Settings > Pages die tak `main` en die vouer `/ (root)`. Verander die repo se naam? Verander dan ook `id` in `manifest.webmanifest`.
+
+## Tale
+
+- Elke taal is een lêer: `taal/<kode>.json`. ’n Nuwe taal: kopieer `taal/en.json`, vertaal dit, sit die kode in `inhoud/tale.json` en die lêer in `LÊERS` in `sw.js`.
+- `_nota` is die boodskap dat ’n vertaling nog nagegaan moet word. Maak dit leeg (`""`) as ’n moedertaalspreker klaar gekyk het.
+- **Nog na te gaan:** isiXhosa (die belangrikste), Duits en Nederlands. Al drie is masjienvertalings.
+
+## QR-kodes
+
+- Een wrak: `…/wrakkus/#osprey`. Met ’n taal: `…/wrakkus/?taal=xh#osprey`. Los die taal liewer uit, dan kies die foon self.
+- Die wrakke: `osprey`, `cape-recife`, `lady-head`, `lyngenfjord`, `eliza-alice`, `suffolk`.
+
+## Waar is wat
+
+- `inhoud/wrakke.json`: die wrakke, die bronne by elke feit en die dinge op die duik. Die woorde self is in `taal/`; elke lys daar het dieselfde volgorde.
+- `js/reels.js`: die reëls van die soektog. `js/sonar.js`: die soektog op die skerm. `js/duik.js`: die duik. `js/tuis.js`: die bladsye.
+- `js/volspel.js`: die volskermraam, oorgeneem uit Ons Helde v11.11.
+- `beelde/`: ons eie tekeninge. Vir ’n geskilderde prent: verander die lêernaam in `js/tuis.js` en `js/sonar.js`.
+- Verander jy lêers, verhoog `WEERGAWE` in `sw.js`.
+
+## Vaste reëls
+
+- ’n Wrak kom net in as minstens twee bronne dit noem, en elke feit wys sy bron. Verskil bronne, sê ons so.
+- Die speelbord is nie ’n kaart nie. Moenie duikplekke of koördinate wys nie.
+- Net regte opnames as klank.
+- Alles wat in die blaaier gestoor word, begin met `skeepswrakke:`, want Ons Helde is op dieselfde adres.
+- Geen foto’s met mense, nommerplate of ander private besonderhede in hierdie repo nie.
+
+## Lisensies
+
+- Font: Rokkitt, SIL Open Font License 1.1 (`css/rokkitt-LISENSIE.txt`).
+- `plas1-2`, `kraak1`: [CC0 Public Domain Sounds](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds), via Robj1925/free-sfx-library, CC0 1.0.
+- `brander1`: [Moodist](https://github.com/remvze/moodist), volgens Moodist Pixabay Content License of CC0.

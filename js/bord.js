@@ -112,8 +112,9 @@ export function bord({ T, wrak, bronne }) {
     st = st.map((s) => [r(), s]).sort((a, b) => a[0] - b[0]).map((a) => a[1]);
     const prent = vorm("g", { id: "bordprent" }, vorm("circle", { cx: C, cy: C, r: R - 1, fill: "#eef3f1" }), vorm("image", { href: "beelde/porselein.webp", x: C - R, y: C - R, width: 2 * R, height: 2 * R }));
     const defs = vorm("defs", {}, prent);
-    plan = { weg, sand: vorm("rect", { class: "sand", width: 5000, height: 5000 }), see: vorm("path", { class: "gety", d: `M-3000 0${"q25 -14 50 0t50 0".repeat(60)}V4000H-3000Z` }), vas: vorm("g"), los: vorm("g"), gekies: null, draaier: vorm("g", { class: "draaier", "aria-hidden": "true" }, vorm("circle", { r: 21 })) };
-    plan.draaier.insertAdjacentHTML("beforeend", `<g transform="translate(-14 -14) scale(1.17)">${ikoon("draai").querySelector("svg").innerHTML}</g>`);
+    plan = { weg, sand: vorm("rect", { class: "sand", width: 5000, height: 5000 }), see: vorm("path", { class: "gety", d: `M-3000 0${"q25 -14 50 0t50 0".repeat(60)}V4000H-3000Z` }), vas: vorm("g"), los: vorm("g"), gekies: null, draaier: vorm("g", { class: "draaier", "aria-hidden": "true" }, vorm("circle", { class: "druk", r: 40 }), vorm("circle", { r: 24 })) };
+    plan.draaier.addEventListener("pointerdown", (ev) => { if (plan.gekies) vat(ev, plan.gekies, true); });
+    plan.draaier.insertAdjacentHTML("beforeend", `<g transform="translate(-16 -16) scale(1.33)">${ikoon("draai").querySelector("svg").innerHTML}</g>`);
     stopWys();
     sv.replaceChildren(defs, plan.sand, vorm("circle", { class: "plek", cx: C, cy: C, r: R + 4 }));
     if (V.spook) sv.append(vorm("use", { href: "#bordprent", opacity: V.spook }));
@@ -137,7 +138,8 @@ export function bord({ T, wrak, bronne }) {
   }
 
   const punt = (ev) => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(sv.getScreenCTM().inverse());
-  function vat(ev, s) {
+  /** ikoon: die vinger is op die draai-ikoon self. ’n Tik daar draai die skerf, net soos ’n tik op die skerf. */
+  function vat(ev, s, ikoon = false) {
     if (s.vas || klaar || sleep || ev.button) return;
     ev.preventDefault();
     stopWys();
@@ -145,10 +147,10 @@ export function bord({ T, wrak, bronne }) {
     s.e.focus({ preventScroll: true });
     kies(s);
     sv.setPointerCapture(ev.pointerId);
-    sleep = { s, id: ev.pointerId, x: ev.clientX, y: ev.clientY, weg: false, op: ev.pointerType === "mouse" ? 0 : 46 }; // bo die vinger, sodat ’n mens kan sien
+    sleep = { s, id: ev.pointerId, x: ev.clientX, y: ev.clientY, weg: false, ver: ikoon ? 18 : ev.pointerType === "mouse" ? 6 : 12, op: ev.pointerType === "mouse" ? 0 : 46 }; // bo die vinger, sodat ’n mens kan sien
   }
   sv.addEventListener("pointermove", (ev) => {
-    if (!sleep || ev.pointerId !== sleep.id || (!sleep.weg && Math.hypot(ev.clientX - sleep.x, ev.clientY - sleep.y) < 7)) return;
+    if (!sleep || ev.pointerId !== sleep.id || (!sleep.weg && Math.hypot(ev.clientX - sleep.x, ev.clientY - sleep.y) < sleep.ver)) return;
     if (!sleep.weg) { sleep.weg = true; plan.los.append(sleep.s.e); plan.draaier.style.display = "none"; }
     const p = punt(ev);
     plaas(sleep.s, p.x, p.y - sleep.op, 1);

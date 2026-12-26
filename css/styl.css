@@ -24,11 +24,11 @@ img { display: block; max-width: 100%; height: auto; }
 /* Die blad */
 #blad { max-width: 60rem; margin: 0 auto; padding: 0 1rem 3rem; }
 .balk { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; padding: .5rem 0; }
-.terug { flex: 1 0 100%; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
-.terug::before { content: ""; width: .6rem; height: .6rem; margin-right: .5rem; border: solid; border-width: 0 0 3px 3px; transform: rotate(45deg); }
-.taalry { flex: 1; display: flex; flex-wrap: wrap; column-gap: .1rem; margin-left: -.55rem; }
-.taalry button { min-height: 44px; padding: 0 .55rem; border: 0; background: none; font-size: .95rem; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--lyn); }
-.taalry button[aria-pressed="true"] { font-weight: 700; text-decoration: underline 3px var(--pers); }
+.terug { display: inline-flex; align-items: center; gap: .1rem; height: 48px; padding: 0 .9rem 0 .35rem; border-radius: 24px; background: var(--nag); color: #fff; text-decoration: none; } .terug .ikoon svg { display: block; width: 1.75rem; height: 1.75rem; } .terug .ikoon:first-child svg { width: 1.5rem; } .terug:hover { background: #1b5f7a; }
+.taalry { display: flex; margin-left: auto; border: 2px solid var(--nag); border-radius: 24px; overflow: hidden; }
+.taalry button { min-width: 46px; height: 44px; padding: 0 .6rem; border: 0; background: none; font-size: 1rem; font-weight: 700; letter-spacing: .02em; }
+.taalry button + button { border-left: 2px solid var(--nag); } .taalry button[aria-pressed="true"] { background: var(--nag); color: #fff; } .taalry button:focus-visible { outline-offset: -5px; }
+.speeldeel .terug { background: #ffd76a; color: var(--nag); } .speeldeel .taalry, .speeldeel .taalry button + button { border-color: #ffd76a; } .speeldeel .taalry button { color: #fff; } .speeldeel .taalry button[aria-pressed="true"] { background: #ffd76a; color: var(--nag); }
 .klankknop { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 2px solid var(--nag); border-radius: 50%; background: var(--nag); color: #fff; } .klankknop svg { display: block; width: 28px; height: 28px; }
 .klankknop.af { border-color: #9fb0b6; background: none; color: #71858d; } .klankknop.af .streep { stroke: #c8321f; }
 h1 { font-size: clamp(2.5rem, 11vw, 4.6rem); font-weight: 800; overflow-wrap: anywhere; }
@@ -70,6 +70,9 @@ section { margin-top: 2.8rem; }
 .b-sacramento img { object-position: 38% 50%; } .b-zeepaard img { object-position: 52% 50%; } .b-osprey img { object-position: 42% 50%; } .b-bosphorus img { object-position: 47% 50%; } .b-storm-1902 img { object-position: 82% 50%; } .b-helmspey img { object-position: 72% 50%; }
 @media (min-width: 700px) { .boeke { grid-template-columns: repeat(3, 1fr); margin: 0; } .boeke li { padding: 2.6rem 2.3rem 0 2rem; } .boek { --d: 36px; } .boektitel { font-size: clamp(1.4rem, 2.7vw, 1.75rem); } .boekvoet { font-size: .95rem; } }
 @media (prefers-reduced-motion: reduce) { .band { transition: none; } }
+
+/* Die ander skepe: klein blokkies onder die rak */
+.nogskepe { margin: 2.2rem 0; } .nogskepe h2 { font: 600 1.25rem/1.2 Literata, Georgia, serif; margin-bottom: .7rem; } .nogskepe ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem .7rem; margin: 0; padding: 0; list-style: none; } .nogskepe a { display: block; color: inherit; text-decoration: none; } .nogskepe img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 6px rgb(0 0 0 / .3); } .nogskepe b { display: block; margin-top: .4rem; font-size: .92rem; line-height: 1.15; } .nogskepe small { color: #4a5a62; } .nogskepe a:hover b { text-decoration: underline 2px var(--pers); } @media (min-width: 640px) { .nogskepe ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.2rem; } }
 
 /* ’n Storie: speel dadelik, en die res agter Lees meer */
 .toneelkop { position: relative; } .speelnou { position: absolute; right: 0; bottom: 1rem; display: inline-flex; align-items: center; gap: .6rem; min-height: 58px; padding: .4rem 1.4rem .4rem 1rem; border: 0; background: var(--pers); color: #fff; font-size: 1.25rem; font-weight: 700; box-shadow: 0 6px 16px -4px rgb(0 0 0 / .6); } .speelnou .ikoon svg { width: 1.9rem; height: 1.9rem; }
@@ -150,7 +153,28 @@ html.speloop { overflow: hidden; }
 .blok:focus-visible { z-index: 3; outline-color: #fff; box-shadow: 0 0 0 7px var(--pers); }
 .blok.oop { border-color: #cdb272; background-image: url(../beelde/sand.svg); cursor: default; }
 .blok.oop::after { content: ""; display: block; margin: auto; border-radius: 50%; }
-.blok.raak::after { width: 62%; aspect-ratio: 1; background: var(--warm); border: 3px solid #7a1d0c; }
+.blok.oop.raak { background: radial-gradient(#ffb23e, #e2451c 58%, #9c1f0a); border-color: #ffcf70; }
+.blok.raak::after { width: 88%; aspect-ratio: 1; border-radius: 0; background: #fff3b8; clip-path: polygon(50% 0, 61% 27%, 88% 12%, 75% 40%, 100% 50%, 75% 61%, 88% 88%, 61% 74%, 50% 100%, 39% 74%, 12% 88%, 25% 61%, 0 50%, 25% 40%, 12% 12%, 39% 27%); }
+.bordraam { position: relative; display: grid; justify-items: center; width: min(100%, 34rem, max(17rem, calc(100dvh - 22rem))); }
+.leer .bordraam { width: min(100%, 26rem, max(16rem, calc(100dvh - 20rem))); }
+.speelveld .bordraam .bord { width: 100%; }
+.roep { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.raakwoord { position: absolute; transform: translate(-50%, -115%); font: 800 clamp(1.9rem, 9vw, 2.9rem)/1 Rokkitt, Rockwell, serif; color: #fff; white-space: nowrap; -webkit-text-stroke: 7px #a3210c; paint-order: stroke fill; opacity: 0; animation: raakwoord 1s ease-out; }
+.raakwoord.onder { transform: translate(-50%, 190%); animation-name: raakonder; }
+@keyframes raakwoord { 0% { opacity: 0; transform: translate(-50%, -60%) scale(.3) rotate(-10deg); } 18% { opacity: 1; transform: translate(-50%, -120%) scale(1.25) rotate(-6deg); } 30%, 70% { opacity: 1; transform: translate(-50%, -115%) rotate(-4deg); } 100% { opacity: 0; transform: translate(-50%, -165%); } }
+@keyframes raakonder { 0% { opacity: 0; transform: translate(-50%, 120%) scale(.3); } 18% { opacity: 1; transform: translate(-50%, 190%) scale(1.25) rotate(-6deg); } 30%, 70% { opacity: 1; transform: translate(-50%, 190%) rotate(-4deg); } 100% { opacity: 0; transform: translate(-50%, 230%); } }
+.skipvlag { position: absolute; left: 4%; right: 4%; top: 50%; display: grid; grid-template-columns: 6.6rem 1fr; align-items: center; gap: .8rem; padding: .4rem; background: var(--nag); color: #fff; border: 3px solid #ffd76a; box-shadow: 0 8px 22px rgb(0 0 0 / .55); transform: translateY(-50%); opacity: 0; animation: skipvlag 2s ease-out; }
+.skipvlag img { width: 6.6rem; height: 4.4rem; object-fit: cover; } .skipvlag small { display: block; font-size: .95rem; color: #ffd76a; font-weight: 700; } .skipvlag b { display: block; font: 700 1.5rem/1.05 Rokkitt, Rockwell, serif; }
+@keyframes skipvlag { 0% { opacity: 0; transform: translateY(-50%) scale(.6); } 12% { opacity: 1; transform: translateY(-50%) scale(1.06); } 18%, 82% { opacity: 1; transform: translateY(-50%); } 100% { opacity: 0; transform: translateY(-90%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .bord.ruk { animation: ruk .32s linear; } @keyframes ruk { 20% { transform: translate(-5px, 3px); } 40% { transform: translate(5px, -3px); } 60% { transform: translate(-3px, -2px); } 80% { transform: translate(2px, 2px); } }
+  .bord.groter { animation: groter .5s ease-out; } @keyframes groter { 35% { transform: scale(1.035); box-shadow: 0 0 0 8px rgb(255 215 106 / .8); } }
+  .blok.raak.nou::after { animation: bars .45s cubic-bezier(.2, 1.6, .4, 1); } @keyframes bars { from { transform: scale(0) rotate(-60deg); } }
+}
+.vel.vlootvel { display: block; max-height: 92dvh; padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom)); text-align: center; } .vlootvel h2 { margin: .2rem 0 .8rem; } .vlootvel .knopry { justify-content: center; }
+.vlootprente { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; max-width: 60rem; margin: 0 auto .8rem; padding: 0; list-style: none; } .vlootprente li { flex: 0 1 calc(50% - .4rem); max-width: 17rem; }
+.vlootprente button { display: grid; width: 100%; padding: 0 0 .5rem; border: 0; background: var(--nag); color: #fff; font: inherit; } .vel .vlootprente img { width: 100%; height: auto; max-height: none; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: .4rem; } .vlootprente b { font: 700 1.15rem/1.1 Rokkitt, Rockwell, serif; }
+@media (min-width: 700px) { .vlootprente li { flex-basis: calc(33% - .6rem); } }
 .blok.oop.mis { background-image: url(../beelde/water.svg); border-color: rgb(255 255 255 / .55); } .blok.mis::after { width: 36%; aspect-ratio: 1; background: #fff; border: 2px solid #35566a; }
 .blok.mik { z-index: 2; box-shadow: inset 0 0 0 4px #ffe58a, 0 0 0 3px #ffe58a; } .blok.pieng:not(.oop)::after { content: ""; display: block; margin: auto; width: 60%; aspect-ratio: 1; border: 3px solid #fff; border-radius: 50%; }
 .bord { touch-action: none; user-select: none; -webkit-user-select: none; } .wrakvorm.gemis { opacity: .62; }
@@ -244,7 +268,6 @@ html.speloop { overflow: hidden; }
 }
 
 @media (max-width: 560px) { .vel img.heelbord { height: 26dvh; } .heelbord { width: min(70%, 28dvh); margin: .8rem auto 0; } .vel { grid-template-columns: 1fr; gap: 0; padding: 0 0 max(.6rem, env(safe-area-inset-bottom)); } .vel img { max-height: 30dvh; object-fit: cover; object-position: 50% 70%; } .velteks { padding: .8rem 1rem .4rem; } .volgende { grid-template-columns: 8rem 1fr; } }
-@media (max-width: 480px) { .taalry button { padding: 0 .4rem; font-size: .9rem; } .taalry { margin-left: -.4rem; } }
 @media (max-height: 440px) { .velteks h2 { font-size: 1.5rem; } .vel .groot { min-height: 46px; padding: .2rem 1rem; font-size: 1rem; } }
 @media (max-width: 380px) { .blok, .rand { font-size: 1.1rem; } .pil { font-size: .95rem; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -302,8 +325,46 @@ html.speloop { overflow: hidden; }
 @media (orientation: landscape) and (max-height: 500px) { .opdrag { grid-area: toneel; margin: 0; grid-template-columns: auto auto; column-gap: 1.4rem; } .opdrag > svg:first-child { grid-row: 1 / 4; width: min(12rem, 56vh); height: min(12rem, 56vh); } }
 /* Sterre vir die vlakke, en die draai-ikoon by ’n skerf */
 .pil { display: flex; align-items: center; justify-content: center; gap: .1rem; } .pil .ikoon svg { display: block; width: 1.2rem; height: 1.2rem; } .pil[aria-pressed="true"] .ikoon { color: #ffd76a; }
-.draaier { pointer-events: none; color: #fff; } .draaier circle { fill: var(--pers); stroke: #fff; stroke-width: 3; }
+.draaier { cursor: pointer; color: #fff; } .draaier .druk { fill: transparent; stroke: none; } .draaier circle:not(.druk) { fill: var(--pers); stroke: #fff; stroke-width: 3; }
 /* Die reddingsboot */
 .boottoneel { background: #1d6270; cursor: pointer; -webkit-touch-callout: none; } .misbegin.hou .skippie { animation-name: druk; } @keyframes druk { from { transform: translateY(-5px); } to { transform: translateY(5px) scale(.9); } }
 .roete { position: absolute; top: 1.35rem; right: 2.6rem; width: min(38%, 11rem); height: 4px; background: rgb(251 248 238 / .85); pointer-events: none; } .roete i { position: absolute; top: -5px; width: 14px; height: 14px; margin-left: -7px; border: 2px solid #fff; border-radius: 50%; background: var(--pers); } .roete .ikoon { position: absolute; right: -2rem; top: -.85rem; color: #fbf8ee; } .roete svg { width: 1.7rem; height: 1.7rem; }
 .geredtel { position: absolute; top: 2.6rem; right: .6rem; display: flex; align-items: center; gap: .35rem; margin: 0; padding: .15rem .6rem; background: var(--papier); color: var(--ink); border: 2px solid var(--nag); font-size: 1.15rem; pointer-events: none; } .geredtel svg { display: block; width: 1.2rem; height: 1.2rem; color: #2f6b4f; }
+
+/* Die duikersboek: die duik self */
+.duiktoneel { background: #0d4259; cursor: crosshair; -webkit-touch-callout: none; }
+.duikbo { position: absolute; inset: .5rem .5rem auto; display: grid; gap: .4rem; pointer-events: none; }
+.lugmeter { display: flex; align-items: center; gap: .4rem; color: #ffd76a; } .lugmeter svg { display: block; width: 1.9rem; height: 1.9rem; filter: drop-shadow(0 1px 2px #06202d); } .lugbuis { flex: 1; max-width: 26rem; height: 1.15rem; border: 2px solid #fff; border-radius: 1rem; background: rgb(6 28 40 / .72); overflow: hidden; } .lugbuis i { display: block; height: 100%; background: linear-gradient(#b9f3f2, #3fb6c4 60%, #2794a4); } .lugmeter.min { color: #ff9a80; } .lugmeter.min .lugbuis i { background: linear-gradient(#ff9a80, #d9321c); }
+.vangs { display: flex; gap: .3rem; } .vangs span, .vangsprent span, .vraagtekens i { display: grid; place-items: center; width: 2.5rem; aspect-ratio: 1; border: 2px dashed rgb(255 255 255 / .75); border-radius: 7px; background: rgb(6 28 40 / .6); color: #fff; font: 700 1.3rem/1 Rokkitt, Rockwell, serif; } .vangs span.het, .vangsprent span.het { border: 2px solid #ffd76a; background: #fbf5e2; } .vangs img { width: 1.9rem; height: 1.9rem; object-fit: contain; }
+.duikplan { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: .8rem; padding: 5.5rem 1.2rem 1rem; background: rgb(6 28 40 / .72); color: #fff; text-align: center; pointer-events: none; } .duikplan[hidden] { display: none; } .duikplan p { margin: 0; } .duikdoel { display: flex; align-items: center; justify-content: center; gap: .7rem; } .duikdoel svg { display: block; width: 2.6rem; height: 2.6rem; } .vraagtekens { display: flex; gap: .3rem; } .planteks { max-width: 21rem; font: 700 1.55rem/1.15 Rokkitt, Rockwell, serif; } .planwenk { max-width: 21rem; color: #ffd76a; font-weight: 600; } .duikplan .skippie { font-size: 2.2rem; line-height: 1; }
+.vangsprent { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: .7rem; height: 100%; min-height: 9rem; padding: 1.2rem; background: linear-gradient(#1f8290, #0d4259); } .vangsprent span { width: 5.6rem; font-size: 2.2rem; } .vel .vangsprent img { width: 4.4rem; height: 4.4rem; object-fit: contain; }
+@media (max-width: 560px) { .vel .vangsprent span { width: 4.2rem; } .vel .vangsprent img { width: 3.3rem; height: 3.3rem; } }
+@media (orientation: landscape) and (max-height: 560px) { .duikplan { gap: .35rem; padding-top: 3rem; } .planteks { font-size: 1.2rem; } .duikplan .skippie { display: none; } .vangs span, .vraagtekens i { width: 2rem; } .vangs img { width: 1.5rem; height: 1.5rem; } }
+@media (prefers-reduced-motion: no-preference) { .duikplan .skippie { animation: druk 1s ease-in-out infinite alternate; } }
+
+/* Die duikersboek: ’n oop boek van dik papier, met ’n leerband om */
+.duikboek { position: relative; margin: 2.4rem 11px; padding: 1.5rem 1rem 1.7rem; border-radius: 6px; color: #3a2a18; background: radial-gradient(circle at 12% 8%, rgb(140 98 46 / .24), transparent 34%), radial-gradient(circle at 94% 88%, rgb(140 98 46 / .3), transparent 38%), linear-gradient(#f7ecd0, #ecdbb2); box-shadow: 0 0 0 9px #6d3f22, 0 0 0 11px #3b2010, 0 18px 36px 4px rgb(0 0 0 / .55), inset 0 0 40px rgb(120 80 30 / .35); scroll-margin-top: 1.4rem; }
+.duikboek h2 { margin: 0; font: 700 1.9rem/1.05 Literata, Georgia, serif; text-align: center; } .boektel { margin: .3rem 0 1.1rem; text-align: center; font-weight: 600; }
+.gleuwe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem .9rem; margin: 0; padding: 0; list-style: none; }
+.gleuf { display: grid; gap: .45rem; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: center; font-weight: 600; }
+.raampie { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 12%; border: 2px dashed #a78757; background: rgb(255 250 232 / .5); min-width: 0; } .raampie img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
+.raampie img, .grootding img { filter: grayscale(1) sepia(.35) contrast(.72) brightness(1.22); opacity: .72; } .kleur .raampie img, .grootding.kleur img { filter: none; opacity: 1; }
+.gleuf.het .raampie { border: 1px solid #c6ab78; background: #fffaea; box-shadow: 0 3px 9px -2px rgb(70 40 10 / .5); transform: rotate(-1.2deg); } .gleuwe li:nth-child(even) .gleuf.het .raampie { transform: rotate(1.4deg); }
+.gleuf:not(.het) { color: #7a5f38; font-weight: 500; } .vraag { font: 700 3.6rem/1 Literata, Georgia, serif; color: #b89a68; }
+.stempel { position: absolute; right: -7%; bottom: -7%; display: grid; place-items: center; width: 36%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff3b0, #e9b833 45%, #a66f0c); box-shadow: inset 0 0 0 3px rgb(120 74 4 / .55), inset 0 0 0 5px rgb(255 240 170 / .8), 0 3px 6px rgb(60 30 0 / .5); color: #7a4c05; font-size: 1.7rem; line-height: 1; transform: rotate(-12deg); }
+@media (min-width: 640px) {
+  .duikboek { padding: 2rem 2.4rem 2.4rem; } .duikboek::before { content: ""; position: absolute; inset: 0 calc(50% - 34px); background: linear-gradient(90deg, transparent, rgb(90 55 15 / .3) 48%, rgb(60 35 8 / .5) 50%, rgb(90 55 15 / .3) 52%, transparent); pointer-events: none; }
+  .duikboek h2, .boektel { width: 44%; } .gleuwe { grid-template-columns: repeat(2, minmax(0, 1fr)) 1.6rem repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.5rem; }
+  .gleuwe li:nth-child(1) { grid-area: 1 / 1; } .gleuwe li:nth-child(2) { grid-area: 1 / 2; } .duikboek .gleuwe { grid-template-columns: 1fr 1fr 2.4rem 1fr 1fr; } .gleuwe li:nth-child(3) { grid-area: 1 / 4; } .gleuwe li:nth-child(4) { grid-area: 1 / 5; } .gleuwe li:nth-child(5) { grid-area: 2 / 4; } .gleuwe li:nth-child(6) { grid-area: 2 / 5; }
+  .duikboek { display: grid; } .duikboek h2 { grid-area: 1 / 1; } .boektel { grid-area: 2 / 1; } .gleuwe { grid-row: 1 / span 3; grid-column: 1; }
+  .duikboek { grid-template-rows: auto auto 1fr; } .gleuwe li:nth-child(1), .gleuwe li:nth-child(2) { align-self: end; grid-row: 2; } .duikboek h2 { padding-top: 1.6rem; }
+}
+.boekblad { width: min(94vw, 27rem); max-height: 92dvh; padding: 1.3rem 1.3rem 1.2rem; border: 0; border-radius: 6px; overflow-y: auto; color: #3a2a18; background: linear-gradient(#f9f0d8, #efe0ba); box-shadow: 0 0 0 7px #6d3f22, 0 24px 60px rgb(0 0 0 / .7); } .boekblad::backdrop { background: rgb(4 18 28 / .8); } .boekblad h2 { margin: .9rem 0 .4rem; font: 700 1.8rem/1.1 Literata, Georgia, serif; } .boekblad p { margin: 0 0 .7rem; } .boekblad .leidraad { font: 600 1.25rem/1.35 Literata, Georgia, serif; } .boekblad .bron { font-size: .9rem; } .boekblad .nota { color: #1d2b33; } .boekblad .knopry { flex-wrap: wrap; justify-content: flex-start; }
+.grootding { position: relative; display: grid; place-items: center; height: min(38dvh, 15rem); padding: 1rem; background: #fffaea; border: 1px solid #c6ab78; } .grootding img { width: 100%; height: 100%; min-height: 0; object-fit: contain; } .grootding .stempel { right: 4%; bottom: -6%; width: 5rem; font-size: 2.6rem; }
+.grootkenteken { margin-bottom: 1.6rem; } .grootkenteken .penning { filter: grayscale(1) brightness(.8); opacity: 1; } .grootkenteken.het .penning { filter: none; } .speeldeel .nota { color: var(--ink); } .boekblad h2:focus { outline: none; } .speletjies li:nth-child(2) { grid-column: 1 / -1; } .speeldeel .grootkenteken { color: #fff; border-color: #3b6176; } .speeldeel .grootkenteken p { color: #ffd76a; } .boeknota { color: #cfe0e6; } .p-duiker { --p: 56% 62%; --s: 1.15; }
+@media (min-width: 640px) { .boekmedalje { grid-template-columns: 15rem 1fr; align-items: center; justify-items: start; gap: 2rem; max-width: 42rem; margin: 0 auto; text-align: left; } .boekmedalje .skyf { width: 15rem; } .boekmedalje b { font-size: 2.1rem; } .boekmedalje small { font-size: 1.05rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .gleuf.nuut .raampie { animation: nuutgleuf .7s .45s backwards ease-out; } @keyframes nuutgleuf { from { transform: scale(1.35) rotate(5deg); opacity: 0; } }
+  .sopas .stempel { animation: stempel .45s .75s backwards cubic-bezier(.3, 1.5, .5, 1); } @keyframes stempel { from { transform: scale(3.2) rotate(20deg); opacity: 0; } }
+  .sopas .grootding img { animation: kleurin 1.1s .1s backwards; } @keyframes kleurin { from { filter: grayscale(1) sepia(.35) contrast(.72) brightness(1.22); opacity: .72; } }
+}

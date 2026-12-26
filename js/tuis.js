@@ -8,6 +8,7 @@ import { klankAan, stelKlank } from "./klank.js";
 import { boot } from "./boot.js";
 import { bord } from "./bord.js";
 import { duik } from "./duik.js";
+import { duikboek } from "./duikboek.js";
 import { mis } from "./mis.js";
 import { mynveer } from "./myne.js";
 import { sonar } from "./sonar.js";
@@ -21,11 +22,13 @@ const KLEIN = "(max-width: 700px) 100vw, 480px";
 try {
   const woorde = await import("./taal.js"); // hier, sodat ’n fout met die laai hieronder gevang word
   const { kiesTaal, kodes, name, T, vul } = woorde;
-  const data = await laai("inhoud/wrakke.json");
+  const [data, duikdata] = await Promise.all([laai("inhoud/wrakke.json"), laai("inhoud/duikboek.json")]);
 
   /** Skakels na die bronne van een feit. */
-  const bronne = (lys) => el("p", { class: "bron" }, `${T().bron} `, ...lys.flatMap((b, i) => [i ? ", " : "",
-    data.bronne[b][1] ? el("a", { href: data.bronne[b][1], rel: "noopener", target: "_blank", text: data.bronne[b][0] }) : data.bronne[b][0]]));
+  const bronne = (lys, ekstra = {}) => el("p", { class: "bron" }, `${T().bron} `, ...lys.flatMap((b, i) => {
+    const [naam, adres] = data.bronne[b] ?? ekstra[b];
+    return [i ? ", " : "", adres ? el("a", { href: adres, rel: "noopener", target: "_blank", text: naam }) : naam];
+  }));
 
   const skipnaam = (w) => `${w.naam ?? T().wrakke[w.id].naam}, ${w.jaar}`;
 
@@ -36,9 +39,9 @@ try {
     wysKlank();
     klank.addEventListener("click", () => { stelKlank(!klankAan()); wysKlank(); });
     const oortjie = (naam, prent, href, woord) => el("a", { href, class: "oortjie", "aria-current": deel === naam ? (terug ? "true" : "page") : null }, ikoon(prent), el("span", { text: woord }));
-    return el("div", { class: "balk" }, el("nav", { class: "dele", "aria-label": t.naam }, oortjie("stories", "storie", "#", t.dele[0]), oortjie("speletjies", "speel", "#speletjies", t.dele[1])), terug ? el("a", { class: "terug", href: "#", text: t.tuis }) : null,
+    return el("div", { class: "balk" }, el("nav", { class: "dele", "aria-label": t.naam }, oortjie("stories", "storie", "#", t.dele[0]), oortjie("speletjies", "speel", "#speletjies", t.dele[1])), terug ? el("a", { class: "terug", href: terug === true ? "#" : terug, "aria-label": terug === true ? t.tuis : t.dele[1], title: terug === true ? t.tuis : t.dele[1] }, ikoon("links"), ikoon(terug === true ? "rak" : "medalje")) : null,
       el("div", { class: "taalry", role: "group", "aria-label": t.taalkies }, ...kodes.map((k) => {
-        const b = el("button", { type: "button", lang: k, "data-taal": k, "aria-pressed": String(k === taal), text: name[k] });
+        const b = el("button", { type: "button", lang: k, "data-taal": k, "aria-pressed": String(k === taal), "aria-label": name[k], title: name[k], text: k.toUpperCase() });
         b.addEventListener("click", () => {
           if (k === taal) return;
           const y = scrollY;
@@ -67,12 +70,14 @@ try {
   /** ’n Boek wat regop staan: die prent vul die hele band, en die titel staan daaroor. */
   const boek = (w, klaar) => el("a", { class: `boek b-${w.id}`, href: `#${w.id}` }, el("span", { class: "band" }, el("span", { class: "agterband" }), el("span", { class: "blaaie" }),
     el("span", { class: "voorband" }, skildery(w.id, null, "(max-width: 700px) 100vw, 640px"), el("span", { class: "boektitel", text: T().wrakke[w.id].kop }), el("span", { class: "boekvoet", text: skipnaam(w) }), klaar.has(w.id) ? el("span", { class: "lint" }, el("span", { class: "sr", text: T().gelees })) : null)));
-  /** Die eerste deel: ’n boekrak met net die belangrikste stories. */
+  const ander = data.wrakke.filter((w) => !stories.includes(w)).sort((a, b) => a.jaar - b.jaar);
+  /** Die eerste deel: ’n boekrak met die belangrikste stories, en die ander skepe as klein prentblokkies daaronder. */
   function rak(taal) {
     const t = T(), klaar = gelees();
     return [balk(taal, "stories"),
       el("header", { class: "kop" }, el("h1", { text: t.naam }), el("p", { class: "onder", text: t.onder }), nota()),
       el("ol", { class: "boeke", "aria-label": t.rak[0] }, ...stories.map((w) => el("li", {}, boek(w, klaar)))),
+      el("section", { class: "nogskepe", "aria-labelledby": "nogkop" }, el("h2", { id: "nogkop", text: t.nog }), el("ul", {}, ...ander.map((w) => el("li", {}, el("a", { href: `#${w.id}` }, skildery(w.id, null, "240px"), el("b", { text: w.naam ?? t.wrakke[w.id].naam }), el("small", { text: String(w.jaar) })))))),
       el("section", { class: "oor", "aria-labelledby": "oorkop" }, el("h2", { id: "oorkop", text: t.bronkop }), el("p", { text: t.bronsê }), el("p", { text: t.proef }))];
   }
 
@@ -80,23 +85,22 @@ try {
   function speletjies(taal) {
     const t = T(), verdien = kentekens();
     const spel = sonar({
-      T: t, wrakke: data.wrakke.filter((w) => w.soek !== false),
-      oprak: (id) => data.rak.includes(id),
+      T: t, wrakke: stories.filter((w) => w.soek !== false),
       gevind: (id) => stoor("gevind", [...gevindes().add(id)].join(",")),
       storie: (id) => { blad.querySelector(".maaktoe").click(); setTimeout(() => { location.hash = id; }, 220); }, // eers moet die laag klaar toemaak
     });
     const kaart = volspel({ inhoud: spel.inhoud, woorde: t.spel, eers: spel.begin, prent: "" });
     kaart.classList.add("netlaag"); // die kenteken is die knoppie; van die kaart wys net die laag
     hou(kaart, "soek");
-    const lys = [{ soort: "soek", id: "soek", titel: t.spel.title, onder: t.spel.text }, ...SPELE.flatMap((soort) => data.wrakke.filter((w) => w[soort]).map((w) => ({ soort, id: w.id, titel: t[soort].title, onder: skipnaam(w) })))];
+    const lys = [{ soort: "soek", id: "soek", titel: t.spel.title, onder: t.spel.text }, ...(duikdata.wys ? [{ soort: "duiker", id: "duiker", adres: "#duikersboek", titel: t.duikboek.titel, onder: t.duikboek.onder }] : []), ...SPELE.flatMap((soort) => data.wrakke.filter((w) => w[soort]).map((w) => ({ soort, id: w.id, titel: t[soort].title, onder: skipnaam(w) })))];
     const totaal = el("p", { class: "totaal" }), rooster = el("ul", { class: "speletjies" });
     const wys = () => {
       const tel = lys.map((x) => sterre(x.soort, x.id)), n = tel.reduce((a, b) => a + b, 0);
       totaal.replaceChildren(ikoon("ster"), el("b", { text: `${n}` }), el("span", { text: vul(t.sterre[1], { n: lys.length * 3 }) }));
       rooster.replaceChildren(...lys.map((x, i) => {
-        const soek = x.soort === "soek", e = el(soek ? "button" : "a", { class: `medalje${tel[i] ? " gewen" : ""}${soek ? " soekmedalje" : ""}`, href: soek ? null : `#${x.id}`, type: soek ? "button" : null },
+        const soek = x.soort === "soek", e = el(soek ? "button" : "a", { class: `medalje${tel[i] ? " gewen" : ""}${soek ? " soekmedalje" : x.adres ? " boekmedalje" : ""}`, href: soek ? null : x.adres ?? `#${x.id}`, type: soek ? "button" : null },
           el("span", { class: "skyf" }, kenteken(x.id), tel[i] ? null : ikoon("speel")), el("span", { class: "medaljeteks" }, sterry(tel[i]), el("b", { text: x.titel }), el("small", { text: x.onder })));
-        e.addEventListener("click", () => { if (soek) kaart.querySelector(".beginspel").click(); else speelNou = true; });
+        e.addEventListener("click", () => { if (soek) kaart.querySelector(".beginspel").click(); else if (!x.adres) speelNou = true; });
         return el("li", {}, e);
       }));
     };
@@ -134,19 +138,21 @@ try {
   }
 
   function teken() {
-    const taal = woorde.taal, w = data.wrakke.find((x) => x.id === location.hash.slice(1)), speel = location.hash === "#speletjies";
+    const taal = woorde.taal, w = data.wrakke.find((x) => x.id === location.hash.slice(1)), kode = location.hash.match(/^#kas-(.+)$/)?.[1];
+    if (kode) history.replaceState(history.state, "", "#duikersboek"); // ’n kode tel net een keer
+    const boek = duikdata.wys && location.hash === "#duikersboek", speel = boek || location.hash === "#speletjies";
     document.documentElement.classList.remove("speloop");
     document.documentElement.classList.toggle("speeldeel", speel);
     document.documentElement.lang = taal;
-    document.title = w ? `${T().wrakke[w.id].kop} – ${T().naam}` : speel ? `${T().dele[1]} – ${T().naam}` : T().naam;
-    blad.replaceChildren(...(w ? storieblad(w, taal) : speel ? speletjies(taal) : rak(taal)).filter(Boolean));
+    document.title = w ? `${T().wrakke[w.id].kop} – ${T().naam}` : boek ? `${T().duikboek.titel} – ${T().naam}` : speel ? `${T().dele[1]} – ${T().naam}` : T().naam;
+    blad.replaceChildren(...(w ? storieblad(w, taal) : boek ? [balk(taal, "speletjies", "#speletjies"), ...duikboek({ T: T(), data: duikdata, kode, bronne, hou: (kaart) => hou(kaart, "duiker") })] : speel ? speletjies(taal) : rak(taal)).filter(Boolean));
   }
   teken();
   let laaste = location.hash;
   addEventListener("popstate", () => { // vorentoe, terug en skakels; die speletjies se eie stappe hou dieselfde adres
     if (location.hash === laaste) return;
-    laaste = location.hash;
     teken();
+    laaste = location.hash;
     scrollTo({ top: 0, behavior: "instant" });
     if (speelNou) blad.querySelector(".beginspel")?.click();
     speelNou = false;

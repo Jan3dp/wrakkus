@@ -1,0 +1,70 @@
+{
+ "wys": false,
+ "kaste": "demo",
+ "bronne": {
+  "selters": [
+   "Wikipedia, Selters",
+   "https://en.wikipedia.org/wiki/Selters"
+  ],
+  "blok": [
+   "Wikipedia, Block (sailing)",
+   "https://en.wikipedia.org/wiki/Block_(sailing)"
+  ]
+ },
+ "goed": [
+  {
+   "id": "skerf",
+   "skip": "sacramento",
+   "kode": "q7d6za",
+   "bronne": [
+    "shiplib",
+    "museum"
+   ]
+  },
+  {
+   "id": "kandelaar",
+   "skip": "zeepaard",
+   "kode": "xjhes8",
+   "bronne": [
+    "zeepaard",
+    "museum"
+   ]
+  },
+  {
+   "id": "kruik",
+   "skip": "zeepaard",
+   "kode": "emk7sy",
+   "bronne": [
+    "museum",
+    "selters"
+   ]
+  },
+  {
+   "id": "kam",
+   "skip": "zeepaard",
+   "kode": "yd78zr",
+   "bronne": [
+    "museum",
+    "mass"
+   ]
+  },
+  {
+   "id": "lepel",
+   "skip": "zeepaard",
+   "kode": "km6awr",
+   "bronne": [
+    "museum",
+    "zeepaard"
+   ]
+  },
+  {
+   "id": "katrol",
+   "skip": "zeepaard",
+   "kode": "qhvqm3",
+   "bronne": [
+    "museum",
+    "blok"
+   ]
+  }
+ ]
+}

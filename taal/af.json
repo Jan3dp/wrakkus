@@ -13,7 +13,8 @@
   "resume": "Soek verder",
   "again": "Soek weer",
   "back": "Terug",
-  "close": "Maak toe"
+  "close": "Maak toe",
+  "meer": "Volgende vlak"
  },
  "leer": [
   "Tik die blok.",
@@ -47,12 +48,10 @@
   "Die myne wen",
   "Jou lewens is op. Wrakke raak nooit aan mekaar nie, en kry jy een raak, soek dan reg langs hom. So waag jy minder blokke."
  ],
- "speletjies": "Elke speletjie hoort by ’n ware storie. Wen maklik vir een ster, medium vir twee en moeilik vir drie.",
+ "speletjies": "Elke speletjie hoort by ’n ware storie. Hoe moeiliker die vlak, hoe meer sterre.",
  "leeg": "Mis!",
  "raak": "Raak!",
- "gevind": "Hele wrak!",
- "verder": "Soek verder",
- "lees": "Lees die storie",
+ "gevind": "Hele skip gekry!",
  "klaar": "Jy het almal gevind!",
  "beurte": "Jy het {n} keer gesoek.",
  "beste": "Jou beste op hierdie vlak: {n}.",
@@ -64,7 +63,7 @@
  "selwrak": "wrak",
  "selmyn": "seemyn",
  "myn": "’n Myn!",
- "nuweplek": "Alles lê elke keer op ’n nuwe plek. Dit is ’n speelbord, nie ’n kaart nie. Regte seemyne is in die Tweede Wêreldoorlog by Kaapstad en Kaap Agulhas gelê.",
+ "nuweplek": "Dit is ’n speelbord, nie ’n kaart nie. Alles lê elke keer op ’n nuwe plek.",
  "storie": "Die storie",
  "feite": "Die ware feite",
  "bron": "Bron:",
@@ -646,5 +645,124 @@
   "Klank is af"
  ],
  "onthou": "Onthou dit",
- "speelnou": "Speel nou"
+ "speelnou": "Speel nou",
+ "duiker": {
+  "title": "Die eerste duik",
+  "text": "Swem in ’n ou wrak in, vat wat daar lê, en kom op voor jou lug op is.",
+  "begin": "Begin duik",
+  "resume": "Duik verder",
+  "again": "Duik weer",
+  "back": "Kyk in jou boek",
+  "close": "Maak toe",
+  "meer": "Dieper wrak",
+  "probeer": "Probeer weer",
+  "vlakke": [
+   "Vlak water",
+   "Dieper",
+   "Diep en donker"
+  ],
+  "sleutels": "Swem met jou vinger, die muis of die pyltjies.",
+  "doel": "Vat {n} dinge, en kom terug na die boot voor jou lug op is.",
+  "begin1": "Hou jou vinger waar jy wil swem.",
+  "hoe": [
+   "Kyk ’n haai vir jou? Los, en hou stil.",
+   "Pasop vir palings by die deure.",
+   "Die see trek jou skeef. Soek die ekstra lugtenk."
+  ],
+  "lug": "Lug: {n} persent",
+  "het": "{n} van {m} gevat",
+  "vat": "Gevat: {wat}!",
+  "almal": "Jy het alles! Swem op na die boot.",
+  "bottel": "Ekstra lug!",
+  "haai": "’n Haai kyk vir jou. Hou stil!",
+  "kwyt": "Hy swem weg.",
+  "stamp": "Die haai het jou gestamp! Kyk wat jy laat val het.",
+  "kwal": "Eina! ’n Jellievis.",
+  "paling": "Eina! ’n Paling.",
+  "min": "Jou lug is min. Swem op!",
+  "einde": [
+   [
+    "Alles is bo!",
+    "Kyk in jou boek. Daar is nou nuwe prente."
+   ],
+   [
+    "Veilig terug!",
+    "Duikers kom altyd op terwyl hulle nog lug oorhet."
+   ],
+   [
+    "Meesterduiker!",
+    "Dieper as dit gaan hierdie wrak nie."
+   ]
+  ],
+  "verloor": [
+   "Jou lug was op",
+   "Die boot het jou veilig opgetrek, maar alles wat jy gedra het, lê nog onder. Draai vroeër om."
+  ],
+  "half": [
+   "Jy is veilig bo",
+   "Jy het {n} van die {m} dinge. Dit is nou in jou boek. Kry almal vir ’n ster."
+  ]
+ },
+ "duikboek": {
+  "titel": "Die duikersboek",
+  "binne": "My vondse",
+  "onder": "Duik na ’n ou wrak. Wat jy daar kry, kom in jou boek.",
+  "wrak": "Die wrak in die speletjie is uitgedink, maar die dinge kom van regte skepe. Regtes lê in die skeepswrakmuseum in St Francis.",
+  "tel": "{n} van {m} gevind",
+  "stempels": "{n} van {m} stempels",
+  "leeg": "Nog nie gevind nie",
+  "grys": "Gevind. Nog geen stempel nie.",
+  "stempel": "In die museum gevind",
+  "soek": "Kry hierdie ding in die museum en skandeer die kode by sy kas. Dan kry jy die kleur, ’n goue stempel en die ware storie.",
+  "leeglang": "Hierdie bladsy is nog leeg. Duik weer, en kyk wat jy kry.",
+  "maakof": "Maak of jy skandeer",
+  "demo": "Dit is ’n demo. Die museum het nog nie hieraan meegedoen nie, en daar is nog geen kodes by die kaste nie.",
+  "storie": "Lees die skip se storie",
+  "duik": "Nou duik jy self",
+  "onbekend": "Ons ken nie hierdie kode nie. Probeer weer skandeer.",
+  "toe": "Maak toe",
+  "kenteken": [
+   "Museumduiker",
+   "Kry al ses stempels, dan is hierdie kenteken joune.",
+   "Jou boek is vol. Jy het al ses gekry!"
+  ],
+  "kentekenaf": [
+   "Wrakduiker",
+   "Kry al ses dinge, dan is hierdie kenteken joune.",
+   "Jou boek is vol. Jy het al ses gekry!"
+  ],
+  "goed": {
+   "skerf": {
+    "naam": "Porseleinskerf",
+    "leidraad": "Ek kom van ver oor die see, en eers was ek heel. Soek my by die Sacramento.",
+    "storie": "Die Santissimo Sacramento was in 1647 op pad van Goa na Portugal, met baie Chinese porselein aan boord. Meer as honderd blou en wit skerwe lê in die museum. Hierdie prent is met KI gemaak. Dit is nie een van die regte skerwe nie."
+   },
+   "kandelaar": {
+    "naam": "Kandelaar",
+    "leidraad": "Ek hou lig vas, maar ek brand nie self nie. Soek my by die Zeepaard.",
+    "storie": "Toe mense in die nag in die wrak kiste oopbreek, het ’n kers omgeval en gordyne het begin brand. Was dit in hierdie kandelaar? Niemand weet nie."
+   },
+   "kruik": {
+    "naam": "Kruik",
+    "leidraad": "Ek is van klei gebak, en my nek is nou. Soek my by die Zeepaard.",
+    "storie": "Drie kruike van die Zeepaard staan in die museum. Sulke kruike het bronwater van Selters in Duitsland gehou. In 1787 het iemand geskryf dat meer as ’n miljoen daarvan oor die hele wêreld gestuur is."
+   },
+   "kam": {
+    "naam": "Silwer haarkam",
+    "leidraad": "Ek het baie tande, maar ek byt nooit nie. Soek my by die Zeepaard.",
+    "storie": "Omtrent 180 mense was op die Zeepaard toe sy in 1823 vergaan het. Dalk het een van hulle hierdie silwer kam gebruik. Ons weet nie wie dit was nie."
+   },
+   "lepel": {
+    "naam": "Lepel",
+    "leidraad": "Ek kom elke dag aan tafel, maar ek eet self niks nie. Soek my by die Zeepaard.",
+    "storie": "Ná die ramp is die wrak van die Zeepaard verkoop, en die koper het ’n nuwe skip uit haar romp gebou. Hierdie silwer lepel is een van die klein dinge wat oorgebly het."
+   },
+   "katrol": {
+    "naam": "Katrol",
+    "leidraad": "’n Tou loop oor my wiel, en dan voel swaar goed ligter. Soek my by die Zeepaard.",
+    "storie": "Met toue en katrolle kon matrose swaar goed makliker trek. In die museum is net die raam van hierdie katrol. Die houtwiel op die prent het ons bygesit."
+   }
+  }
+ },
+ "nog": "Nog skepe"
 }

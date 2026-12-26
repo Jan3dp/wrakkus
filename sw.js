@@ -1,7 +1,7 @@
 // Die hele werf is klein, so alles word met die eerste besoek gebêre en werk dan sonder internet.
 // Ons deel die adres met Ons Helde: raak net aan kasse wat met "skeepswrakke:" begin.
 // Verhoog WEERGAWE as LÊERS verander.
-const VOOR = "skeepswrakke:", WEERGAWE = "0.13", KAS = VOOR + WEERGAWE;
+const VOOR = "skeepswrakke:", WEERGAWE = "0.15", KAS = VOOR + WEERGAWE;
 const LÊERS = [
   "index.html",
   "manifest.webmanifest",
@@ -24,6 +24,23 @@ const LÊERS = [
   "beelde/ding-veer.svg",
   "beelde/sand.svg",
   "beelde/water.svg",
+  "js/duiker.js",
+  "js/duikboek.js",
+  "inhoud/duikboek.json",
+  "beelde/duik-boeg.webp",
+  "beelde/duik-lug.webp",
+  "beelde/duik-mas.webp",
+  "beelde/duik-plank.webp",
+  "beelde/duik-sand.webp",
+  "beelde/duik-visse.webp",
+  "beelde/duik-wier.webp",
+  "beelde/goed-kam.webp",
+  "beelde/goed-kandelaar.webp",
+  "beelde/goed-katrol.webp",
+  "beelde/goed-kruik.webp",
+  "beelde/goed-lepel.webp",
+  "beelde/goed-skerf.webp",
+  "beelde/duik-buite.webp",
   "css/rokkitt.woff2",
   "css/literata.woff2",
   "css/styl.css",

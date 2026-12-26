@@ -13,7 +13,8 @@
   "resume": "Keep searching",
   "again": "Search again",
   "back": "Back",
-  "close": "Close"
+  "close": "Close",
+  "meer": "Next level"
  },
  "leer": [
   "Tap the square.",
@@ -47,12 +48,10 @@
   "The mines win",
   "You are out of lives. Wrecks never touch each other, and when you get a hit, search right next to it. That way you risk fewer squares."
  ],
- "speletjies": "Every game belongs to a true story. Win easy for one star, medium for two and hard for three.",
+ "speletjies": "Every game belongs to a true story. The harder the level, the more stars.",
  "leeg": "Miss!",
  "raak": "Hit!",
- "gevind": "Whole wreck!",
- "verder": "Keep searching",
- "lees": "Read the story",
+ "gevind": "Whole ship found!",
  "klaar": "You found them all!",
  "beurte": "You searched {n} times.",
  "beste": "Your best on this level: {n}.",
@@ -64,7 +63,7 @@
  "selwrak": "wreck",
  "selmyn": "sea mine",
  "myn": "A mine!",
- "nuweplek": "Everything lies in a new place every time. This is a game board, not a map. Real sea mines were laid near Cape Town and Cape Agulhas in the Second World War.",
+ "nuweplek": "This is a game board, not a map. Everything lies in a new place each time.",
  "storie": "The story",
  "feite": "The true facts",
  "bron": "Source:",
@@ -646,5 +645,124 @@
   "Sound is off"
  ],
  "onthou": "Remember this",
- "speelnou": "Play now"
+ "speelnou": "Play now",
+ "duiker": {
+  "title": "The first dive",
+  "text": "Swim into an old wreck, grab what lies there, and come up before your air runs out.",
+  "begin": "Start diving",
+  "resume": "Keep diving",
+  "again": "Dive again",
+  "back": "Look in your book",
+  "close": "Close",
+  "meer": "Deeper wreck",
+  "probeer": "Try again",
+  "vlakke": [
+   "Shallow water",
+   "Deeper",
+   "Deep and dark"
+  ],
+  "sleutels": "Swim with your finger, the mouse or the arrow keys.",
+  "doel": "Grab {n} things, and get back to the boat before your air runs out.",
+  "begin1": "Hold your finger where you want to swim.",
+  "hoe": [
+   "Is a shark looking at you? Let go, and keep still.",
+   "Watch out for eels at the doors.",
+   "The sea pulls you sideways. Look for the spare air tank."
+  ],
+  "lug": "Air: {n} percent",
+  "het": "{n} of {m} collected",
+  "vat": "Got it: {wat}!",
+  "almal": "You have everything! Swim up to the boat.",
+  "bottel": "Extra air!",
+  "haai": "A shark is looking at you. Keep still!",
+  "kwyt": "It swims away.",
+  "stamp": "The shark bumped you! Look what you dropped.",
+  "kwal": "Ouch! A jellyfish.",
+  "paling": "Ouch! An eel.",
+  "min": "Your air is low. Swim up!",
+  "einde": [
+   [
+    "Everything is up!",
+    "Look in your book. There are new pictures now."
+   ],
+   [
+    "Safely back!",
+    "Divers always come up while they still have air left."
+   ],
+   [
+    "Master diver!",
+    "This wreck does not go any deeper."
+   ]
+  ],
+  "verloor": [
+   "Your air ran out",
+   "The boat pulled you up safely, but everything you carried is still down there. Turn back sooner."
+  ],
+  "half": [
+   "You are safely up",
+   "You have {n} of the {m} things. That is in your book now. Get them all for a star."
+  ]
+ },
+ "duikboek": {
+  "titel": "The diver’s book",
+  "binne": "My finds",
+  "onder": "Dive to an old wreck. What you find there goes into your book.",
+  "wrak": "The wreck in the game is made up, but the things come from real ships. Real ones lie in the shipwreck museum in St Francis.",
+  "tel": "{n} of {m} found",
+  "stempels": "{n} of {m} stamps",
+  "leeg": "Not found yet",
+  "grys": "Found. No stamp yet.",
+  "stempel": "Found in the museum",
+  "soek": "Find this object in the museum and scan the code at its case. Then you get the colour, a gold stamp and the true story.",
+  "leeglang": "This page is still empty. Dive again, and see what you find.",
+  "maakof": "Pretend to scan",
+  "demo": "This is a demo. The museum has not joined in yet, and there are no codes at the cases yet.",
+  "storie": "Read the ship’s story",
+  "duik": "Now dive yourself",
+  "onbekend": "We do not know this code. Try scanning again.",
+  "toe": "Close",
+  "kenteken": [
+   "Museum diver",
+   "Get all six stamps, and this badge is yours.",
+   "Your book is full. You found all six!"
+  ],
+  "kentekenaf": [
+   "Wreck diver",
+   "Find all six things, and this badge is yours.",
+   "Your book is full. You found all six!"
+  ],
+  "goed": {
+   "skerf": {
+    "naam": "Porcelain shard",
+    "leidraad": "I came from far across the sea, and once I was whole. Look for me at the Sacramento.",
+    "storie": "In 1647 the Santissimo Sacramento was on her way from Goa to Portugal, with a lot of Chinese porcelain on board. More than a hundred blue and white shards lie in the museum. This picture was made with AI. It is not one of the real shards."
+   },
+   "kandelaar": {
+    "naam": "Candlestick",
+    "leidraad": "I hold the light, but I do not burn myself. Look for me at the Zeepaard.",
+    "storie": "While people were breaking open chests in the wreck at night, a candle fell over and curtains caught fire. Was it in this candlestick? Nobody knows."
+   },
+   "kruik": {
+    "naam": "Jug",
+    "leidraad": "I am baked from clay, and my neck is narrow. Look for me at the Zeepaard.",
+    "storie": "Three jugs from the Zeepaard stand in the museum. Jugs like these held spring water from Selters in Germany. In 1787 someone wrote that more than a million of them were sent all over the world."
+   },
+   "kam": {
+    "naam": "Silver hair comb",
+    "leidraad": "I have many teeth, but I never bite. Look for me at the Zeepaard.",
+    "storie": "About 180 people were on the Zeepaard when she was wrecked in 1823. Perhaps one of them used this silver comb. We do not know who it was."
+   },
+   "lepel": {
+    "naam": "Spoon",
+    "leidraad": "I come to the table every day, but I eat nothing myself. Look for me at the Zeepaard.",
+    "storie": "After the disaster the wreck of the Zeepaard was sold, and the buyer built a new ship from her hull. This silver spoon is one of the small things that remained."
+   },
+   "katrol": {
+    "naam": "Pulley",
+    "leidraad": "A rope runs over my wheel, and then heavy things feel lighter. Look for me at the Zeepaard.",
+    "storie": "With ropes and pulleys, sailors could pull heavy things more easily. The museum has only the frame of this pulley. We added the wooden wheel in the picture."
+   }
+  }
+ },
+ "nog": "More ships"
 }

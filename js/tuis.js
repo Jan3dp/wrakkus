@@ -1,5 +1,5 @@
-// Die werf het twee dele: die stories (die tuisblad, ’n boekrak met ’n paar temaboeke; #boek-<id>) en die speletjies (#speletjies).
-// Elke wrak het sy eie bladsy by #<id>, byvoorbeeld ?taal=af#osprey vir ’n QR-kode.
+// Die werf het twee dele: die stories (die tuisblad, ’n boekrak met net die stories in rak in inhoud/wrakke.json) en die speletjies (#speletjies).
+// Elke wrak het sy eie bladsy by #<id>, byvoorbeeld ?taal=af#osprey vir ’n QR-kode. Dit geld ook vir skepe wat nie op die rak is nie.
 import { el, kenteken, laai, lees, skildery, stoor } from "./gedeel.js";
 import { ikoon, ikoonknop, stelIkoon } from "./ikone.js";
 import { ingenieur } from "./ingenieur.js";
@@ -29,14 +29,14 @@ try {
 
   const skipnaam = (w) => `${w.naam ?? T().wrakke[w.id].naam}, ${w.jaar}`;
 
-  function balk(taal, deel, terug = null) { // terug: ’n boek, of true vir die rak
+  function balk(taal, deel, terug = false) {
     const t = T();
     const klank = ikoonknop("klank", t.klankstaat[0], "klankknop");
     const wysKlank = () => { stelIkoon(klank, klankAan() ? "klank" : "stil", t.klankstaat[klankAan() ? 0 : 1]); klank.classList.toggle("af", !klankAan()); };
     wysKlank();
     klank.addEventListener("click", () => { stelKlank(!klankAan()); wysKlank(); });
     const oortjie = (naam, prent, href, woord) => el("a", { href, class: "oortjie", "aria-current": deel === naam ? (terug ? "true" : "page") : null }, ikoon(prent), el("span", { text: woord }));
-    return el("div", { class: "balk" }, el("nav", { class: "dele", "aria-label": t.naam }, oortjie("stories", "storie", "#", t.dele[0]), oortjie("speletjies", "speel", "#speletjies", t.dele[1])), terug ? el("a", { class: "terug", href: terug.id ? `#boek-${terug.id}` : "#", text: terug.id ? t.boeke[terug.id].titel : t.tuis }) : null,
+    return el("div", { class: "balk" }, el("nav", { class: "dele", "aria-label": t.naam }, oortjie("stories", "storie", "#", t.dele[0]), oortjie("speletjies", "speel", "#speletjies", t.dele[1])), terug ? el("a", { class: "terug", href: "#", text: t.tuis }) : null,
       el("div", { class: "taalry", role: "group", "aria-label": t.taalkies }, ...kodes.map((k) => {
         const b = el("button", { type: "button", lang: k, "data-taal": k, "aria-pressed": String(k === taal), text: name[k] });
         b.addEventListener("click", () => {
@@ -54,9 +54,8 @@ try {
 
   const SPELE = ["bord", "mis", "kanon", "ratte", "myne", "redding"];
   let speelNou = false; // ’n speletjie wat in die speletjiesdeel gekies is, gaan dadelik oop
-  const stories = [...data.wrakke].sort((a, b) => a.jaar - b.jaar); // die rak staan in tydsvolgorde
+  const stories = data.rak.map((id) => data.wrakke.find((w) => w.id === id));
 
-  const wrak = (id) => data.wrakke.find((w) => w.id === id), boekVan = (id) => data.boeke.find((b) => b.skepe.includes(id));
   // Sterre: die beste vlak wat jy al gewen het, 1 tot 3. Wie die kenteken verdien het voor daar sterre was, het ten minste een.
   const sterre = (soort, id) => Math.max(Number(lees(`sterre:${soort}`)) || 0, kentekens().has(id) ? 1 : 0);
   const sterry = (n) => el("span", { class: "sterry", role: "img", "aria-label": vul(T().sterre[0], { n }) }, ...[0, 1, 2].map((i) => ikoon(i < n ? "ster" : "leester")));
@@ -66,28 +65,15 @@ try {
   });
 
   /** ’n Boek wat regop staan: die prent vul die hele band, en die titel staan daaroor. */
-  function boek(b, klaar) {
-    const t = T(), s = t.boeke[b.id], n = b.skepe.length;
-    return el("a", { class: `boek b-${b.id}`, href: `#boek-${b.id}` }, el("span", { class: "band" }, el("span", { class: "agterband" }), el("span", { class: "blaaie" }),
-      el("span", { class: "voorband" }, skildery(b.prent, null, "(max-width: 700px) 100vw, 640px"), el("span", { class: "boektitel", text: s.titel }), el("span", { class: "boekvoet", text: n ? vul(t.boektel[n === 1 ? 0 : 1], { n }) : t.boektel[2] }), n && b.skepe.every((id) => klaar.has(id)) ? el("span", { class: "lint" }, el("span", { class: "sr", text: t.gelees })) : null)));
-  }
-  /** Die eerste deel: ’n boekrak met ’n paar uitgesoekte boeke. Elke skip se eie bladsy bly onder die rak te kry. */
+  const boek = (w, klaar) => el("a", { class: `boek b-${w.id}`, href: `#${w.id}` }, el("span", { class: "band" }, el("span", { class: "agterband" }), el("span", { class: "blaaie" }),
+    el("span", { class: "voorband" }, skildery(w.id, null, "(max-width: 700px) 100vw, 640px"), el("span", { class: "boektitel", text: T().wrakke[w.id].kop }), el("span", { class: "boekvoet", text: skipnaam(w) }), klaar.has(w.id) ? el("span", { class: "lint" }, el("span", { class: "sr", text: T().gelees })) : null)));
+  /** Die eerste deel: ’n boekrak met net die belangrikste stories. */
   function rak(taal) {
     const t = T(), klaar = gelees();
     return [balk(taal, "stories"),
       el("header", { class: "kop" }, el("h1", { text: t.naam }), el("p", { class: "onder", text: t.onder }), nota()),
-      el("ol", { class: "boeke", "aria-label": t.rak[0] }, ...data.boeke.map((b) => el("li", {}, boek(b, klaar)))),
-      el("section", { class: "skepe", "aria-labelledby": "skepekop" }, el("h2", { id: "skepekop", text: t.rak[1] }), el("ul", {}, ...stories.map((w) => el("li", {}, el("a", { href: `#${w.id}`, text: skipnaam(w) }))))),
+      el("ol", { class: "boeke", "aria-label": t.rak[0] }, ...stories.map((w) => el("li", {}, boek(w, klaar)))),
       el("section", { class: "oor", "aria-labelledby": "oorkop" }, el("h2", { id: "oorkop", text: t.bronkop }), el("p", { text: t.bronsê }), el("p", { text: t.proef }))];
-  }
-  /** ’n Oop boek: ’n kort stukkie, die stories daarin, en skakels na goeie bladsye buite hierdie werf. */
-  function boekblad(b, taal) {
-    const t = T(), s = t.boeke[b.id];
-    return [balk(taal, "stories", true),
-      el("header", { class: "boekkop" }, boek(b, new Set()), el("div", {}, el("h1", { text: s.titel }), ...s.teks.map((p) => el("p", { class: "onder", text: p })))),
-      s.plan ? el("section", { class: "plan" }, el("h2", { text: t.plan }), el("ul", {}, ...s.plan.map((p) => el("li", { text: p })))) : null,
-      b.skepe.length ? el("section", { "aria-labelledby": "hoofstukke" }, el("h2", { id: "hoofstukke", text: t.leesmeer }), el("ul", { class: "hoofstukke" }, ...b.skepe.map(wrak).map((w) => el("li", {}, el("a", { href: `#${w.id}` }, skildery(w.id, null, KLEIN), el("span", {}, el("span", { class: "skipnaam", text: skipnaam(w) }), el("b", { text: t.wrakke[w.id].kop }), el("span", { text: t.wrakke[w.id].kort }))))))) : null,
-      el("section", { "aria-labelledby": "verkop" }, el("h2", { id: "verkop", text: t.elders[0] }), el("p", { class: "groepteks", text: t.elders[1] }), el("ul", { class: "elders" }, ...b.meer.map(([naam, adres], i) => el("li", {}, el("a", { href: adres, target: "_blank", rel: "noopener" }, el("b", { text: s.meer[i] }), el("small", { text: naam }), ikoon("ver"))))))];
   }
 
   /** Die tweede deel: al die speletjies as kentekens. Elkeen maak in sy eie storie oop, want daar hoort dit. */
@@ -95,6 +81,7 @@ try {
     const t = T(), verdien = kentekens();
     const spel = sonar({
       T: t, wrakke: data.wrakke.filter((w) => w.soek !== false),
+      oprak: (id) => data.rak.includes(id),
       gevind: (id) => stoor("gevind", [...gevindes().add(id)].join(",")),
       storie: (id) => { blad.querySelector(".maaktoe").click(); setTimeout(() => { location.hash = id; }, 220); }, // eers moet die laag klaar toemaak
     });
@@ -126,31 +113,33 @@ try {
       if (soort !== "duik") hou(kaart, soort);
       return kaart;
     });
-    const dieBoek = boekVan(w.id), staat = el("p", { role: "status" });
+    const staat = el("p", { role: "status" });
     const wys = () => { const het = kentekens().has(w.id); staat.textContent = het ? t.kenteken.het : t.kenteken.hoe; blad.classList.toggle("verdien", het); };
     wys();
     if (w.kenteken) kaarte[0].addEventListener("spelklaar", () => { stoor("kentekens", [...kentekens().add(w.id)].join(",")); wys(); });
-    const reeks = dieBoek?.skepe ?? [], volgende = wrak(reeks[reeks.indexOf(w.id) + 1]) ?? stories[(stories.indexOf(w) + 1) % stories.length]; // eers die res van die boek
+    const volgende = stories[(stories.indexOf(w) + 1) % stories.length], lig = w.uitgelig ?? [];
+    const feite = (nommers) => el("ul", { class: "feite" }, ...nommers.map((i) => el("li", {}, el("p", { text: s.feite[i] }), bronne(w.feite[i]))));
+    const speel = el("button", { class: "speelnou", type: "button" }, ikoon("speel"), t.speelnou);
+    speel.addEventListener("click", () => kaarte[0].querySelector(".beginspel").click());
     stoor("gelees", [...gelees().add(w.id)].join(","));
-    return [balk(taal, "stories", dieBoek ?? true), skildery(w.id, "groottoneel"),
+    return [balk(taal, "stories", true), el("div", { class: "toneelkop" }, skildery(w.id, "groottoneel"), speel),
       el("header", { class: "kop" }, el("p", { class: "skipnaam", text: skipnaam(w) }), el("h1", { text: s.kop }), nota()),
       el("section", { class: "storie", "aria-label": t.storie }, ...s.storie.map((p) => el("p", { text: p }))),
       kaarte[0],
       w.kenteken && el("section", { class: "kenteken", "aria-labelledby": "kentekenkop" }, kenteken(w.id), el("div", {}, el("h2", { id: "kentekenkop", text: t.kenteken.kop }), el("p", { class: "skipkop", text: s.kenteken[0] }), staat, el("p", { text: s.kenteken[1] }))),
-      ...kaarte.slice(1),
-      el("section", { "aria-labelledby": "feitekop" }, el("h2", { id: "feitekop", text: t.feite }), w.feiteprent && skildery(w.feiteprent, "feiteprent"),
-        el("ul", { class: "feite" }, ...s.feite.map((f, i) => el("li", {}, el("p", { text: f }), bronne(w.feite[i]))))),
+      lig.length ? el("section", { "aria-labelledby": "onthoukop" }, el("h2", { id: "onthoukop", text: t.onthou }), feite(lig)) : null,
+      el("details", { class: "leesmeer" }, el("summary", { text: t.leesmeer }), ...kaarte.slice(1), w.feiteprent && skildery(w.feiteprent, "feiteprent"), feite(s.feite.map((_, i) => i).filter((i) => !lig.includes(i)))),
       el("a", { class: "volgende", href: `#${volgende.id}` }, skildery(volgende.id, null, KLEIN), el("span", {}, el("span", { class: "skipnaam", text: t.volgende }), el("span", { class: "skipkop", text: t.wrakke[volgende.id].kop }))),
       el("p", { class: "klein oor", text: t.proef })];
   }
 
   function teken() {
-    const taal = woorde.taal, w = data.wrakke.find((x) => x.id === location.hash.slice(1)), speel = location.hash === "#speletjies", b = data.boeke.find((x) => location.hash === `#boek-${x.id}`);
+    const taal = woorde.taal, w = data.wrakke.find((x) => x.id === location.hash.slice(1)), speel = location.hash === "#speletjies";
     document.documentElement.classList.remove("speloop");
     document.documentElement.classList.toggle("speeldeel", speel);
     document.documentElement.lang = taal;
-    document.title = b ? `${T().boeke[b.id].titel} – ${T().naam}` : w ? `${T().wrakke[w.id].kop} – ${T().naam}` : speel ? `${T().dele[1]} – ${T().naam}` : T().naam;
-    blad.replaceChildren(...(w ? storieblad(w, taal) : b ? boekblad(b, taal) : speel ? speletjies(taal) : rak(taal)).filter(Boolean));
+    document.title = w ? `${T().wrakke[w.id].kop} – ${T().naam}` : speel ? `${T().dele[1]} – ${T().naam}` : T().naam;
+    blad.replaceChildren(...(w ? storieblad(w, taal) : speel ? speletjies(taal) : rak(taal)).filter(Boolean));
   }
   teken();
   let laaste = location.hash;

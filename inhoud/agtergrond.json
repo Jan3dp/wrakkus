@@ -1,0 +1,293 @@
+{
+ "_nota": "Hierdie temaboeke is op die agtergrond. Niks hier word gelaai nie. Om een terug te sit: sien README.md, by Die rak.",
+ "boeke": [
+  {
+   "id": "oorlog",
+   "prent": "helmspey",
+   "skepe": [
+    "suffolk",
+    "helmspey"
+   ],
+   "meer": [
+    [
+     "uboat.net",
+     "https://uboat.net/allies/merchants/ship/2652.html"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/SS_Suffolk_(1899)"
+    ]
+   ]
+  },
+  {
+   "id": "redders",
+   "prent": "storm-1902",
+   "skepe": [
+    "osprey",
+    "storm-1902",
+    "lyngenfjord"
+   ],
+   "meer": [
+    [
+     "The Heritage Portal",
+     "https://www.theheritageportal.co.za/article/south-african-maritime-catastrophe-photographed"
+    ],
+    [
+     "Lurie Norway",
+     "https://lurienorway.blogspot.com/2020/01/the-wreck-of-ss-lyngenfjord.html"
+    ]
+   ]
+  },
+  {
+   "id": "mis",
+   "prent": "zeepaard",
+   "skepe": [
+    "zeepaard",
+    "bosphorus",
+    "eliza-alice",
+    "cape-recife"
+   ],
+   "meer": [
+    [
+     "The Casual Observer",
+     "https://thecasualobserver.co.za/port-elizabeth-yore-sinking-zeepaard/"
+    ],
+    [
+     "St Francis Kromme Enviro-Trust",
+     "https://stfranciskrommetrust.co.za/coastal-treasure/shipwrecks-in-the-greater-st-francis-bay-area/"
+    ]
+   ]
+  },
+  {
+   "id": "land",
+   "prent": "sacramento",
+   "skepe": [
+    "sacramento"
+   ],
+   "meer": [
+    [
+     "The Heritage Portal",
+     "https://www.theheritageportal.co.za/article/early-shipwrecks-eastern-coast"
+    ],
+    [
+     "ShipLib",
+     "https://www.shiplib.org/portugal-uch/santissimo-sacramento-1647"
+    ]
+   ]
+  },
+  {
+   "id": "tyd",
+   "prent": "wrak-hout",
+   "skepe": [],
+   "meer": [
+    [
+     "Google Arts & Culture",
+     "https://artsandculture.google.com/story/igXxtG0zWYA2Pw"
+    ],
+    [
+     "NOAA",
+     "https://oceanexplorer.noaa.gov/wp-content/uploads/2024/08/maritime-heritage-ecology-fact-sheet.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "heel",
+   "prent": "bord-sacramento",
+   "skepe": [],
+   "meer": [
+    [
+     "Queen Anne’s Revenge Project",
+     "https://www.qaronline.org/blog/2017-12-15/conservation-highlights-electrolytic-reduction"
+    ],
+    [
+     "Royal Society of Chemistry",
+     "https://edu.rsc.org/feature/the-chemistry-of-shipwrecks/4015904.article"
+    ]
+   ]
+  }
+ ],
+ "teks": {
+  "af": {
+   "boeke": {
+    "oorlog": {
+     "titel": "Skepe in die oorlog",
+     "teks": [
+      "Hierdie twee was nie oorlogskepe nie. Een was met perde op pad na ’n oorlog. Die ander het tee en rubber gedra toe ’n U‑boot haar gesink het."
+     ],
+     "meer": [
+      "Die Helmspey en die U-516",
+      "Die Suffolk en haar perde"
+     ]
+    },
+    "redders": {
+     "titel": "Die mense wat kom help het",
+     "teks": [
+      "’n Tou, ’n brug van planke en blote hande. So het mense langs hierdie kus ander gehelp. Party van hulle het self nie teruggekom nie."
+     ],
+     "meer": [
+      "Foto’s van die groot storm van 1902",
+      "Die brug na die Lyngenfjord"
+     ]
+    },
+    "mis": {
+     "titel": "Mis, nag en strome",
+     "teks": [
+      "Hoekom het soveel skepe juis hier vergaan? Party kon niks sien nie. Ander is deur die see self na die rotse getrek."
+     ],
+     "meer": [
+      "Die nag van die Zeepaard",
+      "Nog wrakke by St Francis"
+     ]
+    },
+    "land": {
+     "titel": "Die lang pad oor land",
+     "teks": [
+      "Vir party mense was die skipbreuk net die begin. Hulle moes maande lank loop om hulp te kry. 72 mense van die Sacramento het die strand gehaal, maar net nege het hulp bereik."
+     ],
+     "plan": [
+      "Die mense van die Noord (1690), wat Kaap toe geloop het. Net vier het daar aangekom.",
+      "Die São João Baptista (1622): 279 mense het die strand gehaal en noordwaarts begin loop.",
+      "Wat hulle gedra en geëet het, en wie hulle gehelp het. Hiervoor soek ons nog bronne."
+     ],
+     "meer": [
+      "Ander skepe se mense wat ook geloop het",
+      "Die Sacramento en haar kanonne"
+     ]
+    },
+    "tyd": {
+     "titel": "Wat die see met ’n skip doen",
+     "teks": [
+      "’n Skip op die seebodem bly nie dieselfde nie. Die see breek haar stadig af, en diere kom daar woon."
+     ],
+     "plan": [
+      "Hout: paalwurms eet dit op. Net wat onder die sand lê, bly lank oor.",
+      "Yster: die sout laat dit roes, maar die skip kan nog dekades lank ’n skip lyk.",
+      "Nuwe bewoners: eers slym, dan spons en koraal, dan visse en krappe.",
+      "’n Speletjie: skuif die jare vorentoe en kyk hoe die wrak verander."
+     ],
+     "meer": [
+      "Prente: van skip tot wrak",
+      "Diere wat op wrakke woon"
+     ]
+    },
+    "heel": {
+     "titel": "Ou goed word weer heel",
+     "teks": [
+      "As iets uit die see kom, begin die werk eers. Sout wat binne-in droog word, kan selfs ’n yster kanon laat breek."
+     ],
+     "plan": [
+      "Hoekom ’n kanon eers in ’n bad moet lê. ’n Groot een kan sewe jaar of langer neem.",
+      "Hoe die houtskip Mary Rose 19 jaar lank natgespuit is.",
+      "Hoe gebreekte porselein weer bymekaarkom, met die bordspeletjie hier.",
+      "Wat die museum self herstel het. Dit moet ons by hulle hoor."
+     ],
+     "meer": [
+      "Kanonne in ’n elektriese bad",
+      "Hoe ’n ou houtskip bewaar word"
+     ]
+    }
+   },
+   "boektel": [
+    "1 storie",
+    "{n} stories",
+    "Binnekort"
+   ],
+   "plan": "Dit kom nog in hierdie boek",
+   "elders": [
+    "Lees nog verder",
+    "Hierdie skakels gaan na ander webwerwe. Party is net in Engels."
+   ]
+  },
+  "en": {
+   "boeke": {
+    "oorlog": {
+     "titel": "Ships in the war",
+     "teks": [
+      "These two were not warships. One was taking horses to a war. The other was carrying tea and rubber when a U-boat sank her."
+     ],
+     "meer": [
+      "The Helmspey and the U-516",
+      "The Suffolk and her horses"
+     ]
+    },
+    "redders": {
+     "titel": "The people who came to help",
+     "teks": [
+      "A rope, a bridge of planks and bare hands. That is how people along this coast helped others. Some of them did not come back."
+     ],
+     "meer": [
+      "Photos of the great storm of 1902",
+      "The bridge to the Lyngenfjord"
+     ]
+    },
+    "mis": {
+     "titel": "Fog, night and currents",
+     "teks": [
+      "Why were so many ships wrecked right here? Some could not see a thing. Others were pulled towards the rocks by the sea itself."
+     ],
+     "meer": [
+      "The night of the Zeepaard",
+      "More wrecks near St Francis"
+     ]
+    },
+    "land": {
+     "titel": "The long walk",
+     "teks": [
+      "For some people the shipwreck was only the beginning. They had to walk for months to find help. 72 people from the Sacramento reached the beach, but only nine reached help."
+     ],
+     "plan": [
+      "The people of the Noord (1690), who walked to the Cape. Only four arrived.",
+      "The São João Baptista (1622): 279 people reached the beach and started walking north.",
+      "What they carried and ate, and who helped them. We are still looking for sources."
+     ],
+     "meer": [
+      "People from other ships who also walked",
+      "The Sacramento and her cannons"
+     ]
+    },
+    "tyd": {
+     "titel": "What the sea does to a ship",
+     "teks": [
+      "A ship on the seabed does not stay the same. The sea slowly breaks her down, and animals move in."
+     ],
+     "plan": [
+      "Wood: shipworms eat it. Only what lies under the sand lasts long.",
+      "Iron: salt makes it rust, but it can keep the shape of a ship for decades.",
+      "New neighbours: first slime, then sponges and coral, then fish and crabs.",
+      "A game: move the years forward and watch the wreck change."
+     ],
+     "meer": [
+      "Pictures: from ship to wreck",
+      "Animals that live on wrecks"
+     ]
+    },
+    "heel": {
+     "titel": "Old things made whole",
+     "teks": [
+      "When something comes out of the sea, the work has only begun. Salt that dries inside can even break an iron cannon."
+     ],
+     "plan": [
+      "Why a cannon must first lie in a bath. A big one can take seven years or more.",
+      "How the wooden ship Mary Rose was sprayed wet for 19 years.",
+      "How broken porcelain comes together again, with the plate game here.",
+      "What the museum repaired itself. We must hear that from them."
+     ],
+     "meer": [
+      "Cannons in an electric bath",
+      "How an old wooden ship is saved"
+     ]
+    }
+   },
+   "boektel": [
+    "1 story",
+    "{n} stories",
+    "Coming soon"
+   ],
+   "plan": "Still to come in this book",
+   "elders": [
+    "Read even more",
+    "These links go to other websites."
+   ]
+  }
+ }
+}

@@ -9,8 +9,8 @@ import { kanse, slot } from "./slot.js";
 import { vul } from "./taal.js";
 import * as klank from "./klank.js";
 
-/** T: die woorde. wrakke: { id, naam, jaar, soort }. gevind(id): vir die merk op die tuisblad. storie(id): gaan na die storie. */
-export function sonar({ T, wrakke, gevind, storie }) {
+/** T: die woorde. wrakke: { id, naam, jaar, soort }. gevind(id): vir die merk op die tuisblad. storie(id): gaan na die storie. oprak(id): is sy storie op die rak? */
+export function sonar({ T, wrakke, gevind, storie, oprak }) {
   const spelle = {}; // elke vlak hou sy eie spel, sodat ’n mens kan wissel sonder om te verloor
   let vlak = null, spel = null, knoppies = [], randjies = [], besig = false, wag = null, mik = null;
   const letter = (k) => String.fromCharCode(65 + k), naam = (s) => `${letter(s % spel.n)}${Math.floor(s / spel.n) + 1}`; // A1, B4
@@ -212,6 +212,7 @@ export function sonar({ T, wrakke, gevind, storie }) {
     verder.addEventListener("click", () => { toeVel(); if (!spel.klaar()) terug.focus({ preventScroll: true }); });
     const leesknop = ikoonknop("storie", T.lees, "groot lig");
     leesknop.addEventListener("click", () => { toeVel(); storie(w.id); });
+    leesknop.hidden = !oprak(w.id);
     vel.classList.remove("verloor");
     vel.replaceChildren(skildery(w.id), el("div", { class: "velteks" },
       el("p", { class: "etiket", text: `${w.naam}, ${w.jaar}` }), el("h2", { id: "velkop", text: t.kop }), el("p", { text: t.kort }),

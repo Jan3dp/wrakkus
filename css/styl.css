@@ -51,7 +51,7 @@ section { margin-top: 2.8rem; }
 .oortjie .ikoon svg { display: block; width: 1.4rem; height: 1.4rem; } .oortjie[aria-current] { border-color: var(--pers); font-weight: 700; } .oortjie:hover { border-color: var(--lyn); } .oortjie[aria-current]:hover { border-color: var(--pers); }
 
 /* Die stories: rustige boekletters. Die blokletters bly vir die speletjies. */
-#blad > .kop h1, .storie, .boek, .boekkop h1, .hoofstukke b, #blad > section > h2, #blad > .volgende .skipkop { font-family: Literata, Georgia, serif; }
+#blad > .kop h1, .storie, .boek, #blad > section > h2, #blad > .volgende .skipkop { font-family: Literata, Georgia, serif; }
 #blad > .kop h1 { font-size: clamp(2.1rem, 8vw, 3.3rem); font-weight: 600; letter-spacing: -.015em; } #blad > section > h2 { font-size: 1.6rem; font-weight: 600; } .storie { line-height: 1.65; }
 #blad > .volgende .skipkop { font-weight: 600; }
 .boeke { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); margin: 0 -1rem; padding: 0; background: linear-gradient(90deg, rgb(20 8 0 / .5), transparent 5% 95%, rgb(20 8 0 / .5)), repeating-linear-gradient(90deg, transparent 0 118px, rgb(0 0 0 / .28) 118px 120px, rgb(255 220 170 / .05) 120px 121px), linear-gradient(#4b3020, #38220f); border: solid #5d3c22; border-width: 12px 10px 0; box-shadow: inset 0 18px 24px -10px rgb(0 0 0 / .6), 0 18px 22px -12px rgb(40 20 0 / .55); }
@@ -66,18 +66,15 @@ section { margin-top: 2.8rem; }
 .boektitel { position: absolute; z-index: 2; inset: 6.5% 7% auto 14%; font-weight: 600; font-size: clamp(1.12rem, 5.4vw, 1.75rem); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 1px 2px rgb(0 0 0 / .55); }
 .boekvoet { position: absolute; z-index: 2; inset: auto 7% 4.5% 14%; font-size: .82rem; text-shadow: 0 1px 2px #000; }
 .lint { position: absolute; z-index: 2; top: 0; right: 9%; width: .9rem; height: 2.4rem; background: #c8402f; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
-.b-oorlog { --lap: #7a3b2b; } .b-redders { --lap: #14212f; } .b-mis { --lap: #5b6a7c; } .b-land { --lap: #2b1f36; } .b-tyd { --lap: #07414f; } .b-heel { --lap: #75501c; }
-.b-oorlog img { object-position: 72% 50%; } .b-redders img { object-position: 82% 50%; } .b-mis img { object-position: 52% 50%; } .b-land img { object-position: 38% 50%; } .b-tyd img { object-position: 47% 50%; } .b-heel img { object-position: 47% 50%; }
+.b-sacramento { --lap: #2b1f36; } .b-zeepaard { --lap: #5b6a7c; } .b-osprey { --lap: #10203f; } .b-bosphorus { --lap: #2468a3; } .b-storm-1902 { --lap: #14212f; } .b-helmspey { --lap: #7a3b2b; }
+.b-sacramento img { object-position: 38% 50%; } .b-zeepaard img { object-position: 52% 50%; } .b-osprey img { object-position: 42% 50%; } .b-bosphorus img { object-position: 47% 50%; } .b-storm-1902 img { object-position: 82% 50%; } .b-helmspey img { object-position: 72% 50%; }
 @media (min-width: 700px) { .boeke { grid-template-columns: repeat(3, 1fr); margin: 0; } .boeke li { padding: 2.6rem 2.3rem 0 2rem; } .boek { --d: 36px; } .boektitel { font-size: clamp(1.4rem, 2.7vw, 1.75rem); } .boekvoet { font-size: .95rem; } }
 @media (prefers-reduced-motion: reduce) { .band { transition: none; } }
-.skepe ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: .4rem; } .skepe a { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* ’n Oop boek */
-.boekkop { display: grid; gap: 1.6rem; justify-items: center; margin-top: 1.2rem; } .boekkop .boek { width: min(62vw, 15rem); pointer-events: none; } .boekkop h1 { font-size: clamp(2.1rem, 8vw, 3.2rem); font-weight: 600; letter-spacing: -.015em; } .boekkop .onder { margin-top: .8rem; }
-@media (min-width: 700px) { .boekkop { grid-template-columns: 17rem 1fr; align-items: center; gap: 3rem; margin-top: 1.8rem; } .boekkop .boek { width: 100%; } .boekkop .boektitel { font-size: 1.6rem; } }
-.plan { padding: 1rem 1.2rem 1.2rem; background: var(--land); } .plan ul { list-style: disc; padding-left: 1.2rem; max-width: 40rem; } .plan li { margin-top: .5rem; }
-.hoofstukke { display: grid; gap: 1.2rem; margin-top: .9rem; } .hoofstukke a { display: grid; grid-template-columns: min(38vw, 15rem) minmax(0, 1fr); gap: 1.1rem; align-items: center; color: inherit; text-decoration: none; } .hoofstukke img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; } .hoofstukke b { display: block; margin: .1rem 0 .25rem; font-size: 1.3rem; line-height: 1.18; font-weight: 600; } .hoofstukke a:hover b { text-decoration: underline 3px var(--pers); }
-.elders { max-width: 38rem; margin-top: .6rem; } .elders a { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 60px; padding: .5rem 0; border-top: 1px solid var(--lyn); } .elders b { font-weight: 600; } .elders small { grid-row: 2; color: #40535c; } .elders .ikoon { grid-area: 1 / 2 / span 2; } .elders .ikoon svg { width: 1.5rem; height: 1.5rem; }
+/* ’n Storie: speel dadelik, en die res agter Lees meer */
+.toneelkop { position: relative; } .speelnou { position: absolute; right: 0; bottom: 1rem; display: inline-flex; align-items: center; gap: .6rem; min-height: 58px; padding: .4rem 1.4rem .4rem 1rem; border: 0; background: var(--pers); color: #fff; font-size: 1.25rem; font-weight: 700; box-shadow: 0 6px 16px -4px rgb(0 0 0 / .6); } .speelnou .ikoon svg { width: 1.9rem; height: 1.9rem; }
+.leesmeer { margin-top: 2.4rem; border: solid var(--lyn); border-width: 2px 0; } .leesmeer summary { display: flex; align-items: center; min-height: 64px; font: 600 1.4rem/1.1 Literata, Georgia, serif; cursor: pointer; } .leesmeer summary::-webkit-details-marker { display: none; } .leesmeer summary::after { content: ""; width: .7rem; height: .7rem; margin: -.3rem .4rem 0 auto; border: solid var(--pers); border-width: 0 3px 3px 0; transform: rotate(45deg); } .leesmeer[open] summary::after { margin-top: .3rem; transform: rotate(-135deg); } .leesmeer .spelkaart { margin: .6rem 0 1.4rem; }
+.storie { margin-bottom: 2rem; }
 
 /* Die speletjies: donker water, met die blokletters */
 .speeldeel, .speeldeel body { background: var(--nag); color: #fff; } .speeldeel .balk { color: #fff; } .speeldeel .dele { border-color: #3b6176; } .speeldeel .klankknop { border-color: #ffd76a; background: #ffd76a; color: var(--nag); } .speeldeel .klankknop.af { border-color: #6d8fa0; background: none; color: #a9c0ca; } .speeldeel .klankknop.af .streep { stroke: #ff7a5f; } .speeldeel .oortjie[aria-current] { border-color: #ffd76a; } .speeldeel .taalry button[aria-pressed="true"] { text-decoration-color: #ffd76a; } .speeldeel :focus-visible { outline-color: #ffd76a; }

@@ -633,100 +633,10 @@
   "Games"
  ],
  "rak": [
-  "The bookshelf",
-  "Looking for a certain ship?"
+  "The bookshelf"
  ],
  "gelees": "Read",
- "boeke": {
-  "oorlog": {
-   "titel": "Ships in the war",
-   "teks": [
-    "These two were not warships. One was taking horses to a war. The other was carrying tea and rubber when a U-boat sank her."
-   ],
-   "meer": [
-    "The Helmspey and the U-516",
-    "The Suffolk and her horses"
-   ]
-  },
-  "redders": {
-   "titel": "The people who came to help",
-   "teks": [
-    "A rope, a bridge of planks and bare hands. That is how people along this coast helped others. Some of them did not come back."
-   ],
-   "meer": [
-    "Photos of the great storm of 1902",
-    "The bridge to the Lyngenfjord"
-   ]
-  },
-  "mis": {
-   "titel": "Fog, night and currents",
-   "teks": [
-    "Why were so many ships wrecked right here? Some could not see a thing. Others were pulled towards the rocks by the sea itself."
-   ],
-   "meer": [
-    "The night of the Zeepaard",
-    "More wrecks near St Francis"
-   ]
-  },
-  "land": {
-   "titel": "The long walk",
-   "teks": [
-    "For some people the shipwreck was only the beginning. They had to walk for months to find help. 72 people from the Sacramento reached the beach, but only nine reached help."
-   ],
-   "plan": [
-    "The people of the Noord (1690), who walked to the Cape. Only four arrived.",
-    "The São João Baptista (1622): 279 people reached the beach and started walking north.",
-    "What they carried and ate, and who helped them. We are still looking for sources."
-   ],
-   "meer": [
-    "People from other ships who also walked",
-    "The Sacramento and her cannons"
-   ]
-  },
-  "tyd": {
-   "titel": "What the sea does to a ship",
-   "teks": [
-    "A ship on the seabed does not stay the same. The sea slowly breaks her down, and animals move in."
-   ],
-   "plan": [
-    "Wood: shipworms eat it. Only what lies under the sand lasts long.",
-    "Iron: salt makes it rust, but it can keep the shape of a ship for decades.",
-    "New neighbours: first slime, then sponges and coral, then fish and crabs.",
-    "A game: move the years forward and watch the wreck change."
-   ],
-   "meer": [
-    "Pictures: from ship to wreck",
-    "Animals that live on wrecks"
-   ]
-  },
-  "heel": {
-   "titel": "Old things made whole",
-   "teks": [
-    "When something comes out of the sea, the work has only begun. Salt that dries inside can even break an iron cannon."
-   ],
-   "plan": [
-    "Why a cannon must first lie in a bath. A big one can take seven years or more.",
-    "How the wooden ship Mary Rose was sprayed wet for 19 years.",
-    "How broken porcelain comes together again, with the plate game here.",
-    "What the museum repaired itself. We must hear that from them."
-   ],
-   "meer": [
-    "Cannons in an electric bath",
-    "How an old wooden ship is saved"
-   ]
-  }
- },
- "boektel": [
-  "1 story",
-  "{n} stories",
-  "Coming soon"
- ],
- "plan": "Still to come in this book",
  "leesmeer": "Read more",
- "elders": [
-  "Read even more",
-  "These links go to other websites."
- ],
  "sterre": [
   "{n} out of 3 stars",
   "of {n} stars"
@@ -734,5 +644,7 @@
  "klankstaat": [
   "Sound is on",
   "Sound is off"
- ]
+ ],
+ "onthou": "Remember this",
+ "speelnou": "Play now"
 }

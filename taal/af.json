@@ -633,100 +633,10 @@
   "Speletjies"
  ],
  "rak": [
-  "Die boekrak",
-  "Soek jy ’n sekere skip?"
+  "Die boekrak"
  ],
  "gelees": "Gelees",
- "boeke": {
-  "oorlog": {
-   "titel": "Skepe in die oorlog",
-   "teks": [
-    "Hierdie twee was nie oorlogskepe nie. Een was met perde op pad na ’n oorlog. Die ander het tee en rubber gedra toe ’n U‑boot haar gesink het."
-   ],
-   "meer": [
-    "Die Helmspey en die U-516",
-    "Die Suffolk en haar perde"
-   ]
-  },
-  "redders": {
-   "titel": "Die mense wat kom help het",
-   "teks": [
-    "’n Tou, ’n brug van planke en blote hande. So het mense langs hierdie kus ander gehelp. Party van hulle het self nie teruggekom nie."
-   ],
-   "meer": [
-    "Foto’s van die groot storm van 1902",
-    "Die brug na die Lyngenfjord"
-   ]
-  },
-  "mis": {
-   "titel": "Mis, nag en strome",
-   "teks": [
-    "Hoekom het soveel skepe juis hier vergaan? Party kon niks sien nie. Ander is deur die see self na die rotse getrek."
-   ],
-   "meer": [
-    "Die nag van die Zeepaard",
-    "Nog wrakke by St Francis"
-   ]
-  },
-  "land": {
-   "titel": "Die lang pad oor land",
-   "teks": [
-    "Vir party mense was die skipbreuk net die begin. Hulle moes maande lank loop om hulp te kry. 72 mense van die Sacramento het die strand gehaal, maar net nege het hulp bereik."
-   ],
-   "plan": [
-    "Die mense van die Noord (1690), wat Kaap toe geloop het. Net vier het daar aangekom.",
-    "Die São João Baptista (1622): 279 mense het die strand gehaal en noordwaarts begin loop.",
-    "Wat hulle gedra en geëet het, en wie hulle gehelp het. Hiervoor soek ons nog bronne."
-   ],
-   "meer": [
-    "Ander skepe se mense wat ook geloop het",
-    "Die Sacramento en haar kanonne"
-   ]
-  },
-  "tyd": {
-   "titel": "Wat die see met ’n skip doen",
-   "teks": [
-    "’n Skip op die seebodem bly nie dieselfde nie. Die see breek haar stadig af, en diere kom daar woon."
-   ],
-   "plan": [
-    "Hout: paalwurms eet dit op. Net wat onder die sand lê, bly lank oor.",
-    "Yster: die sout laat dit roes, maar die skip kan nog dekades lank ’n skip lyk.",
-    "Nuwe bewoners: eers slym, dan spons en koraal, dan visse en krappe.",
-    "’n Speletjie: skuif die jare vorentoe en kyk hoe die wrak verander."
-   ],
-   "meer": [
-    "Prente: van skip tot wrak",
-    "Diere wat op wrakke woon"
-   ]
-  },
-  "heel": {
-   "titel": "Ou goed word weer heel",
-   "teks": [
-    "As iets uit die see kom, begin die werk eers. Sout wat binne-in droog word, kan selfs ’n yster kanon laat breek."
-   ],
-   "plan": [
-    "Hoekom ’n kanon eers in ’n bad moet lê. ’n Groot een kan sewe jaar of langer neem.",
-    "Hoe die houtskip Mary Rose 19 jaar lank natgespuit is.",
-    "Hoe gebreekte porselein weer bymekaarkom, met die bordspeletjie hier.",
-    "Wat die museum self herstel het. Dit moet ons by hulle hoor."
-   ],
-   "meer": [
-    "Kanonne in ’n elektriese bad",
-    "Hoe ’n ou houtskip bewaar word"
-   ]
-  }
- },
- "boektel": [
-  "1 storie",
-  "{n} stories",
-  "Binnekort"
- ],
- "plan": "Dit kom nog in hierdie boek",
  "leesmeer": "Lees meer",
- "elders": [
-  "Lees nog verder",
-  "Hierdie skakels gaan na ander webwerwe. Party is net in Engels."
- ],
  "sterre": [
   "{n} uit 3 sterre",
   "van {n} sterre"
@@ -734,5 +644,7 @@
  "klankstaat": [
   "Klank is aan",
   "Klank is af"
- ]
+ ],
+ "onthou": "Onthou dit",
+ "speelnou": "Speel nou"
 }

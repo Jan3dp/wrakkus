@@ -27,6 +27,9 @@ export function el(naam, eienskappe = {}, ...kinders) {
   return e;
 }
 
+/** ’n Geskilderde prent, groot of klein na gelang van die skerm. sizes: hoe breed dit op die blad staan. */
+export const skildery = (naam, klas = null, sizes = "(max-width: 700px) 100vw, 1000px") => el("img", { src: `beelde/${naam}.webp`, srcset: `beelde/${naam}-klein.webp 600w, beelde/${naam}.webp 1200w`, sizes, alt: "", width: 1200, height: 800, class: klas, draggable: "false" });
+
 export async function laai(pad) {
   const r = await fetch(pad);
   if (!r.ok) throw new Error(`${pad}: ${r.status}`);

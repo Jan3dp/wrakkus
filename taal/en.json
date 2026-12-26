@@ -94,7 +94,7 @@
  "duiktel": "Found: {a} of 3",
  "duikklaar": "You found all three!",
  "duikding": "Something in the dark",
- "duiknota": "We drew this dive ourselves. The things in it are true, but they do not lie like this under the sea.",
+ "duiknota": "This dive is made up. The things in it are true, but they do not lie like this under the sea.",
  "bord": {
   "title": "The broken plate",
   "text": "The sea broke a plate. Can you put it back together?",
@@ -423,7 +423,7 @@
   "merk": "Badge earned"
  },
  "bronkop": "About this website",
- "bronsê": "Every fact says where we found it. Where the sources disagree, we say so. The pictures are our own drawings and do not show exactly what the ships looked like.",
+ "bronsê": "Every fact says where we found it. Where the sources disagree, we say so. The pictures were made with AI from our own sketches. They do not show exactly what the ships looked like.",
  "wrakke": {
   "sacramento": {
    "kop": "The ship with the porcelain",

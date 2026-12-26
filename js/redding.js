@@ -1,7 +1,7 @@
 // Die redding met die broekboei: eers span jy die toue, dan trek jy mense een vir een tussen die golwe deur land toe.
 // Trek jy in ’n golf, word die mens nat en skuur die tou deur. Drie keer, en die redding misluk: die broekboei gly eers terug skip toe,
 // dan breek die tou. Regte mense het in dié storm gesterf, daarom wys ons nooit dat iemand val of verdrink nie.
-import { el } from "./gedeel.js";
+import { el, skildery } from "./gedeel.js";
 import { skommel } from "./reels.js";
 import { ikoonknop, stelIkoon, vlakpil } from "./ikone.js";
 import { kanse, maakVel, slot } from "./slot.js";
@@ -228,7 +228,7 @@ export function redding({ T, wrak, bronne }) {
     loop = requestAnimationFrame(rol);
   }
   function wysEinde(verloor) {
-    slot({ veld, vel, W, teks: verloor ? W.verloor[vlak ? 1 : 0] : W.einde[vlak], verloor, laaste: vlak === VLAKKE.length - 1, prent: el("img", { class: "heelbord", src: `beelde/${verloor ? "redding" : "kenteken"}-${wrak.id}.svg`, alt: "", width: 200, height: 200 }),
+    slot({ veld, vel, W, teks: verloor ? W.verloor[vlak ? 1 : 0] : W.einde[vlak], verloor, laaste: vlak === VLAKKE.length - 1, prent: verloor ? skildery(`redding-${wrak.id}`, "heelbord") : el("img", { class: "heelbord", src: `beelde/kenteken-${wrak.id}.svg`, alt: "", width: 200, height: 200 }),
       bron: verloor ? null : bronne(wrak.redding[vlak]), verder: () => bou(vlak + 1), weer: () => bou() });
   }
 

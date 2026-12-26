@@ -1,11 +1,10 @@
 // Die hele werf is klein, so alles word met die eerste besoek gebêre en werk dan sonder internet.
 // Ons deel die adres met Ons Helde: raak net aan kasse wat met "skeepswrakke:" begin.
 // Verhoog WEERGAWE as LÊERS verander.
-const VOOR = "skeepswrakke:", WEERGAWE = "0.8.1", KAS = VOOR + WEERGAWE;
-const LÊERS = ["index.html",
+const VOOR = "skeepswrakke:", WEERGAWE = "0.9", KAS = VOOR + WEERGAWE;
+const LÊERS = [
+  "index.html",
   "manifest.webmanifest",
-  "beelde/bord-sacramento.svg",
-  "beelde/cape-recife.svg",
   "beelde/ding-anker.svg",
   "beelde/ding-boei.svg",
   "beelde/ding-hoefyster.svg",
@@ -23,26 +22,10 @@ const LÊERS = ["index.html",
   "beelde/ding-spyker.svg",
   "beelde/ding-straat.svg",
   "beelde/ding-veer.svg",
-  "beelde/duik-cape-recife.svg",
-  "beelde/duik-eliza-alice.svg",
-  "beelde/duik-lady-head.svg",
-  "beelde/duik-lyngenfjord.svg",
-  "beelde/duik-osprey.svg",
-  "beelde/duik-suffolk.svg",
-  "beelde/eliza-alice.svg",
-  "beelde/kanon-osprey.svg",
   "beelde/kenteken-osprey.svg",
   "beelde/kenteken-sacramento.svg",
   "beelde/kenteken-storm-1902.svg",
-  "beelde/lady-head.svg",
-  "beelde/lyngenfjord.svg",
-  "beelde/osprey.svg",
-  "beelde/redding-storm-1902.svg",
-  "beelde/sacramento.svg",
   "beelde/sand.svg",
-  "beelde/storm-1902.svg",
-  "beelde/suffolk.svg",
-  "beelde/tuis.svg",
   "beelde/water.svg",
   "css/rokkitt.woff2",
   "css/styl.css",
@@ -71,7 +54,6 @@ const LÊERS = ["index.html",
   "ikoon/ikoon.svg",
   "ikoon/ikoon-180.png",
   "ikoon/ikoon-192.png",
-  "beelde/bosphorus.svg",
   "beelde/kenteken-bosphorus.svg",
   "beelde/kenteken-zeepaard.svg",
   "beelde/leidraad-almal.svg",
@@ -83,16 +65,32 @@ const LÊERS = ["index.html",
   "beelde/leidraad-rif.svg",
   "beelde/leidraad-son.svg",
   "beelde/leidraad-verkoop.svg",
-  "beelde/leidrade-zeepaard.svg",
-  "beelde/ratte-bosphorus.svg",
-  "beelde/zeepaard.svg",
-  "beelde/helmspey.svg",
   "beelde/kenteken-helmspey.svg",
-  "beelde/myne-helmspey.svg",
   "js/ikone.js",
   "js/myne.js",
   "js/ingenieur.js",
-  "js/speurder.js"];
+  "js/speurder.js",
+  "beelde/bord-sacramento-klein.webp",
+  "beelde/bosphorus-klein.webp",
+  "beelde/cape-recife-klein.webp",
+  "beelde/eliza-alice-klein.webp",
+  "beelde/helmspey-klein.webp",
+  "beelde/kanon-osprey-klein.webp",
+  "beelde/lady-head-klein.webp",
+  "beelde/leidrade-zeepaard-klein.webp",
+  "beelde/lyngenfjord-klein.webp",
+  "beelde/myne-helmspey-klein.webp",
+  "beelde/osprey-klein.webp",
+  "beelde/porselein.webp",
+  "beelde/ratte-bosphorus-klein.webp",
+  "beelde/redding-storm-1902-klein.webp",
+  "beelde/sacramento-klein.webp",
+  "beelde/storm-1902-klein.webp",
+  "beelde/suffolk-klein.webp",
+  "beelde/tuis-klein.webp",
+  "beelde/wrak-hout-klein.webp",
+  "beelde/wrak-yster-klein.webp",
+  "beelde/zeepaard-klein.webp"];
 const WAG = 4000;
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(KAS)
@@ -115,7 +113,8 @@ self.addEventListener("fetch", (e) => {
       const u = new URL(q.url);
       u.search = u.hash = "";
       if (u.pathname.endsWith("/")) u.pathname += "index.html";
-      return (await (await caches.open(KAS)).match(u.href, { ignoreVary: true })) ?? net;
+      const kas = await caches.open(KAS), soek = (h) => kas.match(h, { ignoreVary: true });
+      return (await soek(u.href)) ?? (await soek(u.href.replace(/\.webp$/, "-klein.webp"))) ?? net; // van ’n groot prent is net die kleintjie gebêre
     }
   })());
 });

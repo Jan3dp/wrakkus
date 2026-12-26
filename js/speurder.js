@@ -1,6 +1,6 @@
 // Die speurder: sit die leidrade van ’n skipbreuk in die regte volgorde. In die laaste vlak is party stories vals.
 // Elke fout laat die kers korter brand. Is die kers uit, verloor jy die vlak. Daar is geen horlosie nie.
-import { el } from "./gedeel.js";
+import { el, skildery } from "./gedeel.js";
 import { skommel } from "./reels.js";
 import { vlakpil } from "./ikone.js";
 import { kanse, maakVel, slot } from "./slot.js";
@@ -95,7 +95,7 @@ export function speurder({ T, wrak, bronne }) {
   function wysEinde(verloor) {
     const b = wrak.leidrade[vlak];
     slot({ veld, vel, W, teks: verloor ? W.verloor : W.einde[vlak], verloor, laaste: vlak === VLAKKE.length - 1,
-      prent: el("img", { class: "heelbord", src: `beelde/${verloor ? "leidrade" : "kenteken"}-${wrak.id}.svg`, alt: "", width: 200, height: 200 }),
+      prent: verloor ? skildery(`leidrade-${wrak.id}`, "heelbord") : el("img", { class: "heelbord", src: `beelde/kenteken-${wrak.id}.svg`, alt: "", width: 200, height: 200 }),
       bron: !verloor && b.length ? bronne(b) : null, verder: () => bou(vlak + 1), weer: () => bou() });
   }
   return { inhoud: [veld, vel], begin: () => { klank.vooraf(); bou(0); }, stop: () => {} };

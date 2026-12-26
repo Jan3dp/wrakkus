@@ -1,6 +1,6 @@
 // Die ingenieur: sit ratte op die asse sodat die enjin die skroef draai. Raak die tande nie, of is ’n rat te groot, draai niks.
 // In die laaste vlak moet die skroef vinniger as die enjin draai. Elke toets kos stoom. Is die stoom op, verloor jy die vlak.
-import { el } from "./gedeel.js";
+import { el, skildery } from "./gedeel.js";
 import { skommel } from "./reels.js";
 import { ikoonknop, vlakpil } from "./ikone.js";
 import { kanse, maakVel, slot } from "./slot.js";
@@ -248,7 +248,7 @@ export function ingenieur({ T, wrak, bronne }) {
   }
   function wysEinde(verloor) {
     slot({ veld, vel, W, teks: verloor ? W.verloor[vlak === 2 ? 1 : 0] : W.einde[vlak], verloor, laaste: vlak === LEGKAARTE.length - 1,
-      prent: el("img", { class: "heelbord", src: `beelde/${verloor ? "ratte" : "kenteken"}-${wrak.id}.svg`, alt: "", width: 200, height: 200 }),
+      prent: verloor ? skildery(`ratte-${wrak.id}`, "heelbord") : el("img", { class: "heelbord", src: `beelde/kenteken-${wrak.id}.svg`, alt: "", width: 200, height: 200 }),
       bron: verloor || !wrak.ratte[vlak].length ? null : bronne(wrak.ratte[vlak]), verder: () => bou(vlak + 1), weer: () => bou() });
   }
   sv.addEventListener("click", (ev) => { // die naaste as, want die toneel kan tussen druk en los oorgeteken word

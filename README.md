@@ -1,4 +1,4 @@
-# Wreck Coast / Wrakkus (proef 0.8.1)
+# Wreck Coast / Wrakkus (proef 0.9)
 
 ’n Proefwebwerf oor skeepswrakke om Kaap St Francis, in Afrikaans en Engels. Dit is **nie** ’n amptelike museumwebwerf nie. Die feite moet nog deur kenners nagegaan word.
 
@@ -24,7 +24,7 @@ Die lêers in hierdie vouer is die webwerf self. Maak ’n repo met die naam `wr
 - `groep` in `inhoud/wrakke.json` is `museum` of `kus`, en bepaal onder watter opskrif ’n skip staan. ’n Wrak het ’n `duik`, `bord`, `leidrade`, `kanon`, `ratte`, `myne` of `redding`, of twee daarvan. `"soek": false` hou dit uit die soektog. Met `kenteken` verdien die eerste een die kenteken.
 - `js/reels.js`: die reëls van die soektog. `js/sonar.js`: die soektog op die skerm. `js/duik.js`: die duik. `js/bord.js` en `js/bordprent.js`: die porselein-legkaart. `js/kanon.js`: die skyfskiet. `js/redding.js`: die redding met die broekboei. `js/speurder.js`: die leidrade in volgorde. `js/ingenieur.js`: die ratte. `js/myne.js`: die mynveër. `js/ikone.js`: die prentjies op die knoppies. `js/slot.js`: die paneel aan die einde van ’n vlak. `js/tuis.js`: die bladsye.
 - `js/volspel.js`: die volskermraam, oorgeneem uit Ons Helde v11.11.
-- `beelde/`: ons eie tekeninge. Vir ’n geskilderde prent: verander die lêernaam in `js/tuis.js` en `js/sonar.js`.
+- `beelde/`: die `.webp`-prente is met ChatGPT gemaak volgens ons eie sketse en opdragte. Elkeen het ’n groot (1200) en ’n `-klein` (600) weergawe. Die `.svg`-kentekens, dinge en leidrade is ons eie tekeninge. `romp` in `inhoud/wrakke.json` (`hout` of `yster`) kies die wrak onder die see.
 - Verander jy lêers, verhoog `WEERGAWE` in `sw.js`.
 
 ## Vaste reëls

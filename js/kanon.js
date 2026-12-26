@@ -1,6 +1,6 @@
 // Skyfskiet: lig of sak die loop tot die koeël die drywende teiken tref. Elke skoot leer jou iets vir die volgende een.
 // Geen mense of ander skepe nie, en geen horlosie nie. Is die koeëls op voordat al die teikens raak is, verloor jy die vlak.
-import { el } from "./gedeel.js";
+import { el, skildery } from "./gedeel.js";
 import { ikoon, ikoonknop, vlakpil } from "./ikone.js";
 import { kanse, maakVel, slot } from "./slot.js";
 import * as klank from "./klank.js";
@@ -165,7 +165,7 @@ export function kanon({ T, wrak, bronne }) {
     wag = setTimeout(() => wysEinde(true), 1400);
   }
   function wysEinde(verloor) {
-    slot({ veld, vel, W, teks: verloor ? W.verloor : W.einde[vlak], verloor, laaste: vlak === VLAKKE.length - 1, prent: el("img", { class: "heelbord", src: `beelde/${verloor ? "kanon" : "kenteken"}-${wrak.id}.svg`, alt: "", width: 200, height: 200 }),
+    slot({ veld, vel, W, teks: verloor ? W.verloor : W.einde[vlak], verloor, laaste: vlak === VLAKKE.length - 1, prent: verloor ? skildery(`kanon-${wrak.id}`, "heelbord") : el("img", { class: "heelbord", src: `beelde/kenteken-${wrak.id}.svg`, alt: "", width: 200, height: 200 }),
       bron: verloor ? null : bronne(wrak.kanon[vlak]), verder: () => bou(vlak + 1), weer: () => bou() });
   }
 

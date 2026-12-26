@@ -1,6 +1,6 @@
 // Die mynveër: maak die see oop, blok vir blok. Die getal sê hoeveel van die agt blokke rondom ’n myn het.
 // Tref jy ’n myn, kos dit ’n hart. Is die harte op, verloor jy. Die eerste blok is altyd veilig. Niemand kom seer nie.
-import { el } from "./gedeel.js";
+import { el, skildery } from "./gedeel.js";
 import { ikoon, ikoonknop, vlakpil } from "./ikone.js";
 import { skommel } from "./reels.js";
 import { kanse, maakVel, slot } from "./slot.js";
@@ -111,7 +111,7 @@ export function mynveer({ T, wrak, bronne }) {
     klaar = true;
     if (!verloor) bord.classList.add("veilig"); // die skepe vaar deur
     wag = setTimeout(() => slot({ veld, vel, W, teks: verloor ? W.verloor : W.einde[vlak], verloor, laaste: vlak === VLAKKE.length - 1,
-      prent: el("img", { class: "heelbord", src: `beelde/${verloor ? "myne" : "kenteken"}-${wrak.id}.svg`, alt: "", width: 200, height: 200 }),
+      prent: verloor ? skildery(`myne-${wrak.id}`, "heelbord") : el("img", { class: "heelbord", src: `beelde/kenteken-${wrak.id}.svg`, alt: "", width: 200, height: 200 }),
       bron: verloor || !wrak.myne[vlak].length ? null : bronne(wrak.myne[vlak]), verder: () => bou(vlak + 1), weer: () => bou() }), verloor ? 2200 : 2600);
   }
 

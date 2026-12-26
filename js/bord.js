@@ -1,7 +1,7 @@
 // Die porselein-legkaart: sleep die skerwe terug op die bord. Elke verkeerde plek, en elke bietjie hulp, bring die see nader.
 // Is die kanse op, spoel die skerwe weg. Daar is geen horlosie nie. Met die sleutelbord tel net die hulp, want elke stap is ’n los.
 import { el } from "./gedeel.js";
-import { bordTeken, breek, C, f, R, rng } from "./bordprent.js";
+import { breek, C, f, R, rng } from "./bordprent.js";
 import { ikoonknop, vlakpil } from "./ikone.js";
 import { kanse, maakVel, slot } from "./slot.js";
 import { vul } from "./taal.js";
@@ -90,8 +90,7 @@ export function bord({ T, wrak, bronne }) {
     if (V.weg) { st.sort((a, b) => a.A - b.A); [weg] = st.splice(3, 1); }
     const r = rng(V.saad + 99);
     st = st.map((s) => [r(), s]).sort((a, b) => a[0] - b[0]).map((a) => a[1]);
-    const prent = vorm("g", { id: "bordprent" });
-    prent.innerHTML = bordTeken();
+    const prent = vorm("g", { id: "bordprent" }, vorm("circle", { cx: C, cy: C, r: R - 1, fill: "#eef3f1" }), vorm("image", { href: "beelde/porselein.webp", x: C - R, y: C - R, width: 2 * R, height: 2 * R }));
     const defs = vorm("defs", {}, prent);
     plan = { sand: vorm("rect", { class: "sand", width: 5000, height: 5000 }), see: vorm("path", { class: "gety", d: `M-3000 0${"q25 -14 50 0t50 0".repeat(60)}V4000H-3000Z` }), vas: vorm("g"), los: vorm("g") };
     sv.replaceChildren(defs, plan.sand, vorm("circle", { class: "plek", cx: C, cy: C, r: R + 4 }));

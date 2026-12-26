@@ -1,11 +1,11 @@
 // Die duik: ’n donker seebodem en ’n lig wat die vinger, muis of sleutelbord volg. Drie dinge vertel elk ’n ware feit.
-import { el } from "./gedeel.js";
+import { el, skildery } from "./gedeel.js";
 import { vul } from "./taal.js";
 import * as klank from "./klank.js";
 
 /** wrak.duik: [ding, x%, y%, bronne]. tekste: een sin by elke ding. bronne(lys): ’n element met die skakels. */
 export function duik({ T, wrak, tekste, bronne }) {
-  const veld = el("div", { class: "duikveld" }, el("img", { src: `beelde/duik-${wrak.id}.svg`, alt: "", width: 800, height: 600, draggable: "false" }));
+  const veld = el("div", { class: "duikveld" }, skildery(`wrak-${wrak.romp}`));
   const donker = el("div", { class: "donker" });
   const wat = el("div", { class: "duikwat", role: "status" }, el("p", { text: T.duikhoe }));
   const teller = el("p", { class: "teller", text: vul(T.duiktel, { a: 0 }) });

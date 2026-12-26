@@ -284,7 +284,8 @@
       "kromme"
      ]
     ]
-   ]
+   ],
+   "romp": "hout"
   },
   {
    "id": "bosphorus",
@@ -422,7 +423,8 @@
       "csf"
      ]
     ]
-   ]
+   ],
+   "romp": "hout"
   },
   {
    "id": "helmspey",
@@ -514,7 +516,8 @@
       "news24"
      ]
     ]
-   ]
+   ],
+   "romp": "yster"
   },
   {
    "id": "lyngenfjord",
@@ -562,7 +565,8 @@
       "noorweg"
      ]
     ]
-   ]
+   ],
+   "romp": "yster"
   },
   {
    "id": "eliza-alice",
@@ -610,7 +614,8 @@
       "news24"
      ]
     ]
-   ]
+   ],
+   "romp": "hout"
   },
   {
    "id": "suffolk",
@@ -663,7 +668,8 @@
       "wiki"
      ]
     ]
-   ]
+   ],
+   "romp": "yster"
   }
  ]
 }

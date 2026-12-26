@@ -1,7 +1,7 @@
 // Die wrak-soektog, soos die ou speletjie met skepe op ruitjiespapier: kies ’n blok (B4), en hoor of dit raak of mis is.
 // Elke mis kos ’n lewe, en ’n hele wrak gee lewens terug. Is die lewens op, wys ons waar die wrakke gelê het.
 // Die reëls self is in js/reels.js.
-import { el, lees, stoor } from "./gedeel.js";
+import { el, lees, stoor, skildery } from "./gedeel.js";
 import { maakOefening, maakSpel, skommel, VLAKKE } from "./reels.js";
 import { vanBo } from "./skip.js";
 import { ikoon, ikoonknop, stelIkoon, vlakpil } from "./ikone.js";
@@ -185,7 +185,7 @@ export function sonar({ T, wrakke, gevind, storie }) {
     wag = setTimeout(() => {
       besig = false;
       slot({ veld: speelveld, vel, W: { ...T.spel, probeer: T.bord.probeer }, teks: T.verloor, verloor: true, laaste: true, bron: null,
-        prent: el("img", { src: "beelde/tuis.svg", alt: "", width: 900, height: 700 }), weer: () => { vel.hidden = true; speelveld.inert = false; nuut(vlak); kies(vlak); } });
+        prent: skildery("tuis"), weer: () => { vel.hidden = true; speelveld.inert = false; nuut(vlak); kies(vlak); } });
     }, 2600);
   }
 
@@ -201,7 +201,7 @@ export function sonar({ T, wrakke, gevind, storie }) {
     const leesknop = ikoonknop("storie", T.lees, "groot lig");
     leesknop.addEventListener("click", () => { toeVel(); storie(w.id); });
     vel.classList.remove("verloor");
-    vel.replaceChildren(el("img", { src: `beelde/${w.id}.svg`, alt: "", width: 800, height: 500 }), el("div", { class: "velteks" },
+    vel.replaceChildren(skildery(w.id), el("div", { class: "velteks" },
       el("p", { class: "etiket", text: `${w.naam}, ${w.jaar}` }), el("h2", { id: "velkop", text: t.kop }), el("p", { text: t.kort }),
       el("div", { class: "knopry" }, verder, leesknop)));
     speelveld.inert = true;

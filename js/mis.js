@@ -2,7 +2,7 @@
 // Drie stampe en die skip sit vas. Gryp ’n lantern vir meer lig. Die reëls (maakVaart) werk sonder enige skerm, sodat dit apart getoets kan word.
 import { el, kenteken, skildery } from "./gedeel.js";
 import { vlakpil } from "./ikone.js";
-import { kanse, maakVel, slot } from "./slot.js";
+import { gewen, kanse, maakVel, slot } from "./slot.js";
 import * as klank from "./klank.js";
 
 export const B = 400; // die see is 400 breed; die hoogte hang van die skerm af
@@ -201,7 +201,7 @@ export function mis({ T, wrak, bronne }) {
       if (uit === "raak" || uit === "verloor") { skud = 1; klank.kraak(); telbord.wys(vaart.lewens); sê.textContent = uit === "raak" ? W.raak : W.vas; navigator.vibrate?.(120); }
       if (uit === "lig") { klank.plas(); sê.textContent = W.lig; }
       if (uit === "wen") { klank.brander(); sê.textContent = W.oop; }
-      if (uit === "wen" || uit === "verloor") { wag = setTimeout(() => wysEinde(uit === "verloor"), 1700); break; }
+      if (uit === "wen" || uit === "verloor") { if (uit === "wen") gewen(veld); wag = setTimeout(() => wysEinde(uit === "verloor"), 1700); break; }
     }
     verf();
   }

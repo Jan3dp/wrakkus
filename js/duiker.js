@@ -3,8 +3,9 @@
 // Is jou lug op, trek die boot jou veilig op, maar wat jy gedra het, bly onder. Die reëls (maakDuik) werk sonder enige skerm, sodat dit apart getoets kan word (simduik.mjs).
 // Die wrak self is uitgedink, en elke keer anders. Die dinge is regte museumdinge, sien inhoud/duikboek.json.
 import { el, goedprent } from "./gedeel.js";
+import { duikdele } from "./duikdele.js";
 import { ikoon, vlakpil } from "./ikone.js";
-import { maakVel, slot } from "./slot.js";
+import { gewen, maakVel, slot } from "./slot.js";
 import { vul } from "./taal.js";
 import * as klank from "./klank.js";
 
@@ -140,6 +141,7 @@ export function duiker({ T, boek }) {
   });
   const doek = el("canvas", { class: "misdoek", tabindex: 0, role: "application", "aria-label": `${W.title}. ${W.sleutels}` });
   const c = doek.getContext("2d"), donker = document.createElement("canvas"), dc = donker.getContext("2d");
+  const { sirkel, tenk, duikman } = duikdele(c);
   const lugbalk = el("i"), lugsr = el("span", { class: "sr" }), meter = el("div", { class: "lugmeter" }, ikoon("tenk"), el("span", { class: "lugbuis" }, lugbalk), lugsr);
   const vangs = el("div", { class: "vangs" });
   const plan = el("div", { class: "duikplan" });
@@ -164,7 +166,6 @@ export function duiker({ T, boek }) {
     kx += (x - kx) * k; ky += (y - ky) * k;
   }
   const klaar = (i) => i.complete && i.naturalWidth > 0;
-  const sirkel = (x, y, r, k) => { c.fillStyle = k; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
   const patroon = {};
   function vul2(naam, x, y, b, h, skaal) { // vul ’n vlak met ’n geverfde tekstuur
     const i = prent[naam];
@@ -248,12 +249,6 @@ export function duiker({ T, boek }) {
     const b = s.bottel;
     if (!b.weg) { c.save(); c.translate(b.x, b.y + 2); c.rotate(0.16); tenk(0, 0, 11, 34); c.restore(); }
   }
-  function tenk(x, y, b, h) {
-    const g = c.createLinearGradient(x - b / 2, 0, x + b / 2, 0); g.addColorStop(0, "#c98a10"); g.addColorStop(0.35, "#ffe27a"); g.addColorStop(1, "#a96a08");
-    c.fillStyle = "#39454c"; c.fillRect(x - 2.5, y - h / 2 - 6, 5, 7); c.fillRect(x - 5, y - h / 2 - 7, 10, 3);
-    c.fillStyle = g; c.beginPath(); c.roundRect(x - b / 2, y - h / 2, b, h, b / 2.2); c.fill();
-    c.fillStyle = "rgb(40 30 10 / .5)"; c.fillRect(x - b / 2, y - h / 6, b, 2.5);
-  }
   function haai(h, spook) {
     const l = Math.sign(h.kyk || 1), sw = Math.sin(s.t * (h.jaag ? 13 : 5) + h.y) * 6;
     c.save(); c.translate(h.x, h.y); c.scale(l * 0.86, 0.86); c.rotate(tussen(h.vy / 300, -0.35, 0.35));
@@ -302,26 +297,6 @@ export function duiker({ T, boek }) {
     if (p.uit > 0.02) { c.fillStyle = "#8d9d38"; c.beginPath(); c.ellipse(l + 3, y, 11, 8.5, 0, 0, 7); c.fill(); c.strokeStyle = "#1c240a"; c.lineWidth = 1.8; c.beginPath(); c.moveTo(l + 13, y + 1); c.lineTo(l + 4, y + 4); c.stroke(); sirkel(l + 6, y - 4, 2.7, "#fff6c0"); sirkel(l + 7, y - 4, 1.4, "#111"); }
     c.restore();
   }
-  function duikman() {
-    c.save(); c.translate(s.x, s.y); c.scale(rig * 0.82, 0.82); c.rotate(hoek);
-    if (s.seer && Math.floor(s.t * 11) % 2) c.globalAlpha = 0.45;
-    const a = Math.sin(skop) * 7;
-    c.lineCap = "round"; c.lineJoin = "round";
-    for (const [v, k] of [[-a, "#16242d"], [a, "#223642"]]) { // bene en vinne
-      c.strokeStyle = k; c.lineWidth = 7.5; c.beginPath(); c.moveTo(-13, 3); c.quadraticCurveTo(-24, 3 + v * 0.5, -34, 3 + v); c.stroke();
-      c.fillStyle = "#f0a52c"; c.beginPath(); c.moveTo(-33, 0 + v); c.quadraticCurveTo(-45, -3 + v * 1.5, -57, -4 + v * 2); c.quadraticCurveTo(-58, 3 + v * 2, -55, 8 + v * 2); c.quadraticCurveTo(-44, 8 + v * 1.5, -33, 6 + v); c.fill();
-    }
-    c.save(); c.translate(-3, -9.5); c.rotate(Math.PI / 2 + 0.05); tenk(0, 0, 9.5, 27); c.restore();
-    const g = c.createLinearGradient(0, -8, 0, 11); g.addColorStop(0, "#3c5a6b"); g.addColorStop(1, "#14222b");
-    c.fillStyle = g; c.beginPath(); c.moveTo(-17, 0); c.quadraticCurveTo(-10, -8, 8, -7); c.quadraticCurveTo(17, -6, 18, 1); c.quadraticCurveTo(15, 10, 0, 9); c.quadraticCurveTo(-14, 9, -17, 0); c.fill();
-    c.strokeStyle = "#d6532f"; c.lineWidth = 3; c.beginPath(); c.moveTo(-9, 5.500); c.quadraticCurveTo(2, 7, 13, 3); c.stroke();
-    c.strokeStyle = "#1f333f"; c.lineWidth = 6.5; c.beginPath(); c.moveTo(9, 4); c.quadraticCurveTo(20, 13, 32, 7); c.stroke(); // arm met die lamp
-    sirkel(33, 6.5, 3.4, "#e0a981"); c.fillStyle = "#e9edf0"; c.beginPath(); c.roundRect(33, 2.500, 10, 7.5, 2); c.fill(); sirkel(43.500, 6.200, 3.900, "#fff7c4");
-    sirkel(23, -5, 9, "#1d2f3a"); c.fillStyle = "#e3ad86"; c.beginPath(); c.ellipse(26.500, -4, 5.4, 6.8, 0, 0, 7); c.fill();
-    c.fillStyle = "#101a20"; c.beginPath(); c.roundRect(24.500, -10.500, 9.500, 8.500, 3); c.fill(); c.fillStyle = "#9be0ee"; c.beginPath(); c.roundRect(26.500, -9, 6.600, 5.600, 2); c.fill(); c.fillStyle = "rgb(255 255 255 / .85)"; c.fillRect(28, -8.200, 1.600, 3.500);
-    c.strokeStyle = "#121b20"; c.lineWidth = 2.6; c.beginPath(); c.moveTo(30, 1.500); c.quadraticCurveTo(21, 10, 12, -9); c.stroke(); sirkel(31, 0.800, 3, "#2b3a42");
-    c.restore();
-  }
   /** Die donker, met ’n gat waar jou lamp skyn. */
   function nag() {
     const w = s.wrak, V = s.V, b = donker.width, h = donker.height;
@@ -350,7 +325,7 @@ export function duiker({ T, boek }) {
     s.palings.forEach(paling); romp(); s.kwalle.forEach(kwal);
     for (const h of s.haaie) haai(h, false);
     for (const b of bel) { c.strokeStyle = `rgb(225 248 250 / ${(0.75 * (1 - b.d)).toFixed(2)})`; c.lineWidth = 1.3; c.beginPath(); c.arc(b.x + Math.sin(b.d * 9 + b.r) * 4, b.y, b.r, 0, 7); c.stroke(); }
-    duikman();
+    duikman({ x: s.x, y: s.y, rig, hoek, skop, flou: s.seer > 0 && Math.floor(s.t * 11) % 2 === 1 });
     nag();
     for (const h of s.haaie) haai(h, true);
     for (const g of s.goed) if (!g.het && (oop > 0.5 || g.y < s.wrak.y)) glinster(g.x + 12, g.y - 12, g.k);
@@ -379,7 +354,7 @@ export function duiker({ T, boek }) {
     if (u === "kwyt") sê.textContent = W.kwyt;
     if (u === "stamp" || u === "kwal" || u === "paling") { flits = 1; klank.kraak(); navigator.vibrate?.(140); s.goed.forEach((g) => { if (!g.het) g.gewys = false; }); wysVangs(); sê.textContent = W[u]; }
     if (u === "min") { sê.textContent = W.min; navigator.vibrate?.([60, 60, 60]); }
-    if (u === "bo") { klank.brander(); const heel = s.dra() === s.goed.length; boek.bêre(s.goed.filter((g) => g.het).map((g) => ids[g.k])); wag = setTimeout(() => wysEinde(!heel), 900); }
+    if (u === "bo") { klank.brander(); const heel = s.dra() === s.goed.length; boek.bêre(s.goed.filter((g) => g.het).map((g) => ids[g.k])); if (heel) gewen(veld); wag = setTimeout(() => wysEinde(!heel), 900); }
     if (u === "op") wag = setTimeout(() => wysEinde(true), 1300);
   }
   function tik(nou) {
@@ -438,10 +413,11 @@ export function duiker({ T, boek }) {
   }
 
   // Hou jou vinger waar jy wil swem. Los, en jy hang stil in die water.
+  let vinger = null;
   const waar = (ev) => { const r = doek.getBoundingClientRect(), q = r.width / wyd; doel = { x: (ev.clientX - r.left) / q, y: (ev.clientY - r.top) / q }; };
-  toneel.addEventListener("pointerdown", (ev) => { if (ev.button || !s || s.klaar) return; toneel.setPointerCapture(ev.pointerId); waar(ev); swem(); });
-  toneel.addEventListener("pointermove", (ev) => { if (doel) waar(ev); });
-  for (const n of ["pointerup", "pointercancel", "lostpointercapture"]) toneel.addEventListener(n, () => { doel = null; });
+  toneel.addEventListener("pointerdown", (ev) => { if (ev.button || !s || s.klaar || doel) return; vinger = ev.pointerId; toneel.setPointerCapture(vinger); waar(ev); swem(); }); // net een vinger stuur
+  toneel.addEventListener("pointermove", (ev) => { if (doel && ev.pointerId === vinger) waar(ev); });
+  for (const n of ["pointerup", "pointercancel", "lostpointercapture"]) toneel.addEventListener(n, (ev) => { if (ev.pointerId === vinger) doel = null; });
   toneel.addEventListener("contextmenu", (ev) => ev.preventDefault());
   doek.addEventListener("keydown", (ev) => { if (!ev.key.startsWith("Arrow")) return; ev.preventDefault(); if (!s || s.klaar) return; sleutels.add(ev.key); swem(); });
   doek.addEventListener("keyup", (ev) => sleutels.delete(ev.key));
@@ -449,7 +425,7 @@ export function duiker({ T, boek }) {
   document.addEventListener("visibilitychange", () => { if (document.hidden && loop && !s.klaar) wagvir(); });
   new ResizeObserver(meet).observe(toneel);
   for (const i of Object.values(prent)) i.addEventListener("load", () => { if (s && !loop) verf(); });
-  for (const id of Object.keys(B.goed)) {
+  for (const id of boek.ids) {
     const i = laaiPrent(`goed-${id}`);
     i.addEventListener("load", () => {
       const f = 200 / Math.max(i.naturalWidth, i.naturalHeight), d = document.createElement("canvas");

@@ -157,7 +157,7 @@ export function ingenieur({ T, wrak, bronne }) {
       p.append(rat(r.n, k, "los").e);
       b.append(p);
       b.addEventListener("click", () => { if (sleep?.weg || besig) return; tikRat(r); });
-      b.addEventListener("pointerdown", (ev) => { if (!besig && !r.op && !ev.button) sleep = { r, b, id: ev.pointerId, x: ev.clientX, y: ev.clientY, weg: false }; });
+      b.addEventListener("pointerdown", (ev) => { if (!sleep && !besig && !r.op && !ev.button) sleep = { r, b, id: ev.pointerId, x: ev.clientX, y: ev.clientY, weg: false }; });
       return b;
     }));
     stoom.disabled = besig || asse.some((a) => !a.n);
@@ -275,6 +275,7 @@ export function ingenieur({ T, wrak, bronne }) {
     loop = requestAnimationFrame(beweeg);
   }
   function bou(v = vlak) {
+    sleep?.spook?.remove(); sleep = null;
     vlak = v;
     clearTimeout(wag);
     cancelAnimationFrame(loop);

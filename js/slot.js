@@ -16,9 +16,11 @@ export function slot({ veld, vel, W, teks: [kop, teks], prent, bron, laaste, ver
   vel.classList.toggle("verloor", verloor);
   vel.hidden = false;
   vel.scrollTop = 0;
-  if (!verloor) veld.dispatchEvent(new Event("spelklaar", { bubbles: true }));
+  if (!verloor) gewen(veld);
   knoppe[0].focus({ preventScroll: true });
 }
+/** Stoor die ster en kenteken dadelik as ’n vlak gewen is, voor die paneel wys. Anders raak dit weg as iemand intussen ’n ander vlak kies. */
+export const gewen = (e) => e.dispatchEvent(new Event("spelklaar", { bubbles: true }));
 export const maakVel = () => el("div", { class: "vel spelklaar", role: "dialog", "aria-modal": "true", "aria-labelledby": "slotkop", hidden: true });
 /** Hoeveel kanse nog oor is, bo-oor die toneel: ’n prentjie en ’n getal. teks: met {n} daarin, vir ’n skermleser. */
 export function kanse(teks, prent = "hart") {

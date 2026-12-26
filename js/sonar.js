@@ -6,7 +6,7 @@ import { el, lees, stoor, skildery } from "./gedeel.js";
 import { maakOefening, maakSpel, skommel, VLAKKE } from "./reels.js";
 import { vanBo } from "./skip.js";
 import { ikoon, ikoonknop, stelIkoon, vlakpil } from "./ikone.js";
-import { kanse, slot } from "./slot.js";
+import { gewen, kanse, slot } from "./slot.js";
 import { vul } from "./taal.js";
 import * as klank from "./klank.js";
 
@@ -198,6 +198,7 @@ export function sonar({ T, wrakke, gevind, storie }) {
       if (!spel.klaar()) return; // speel net aan
       wysMyne();
       besig = true;
+      gewen(speelveld);
       wag = setTimeout(() => { besig = false; wysVloot(); }, 2100);
       return;
     }
@@ -234,7 +235,6 @@ export function sonar({ T, wrakke, gevind, storie }) {
     speelveld.inert = true;
     vel.hidden = false;
     vel.scrollTop = 0;
-    speelveld.dispatchEvent(new Event("spelklaar", { bubbles: true }));
     (verder ?? weer).focus({ preventScroll: true });
   }
 

@@ -9,6 +9,66 @@
   "blok": [
    "Wikipedia, Block (sailing)",
    "https://en.wikipedia.org/wiki/Block_(sailing)"
+  ],
+  "kers": [
+   "Wikipedia, Candlestick",
+   "https://en.wikipedia.org/wiki/Candlestick"
+  ],
+  "kamwiki": [
+   "Wikipedia, Comb",
+   "https://en.wikipedia.org/wiki/Comb"
+  ],
+  "lepelwiki": [
+   "Wikipedia, Spoon",
+   "https://en.wikipedia.org/wiki/Spoon"
+  ],
+  "blokke": [
+   "Wikipedia, Portsmouth Block Mills",
+   "https://en.wikipedia.org/wiki/Portsmouth_Block_Mills"
+  ],
+  "bewaar": [
+   "Wikipedia, shipwreck conservation",
+   "https://en.wikipedia.org/wiki/Conservation_and_restoration_of_shipwreck_artifacts"
+  ],
+  "wet": [
+   "SA History Online, wreck law",
+   "https://sahistory.org.za/article/sa-shipwrecks-and-national-heritage-resources-act"
+  ],
+  "wet2": [
+   "The Heritage Portal, wreck law",
+   "https://www.theheritageportal.co.za/notice/illegal-shipwreck-salvage-mossel-bay"
+  ],
+  "qm": [
+   "Queensland Museum, porcelain",
+   "https://blog.qm.qld.gov.au/2026/05/29/asian-ceramic-and-porcelain-the-envy-of-the-world/"
+  ],
+  "fluit": [
+   "Wikipedia, Steam whistle",
+   "https://en.wikipedia.org/wiki/Steam_whistle"
+  ],
+  "poort": [
+   "Wikipedia, Porthole",
+   "https://en.wikipedia.org/wiki/Porthole"
+  ],
+  "klep": [
+   "Wikipedia, Valve",
+   "https://en.wikipedia.org/wiki/Valve"
+  ],
+  "dood": [
+   "Wikipedia, Deadeye",
+   "https://en.wikipedia.org/wiki/Deadeye"
+  ],
+  "staander": [
+   "Wikipedia, Binnacle",
+   "https://en.wikipedia.org/wiki/Binnacle"
+  ],
+  "dolfyn": [
+   "Land and Sea Collection, dolphin binnacle",
+   "https://landandseacollection.com/id196.html"
+  ],
+  "roer": [
+   "Wikipedia, Gudgeon",
+   "https://en.wikipedia.org/wiki/Gudgeon"
   ]
  },
  "goed": [
@@ -18,7 +78,8 @@
    "kode": "q7d6za",
    "bronne": [
     "shiplib",
-    "museum"
+    "museum",
+    "qm"
    ]
   },
   {
@@ -27,7 +88,8 @@
    "kode": "xjhes8",
    "bronne": [
     "zeepaard",
-    "museum"
+    "museum",
+    "kers"
    ]
   },
   {
@@ -45,7 +107,8 @@
    "kode": "yd78zr",
    "bronne": [
     "museum",
-    "mass"
+    "mass",
+    "kamwiki"
    ]
   },
   {
@@ -54,7 +117,8 @@
    "kode": "km6awr",
    "bronne": [
     "museum",
-    "zeepaard"
+    "zeepaard",
+    "lepelwiki"
    ]
   },
   {
@@ -63,8 +127,79 @@
    "kode": "qhvqm3",
    "bronne": [
     "museum",
-    "blok"
+    "blok",
+    "blokke"
+   ]
+  },
+  {
+   "id": "stoomfluit",
+   "duik": "storm",
+   "skip": "storm-1902",
+   "kode": "w4mt9e",
+   "bronne": [
+    "museum",
+    "fluit"
+   ]
+  },
+  {
+   "id": "patryspoort",
+   "duik": "storm",
+   "skip": "storm-1902",
+   "kode": "h8kq2v",
+   "bronne": [
+    "museum",
+    "poort"
+   ]
+  },
+  {
+   "id": "kraan",
+   "duik": "storm",
+   "skip": "storm-1902",
+   "kode": "n3xr7d",
+   "bronne": [
+    "museum",
+    "klep"
+   ]
+  },
+  {
+   "id": "doodsoog",
+   "duik": "storm",
+   "skip": null,
+   "kode": "t6yb4s",
+   "bronne": [
+    "museum",
+    "dood"
+   ]
+  },
+  {
+   "id": "dolfynvoet",
+   "duik": "storm",
+   "skip": null,
+   "kode": "c9fj5w",
+   "bronne": [
+    "museum",
+    "staander",
+    "dolfyn"
+   ]
+  },
+  {
+   "id": "roerbeslag",
+   "duik": "storm",
+   "skip": null,
+   "kode": "z2pg8k",
+   "bronne": [
+    "museum",
+    "roer"
    ]
   }
+ ],
+ "see": [
+  "bewaar",
+  "qm"
+ ],
+ "vat": [
+  "wet",
+  "wet2",
+  "bewaar"
  ]
 }

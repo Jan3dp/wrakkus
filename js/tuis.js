@@ -1,14 +1,14 @@
 // Die werf het twee dele: die stories (die tuisblad, ’n boekrak met net die stories in rak in inhoud/wrakke.json) en die speletjies (#speletjies).
 // Elke wrak het sy eie bladsy by #<id>, byvoorbeeld ?taal=af#osprey vir ’n QR-kode. Dit geld ook vir skepe wat nie op die rak is nie.
-import { el, kenteken, laai, lees, skildery, stoor } from "./gedeel.js";
+import { el, goedprent, kenteken, laai, lees, skildery, stoor } from "./gedeel.js";
 import { ikoon, ikoonknop, stelIkoon } from "./ikone.js";
 import { ingenieur } from "./ingenieur.js";
 import { kanon } from "./kanon.js";
 import { klankAan, stelKlank } from "./klank.js";
-import { boot } from "./boot.js";
 import { bord } from "./bord.js";
+import { branders } from "./branders.js";
 import { duik } from "./duik.js";
-import { duikboek } from "./duikboek.js";
+import { duikboek, vondse } from "./duikboek.js";
 import { mis } from "./mis.js";
 import { mynveer } from "./myne.js";
 import { sonar } from "./sonar.js";
@@ -55,12 +55,13 @@ try {
   }
   const nota = () => (T()._nota ? el("p", { class: "nota", text: T()._nota }) : null);
 
-  const SPELE = ["bord", "mis", "kanon", "ratte", "myne", "redding"];
+  const SPELE = ["bord", "mis", "kanon", "ratte", "myne", "storm"];
   let speelNou = false; // ’n speletjie wat in die speletjiesdeel gekies is, gaan dadelik oop
   const stories = data.rak.map((id) => data.wrakke.find((w) => w.id === id));
 
   // Sterre: die beste vlak wat jy al gewen het, 1 tot 3. Wie die kenteken verdien het voor daar sterre was, het ten minste een.
-  const sterre = (soort, id) => Math.max(Number(lees(`sterre:${soort}`)) || 0, kentekens().has(id) ? 1 : 0);
+  const OUD = { storm: "redding" }; // die reddingsboot se sterre tel steeds
+  const sterre = (soort, id) => Math.max(...[soort, OUD[soort]].map((s) => Number(lees(`sterre:${s}`)) || 0), kentekens().has(id) ? 1 : 0);
   const sterry = (n) => el("span", { class: "sterry", role: "img", "aria-label": vul(T().sterre[0], { n }) }, ...[0, 1, 2].map((i) => ikoon(i < n ? "ster" : "leester")));
   const hou = (kaart, soort) => kaart.addEventListener("spelklaar", (ev) => {
     const vlak = [...ev.target.querySelectorAll(".pil")].findIndex((p) => p.getAttribute("aria-pressed") === "true") + 1;
@@ -109,12 +110,23 @@ try {
     return [balk(taal, "speletjies"), el("header", { class: "kop" }, el("h1", { text: t.dele[1] }), el("p", { class: "onder", text: t.speletjies }), totaal), rooster, kaart];
   }
 
+  const vondsry = (ids, teks) => el("a", { class: "vondsry", href: "#duikersboek" }, el("span", { class: "vondse" }, ...ids.map((v) => goedprent(v))), el("span", { text: teks }));
+  /** Een stuk van ’n langer storie: ’n prent, ’n paar sinne, dalk iets om te leer, dalk vondse uit die duikersboek, en die bronne. */
+  const deel = (d, x) => [x.prent && skildery(x.prent, "deelprent", "(max-width: 700px) 100vw, 580px"), d.prentsê && el("p", { class: "prentsê", text: d.prentsê }), el("h2", { class: "deelkop", text: d.kop }), ...d.teks.map((p) => el("p", { text: p })),
+    d.weet && el("aside", { class: "weet" }, el("h3", { text: d.weet[0] }), el("p", { text: d.weet[1] })),
+    x.vondse && duikdata.wys ? vondsry(x.vondse, T().duikna) : null,
+    bronne(x.bronne)].filter(Boolean);
+
   function storieblad(w, taal) {
     const t = T(), s = t.wrakke[w.id];
-    const kaarte = Object.entries({ bord, mis, kanon, ratte: ingenieur, myne: mynveer, redding: boot, duik }).filter(([soort]) => w[soort]).map(([soort, maak]) => {
-      const d = maak({ T: t, wrak: w, tekste: s.duik, bronne });
+    const kaarte = Object.entries({ bord, mis, kanon, ratte: ingenieur, myne: mynveer, storm: branders, duik }).filter(([soort]) => w[soort]).map(([soort, maak]) => {
+      const d = maak({ T: t, wrak: w, tekste: s.duik, bronne, boek: vondse(duikdata, soort) });
       const kaart = volspel({ inhoud: d.inhoud, woorde: t[soort], opskrif: `${soort}kop`, eers: d.begin, stop: d.stop, prent: skildery(soort === "duik" ? `wrak-${w.romp}` : w.speelprent ?? `${soort}-${w.id}`) });
       if (soort !== "duik") hou(kaart, soort);
+      if (soort === "storm") { // ná die duik: wat het jy gevind?
+        const ry = el("div", { class: "naduik" }), wysry = () => { const het = vondse(duikdata, soort).het(); ry.replaceChildren(el("p", { class: "nota", text: t.storm.nota }), ...(het.length && duikdata.wys ? [vondsry(het, t.storm.kyk)] : [])); };
+        wysry(); kaart.querySelector("dialog").addEventListener("close", wysry); kaart.naduik = ry;
+      }
       return kaart;
     });
     const staat = el("p", { role: "status" });
@@ -128,8 +140,8 @@ try {
     stoor("gelees", [...gelees().add(w.id)].join(","));
     return [balk(taal, "stories", true), el("div", { class: "toneelkop" }, skildery(w.id, "groottoneel"), speel),
       el("header", { class: "kop" }, el("p", { class: "skipnaam", text: skipnaam(w) }), el("h1", { text: s.kop }), nota()),
-      el("section", { class: "storie", "aria-label": t.storie }, ...s.storie.map((p) => el("p", { text: p }))),
-      kaarte[0],
+      el("section", { class: "storie", "aria-label": t.storie }, ...s.storie.flatMap((d, i) => (typeof d === "string" ? [el("p", { text: d })] : deel(d, w.storie[i])))),
+      kaarte[0], kaarte[0].naduik,
       w.kenteken && el("section", { class: "kenteken", "aria-labelledby": "kentekenkop" }, kenteken(w.id), el("div", {}, el("h2", { id: "kentekenkop", text: t.kenteken.kop }), el("p", { class: "skipkop", text: s.kenteken[0] }), staat, el("p", { text: s.kenteken[1] }))),
       lig.length ? el("section", { "aria-labelledby": "onthoukop" }, el("h2", { id: "onthoukop", text: t.onthou }), feite(lig)) : null,
       el("details", { class: "leesmeer" }, el("summary", { text: t.leesmeer }), ...kaarte.slice(1), w.feiteprent && skildery(w.feiteprent, "feiteprent"), feite(s.feite.map((_, i) => i).filter((i) => !lig.includes(i)))),
@@ -147,6 +159,7 @@ try {
     document.title = w ? `${T().wrakke[w.id].kop} – ${T().naam}` : boek ? `${T().duikboek.titel} – ${T().naam}` : speel ? `${T().dele[1]} – ${T().naam}` : T().naam;
     blad.replaceChildren(...(w ? storieblad(w, taal) : boek ? [balk(taal, "speletjies", "#speletjies"), ...duikboek({ T: T(), data: duikdata, kode, bronne, hou: (kaart) => hou(kaart, "duiker") })] : speel ? speletjies(taal) : rak(taal)).filter(Boolean));
   }
+  if (history.state?.spel) history.back(); // herlaai terwyl ’n speletjie oop was: die speletjie se stap in die geskiedenis is nou leeg
   teken();
   let laaste = location.hash;
   addEventListener("popstate", () => { // vorentoe, terug en skakels; die speletjies se eie stappe hou dieselfde adres
@@ -159,6 +172,8 @@ try {
   });
 } catch (fout) {
   console.error(fout);
+  // op stadige internet kan ou en nuwe lêers meng terwyl ’n nuwe weergawe inkom; sodra die nuwe dienswerker oorneem, laai weer
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
   blad.replaceChildren(el("p", { class: "nota", text: "Something went wrong while loading. Please refresh the page. / Iets het verkeerd gegaan. Maak die blad asseblief weer oop." }));
 }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch((fout) => console.warn(fout));

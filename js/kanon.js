@@ -3,7 +3,7 @@
 // Geen mense of ander skepe nie. Die reëls (maakSkietsee) werk sonder enige skerm, sodat dit apart getoets kan word.
 import { el, kenteken, skildery } from "./gedeel.js";
 import { ikoonknop, vlakpil } from "./ikone.js";
-import { kanse, maakVel, slot } from "./slot.js";
+import { gewen, kanse, maakVel, slot } from "./slot.js";
 import * as klank from "./klank.js";
 
 export const B = 400, DIEP = 170; // die see is 400 breed; diepte loop van 0 (die horison) tot 170 (naby)
@@ -208,7 +208,7 @@ export function kanon({ T, wrak, bronne }) {
     sê.textContent = W[u.uit];
     if (u.uit === "raak") { if (u.wen) klank.brander(); else klank.kraak(); navigator.vibrate?.(80); }
     else { klank.plas(); spatte.push({ x: u.x, v: u.v, y: Y(u.v) + 8, t: see.t }); }
-    if (see.klaar) wag = setTimeout(() => wysEinde(u.verloor), 1500);
+    if (see.klaar) { if (!u.verloor) gewen(veld); wag = setTimeout(() => wysEinde(u.verloor), 1500); }
   }
   function skiet() {
     if (!see || !vel.hidden || !see.skiet()) return;
@@ -268,7 +268,9 @@ export function kanon({ T, wrak, bronne }) {
   });
   doek.addEventListener("keyup", (ev) => sleutels.delete(ev.key));
   doek.addEventListener("blur", () => sleutels.clear());
-  vuur.addEventListener("click", skiet);
+  // ’n tweede duim kry nie ’n click van die blaaier nie, daarom pointerdown; click is net vir die sleutelbord en skermlesers
+  vuur.addEventListener("pointerdown", (ev) => { if (!ev.button && !vuur.disabled) skiet(); });
+  vuur.addEventListener("click", (ev) => { if (!ev.detail) skiet(); });
   document.addEventListener("visibilitychange", loopaan);
   new ResizeObserver(() => { meet(); loopaan(); }).observe(toneel);
   return { inhoud: [veld, vel], begin: () => { klank.vooraf(); bou(0); }, stop: () => {} };

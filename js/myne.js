@@ -3,7 +3,7 @@
 import { el, kenteken, skildery } from "./gedeel.js";
 import { ikoon, ikoonknop, vlakpil } from "./ikone.js";
 import { skommel } from "./reels.js";
-import { kanse, maakVel, slot } from "./slot.js";
+import { gewen, kanse, maakVel, slot } from "./slot.js";
 import { vul } from "./taal.js";
 import * as klank from "./klank.js";
 
@@ -58,7 +58,7 @@ export function mynveer({ T, wrak, bronne }) {
   const bord = el("div", { class: "bord mynbord", role: "group", "aria-label": W.title });
   const veeg = ikoonknop("skip", W.veeg, "help wyse"), boei = ikoonknop("vlag", W.boei, "help wyse");
   const vel = maakVel();
-  const veld = el("div", { class: "speelveld" }, el("div", { class: "vlakke", role: "group", "aria-label": T.vlak }, ...pille), el("div", { class: "lewery" }, oor.e), sê, bord, el("div", { class: "wyses", role: "group" }, veeg, boei));
+  const veld = el("div", { class: "speelveld" }, el("div", { class: "vlakke", role: "group", "aria-label": T.vlak }, ...pille), el("div", { class: "lewery" }, oor.e), sê, bord, el("div", { class: "wyses", role: "group", "aria-label": W.wyses }, veeg, boei));
 
   function wyse(m) {
     merk = m;
@@ -130,6 +130,7 @@ export function mynveer({ T, wrak, bronne }) {
   function eindig(verloor) {
     klaar = true;
     if (!verloor) bord.classList.add("veilig"); // die skepe vaar deur
+    if (!verloor) gewen(veld);
     wag = setTimeout(() => slot({ veld, vel, W, teks: verloor ? W.verloor : W.einde[vlak], verloor, laaste: vlak === VLAKKE.length - 1,
       prent: verloor ? skildery(`myne-${wrak.id}`, "heelbord") : kenteken(wrak.id, "heelpenning"),
       bron: verloor || !wrak.myne[vlak].length ? null : bronne(wrak.myne[vlak]), verder: () => bou(vlak + 1), weer: () => bou() }), verloor ? 2200 : 2600);

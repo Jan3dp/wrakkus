@@ -3,7 +3,7 @@
 import { el } from "./gedeel.js";
 import { breek, C, f, R, rng } from "./bordprent.js";
 import { ikoon, ikoonknop, vlakpil } from "./ikone.js";
-import { kanse, maakVel, slot } from "./slot.js";
+import { gewen, kanse, maakVel, slot } from "./slot.js";
 import { vul } from "./taal.js";
 import * as klank from "./klank.js";
 
@@ -190,7 +190,7 @@ export function bord({ T, wrak, bronne }) {
     plan.vas.append(s.e);
     const oor = skerwe.filter((k) => !k.vas).length;
     sê.textContent = oor > 1 ? vul(W.nog, { n: oor }) : oor ? W.een : "";
-    if (!oor) { klaar = true; klank.brander(); wag = setTimeout(() => wysEinde(false), 700); }
+    if (!oor) { klaar = true; klank.brander(); gewen(veld); wag = setTimeout(() => wysEinde(false), 700); }
     return true;
   }
   function toets(ev, s) {

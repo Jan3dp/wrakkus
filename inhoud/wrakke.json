@@ -138,12 +138,35 @@
   "mynleer": [
    "Ahoy, Doggerbank",
    "https://ahoy.tk-jk.net/macslog/TheAuxiliaryGermanMinelay.html"
+  ],
+  "qm": [
+   "Queensland Museum, porcelain",
+   "https://blog.qm.qld.gov.au/2026/05/29/asian-ceramic-and-porcelain-the-envy-of-the-world/"
+  ],
+  "lood": [
+   "Royal Museums Greenwich, sounding lead",
+   "https://www.rmg.co.uk/collections/objects/rmgc-object-42893"
+  ],
+  "gb": [
+   "Wikipedia, SS Great Britain",
+   "https://en.wikipedia.org/wiki/SS_Great_Britain"
   ]
  },
- "rak": ["sacramento", "zeepaard", "osprey", "bosphorus", "storm-1902", "helmspey"],
+ "rak": [
+  "sacramento",
+  "zeepaard",
+  "osprey",
+  "bosphorus",
+  "storm-1902",
+  "helmspey"
+ ],
  "wrakke": [
   {
-   "id": "sacramento", "uitgelig": [2, 4],
+   "id": "sacramento",
+   "uitgelig": [
+    2,
+    4
+   ],
    "kenteken": true,
    "naam": "Santissimo Sacramento",
    "jaar": 1647,
@@ -169,6 +192,9 @@
      "shiplib",
      "citizen",
      "museum"
+    ],
+    [
+     "shiplib"
     ]
    ],
    "bord": [
@@ -179,10 +205,47 @@
      "shiplib"
     ],
     []
+   ],
+   "storie": [
+    {
+     "prent": "bord-sacramento",
+     "bronne": [
+      "shiplib",
+      "saho",
+      "qm"
+     ]
+    },
+    {
+     "bronne": [
+      "shiplib",
+      "roete"
+     ]
+    },
+    {
+     "bronne": [
+      "shiplib",
+      "roete",
+      "saho"
+     ]
+    },
+    {
+     "vondse": [
+      "skerf"
+     ],
+     "bronne": [
+      "kanonne",
+      "shiplib",
+      "museum"
+     ]
+    }
    ]
   },
   {
-   "id": "zeepaard", "uitgelig": [3, 4],
+   "id": "zeepaard",
+   "uitgelig": [
+    3,
+    4
+   ],
    "kenteken": true,
    "soort": "seil",
    "naam": "Zeepaard",
@@ -219,10 +282,46 @@
      "museum"
     ]
    ],
-   "feiteprent": "leidrade-zeepaard"
+   "storie": [
+    {
+     "bronne": [
+      "zeepaard",
+      "mass"
+     ]
+    },
+    {
+     "bronne": [
+      "zeepaard"
+     ]
+    },
+    {
+     "bronne": [
+      "zeepaard",
+      "mass"
+     ]
+    },
+    {
+     "prent": "leidrade-zeepaard",
+     "vondse": [
+      "kandelaar",
+      "kruik",
+      "lepel",
+      "kam",
+      "katrol"
+     ],
+     "bronne": [
+      "zeepaard",
+      "museum"
+     ]
+    }
+   ]
   },
   {
-   "id": "osprey", "uitgelig": [3, 4],
+   "id": "osprey",
+   "uitgelig": [
+    3,
+    4
+   ],
    "kenteken": true,
    "naam": "HMS Osprey",
    "jaar": 1867,
@@ -249,6 +348,10 @@
     [
      "museum",
      "navypedia"
+    ],
+    [
+     "kromme",
+     "times"
     ]
    ],
    "kanon": [
@@ -290,10 +393,41 @@
      ]
     ]
    ],
-   "romp": "hout"
+   "romp": "hout",
+   "storie": [
+    {
+     "bronne": [
+      "kromme",
+      "times",
+      "lood"
+     ]
+    },
+    {
+     "bronne": [
+      "kromme",
+      "times"
+     ]
+    },
+    {
+     "bronne": [
+      "times"
+     ]
+    },
+    {
+     "bronne": [
+      "museum",
+      "kromme",
+      "wikvloot"
+     ]
+    }
+   ]
   },
   {
-   "id": "bosphorus", "uitgelig": [2, 4],
+   "id": "bosphorus",
+   "uitgelig": [
+    2,
+    4
+   ],
    "kenteken": true,
    "soort": "stoom",
    "naam": "SS Bosphorus",
@@ -316,9 +450,14 @@
      "museum"
     ],
     [
-     "wonders"
+     "wonders",
+     "gb"
     ],
     [
+     "koerant"
+    ],
+    [
+     "gss",
      "koerant"
     ]
    ],
@@ -329,10 +468,42 @@
      "museum",
      "wonders"
     ]
+   ],
+   "storie": [
+    {
+     "bronne": [
+      "gss",
+      "koerant"
+     ]
+    },
+    {
+     "prent": "ratte-bosphorus",
+     "bronne": [
+      "museum",
+      "gb",
+      "wonders"
+     ]
+    },
+    {
+     "bronne": [
+      "koerant",
+      "lys1867"
+     ]
+    },
+    {
+     "bronne": [
+      "koerant",
+      "vuurtoring"
+     ]
+    }
    ]
   },
   {
-   "id": "storm-1902", "uitgelig": [1, 3],
+   "id": "storm-1902",
+   "uitgelig": [
+    1,
+    3
+   ],
    "kenteken": true,
    "soek": false,
    "jaar": 1902,
@@ -357,9 +528,57 @@
     [
      "portaal",
      "firefly"
+    ],
+    [
+     "portaal"
     ]
    ],
-   "redding": [[], ["portaal"], ["portaal"]], "speelprent": "storm-1902", "feiteprent": "redding-storm-1902"
+   "speelprent": "wrak-yster",
+   "storie": [
+    {
+     "bronne": [
+      "portaal",
+      "firefly"
+     ]
+    },
+    {
+     "bronne": [
+      "portaal",
+      "saho1902"
+     ]
+    },
+    {
+     "prent": "redding-storm-1902",
+     "bronne": [
+      "portaal",
+      "firefly"
+     ]
+    },
+    {
+     "bronne": [
+      "portaal",
+      "firefly"
+     ],
+     "vondse": [
+      "stoomfluit",
+      "doodsoog",
+      "dolfynvoet"
+     ]
+    }
+   ],
+   "storm": [
+    [
+     "portaal",
+     "firefly"
+    ],
+    [
+     "museum"
+    ],
+    [
+     "portaal",
+     "firefly"
+    ]
+   ]
   },
   {
    "id": "lady-head",
@@ -421,7 +640,11 @@
    "romp": "hout"
   },
   {
-   "id": "helmspey", "uitgelig": [2, 5],
+   "id": "helmspey",
+   "uitgelig": [
+    2,
+    5
+   ],
    "kenteken": true,
    "soort": "stoom",
    "naam": "SS Helmspey",
@@ -458,6 +681,33 @@
     [
      "delville"
     ]
+   ],
+   "storie": [
+    {
+     "bronne": [
+      "mynveers",
+      "helmspey"
+     ]
+    },
+    {
+     "bronne": [
+      "helmspey"
+     ]
+    },
+    {
+     "prent": "myne-helmspey",
+     "bronne": [
+      "mynveers",
+      "kaapmyne",
+      "delville"
+     ]
+    },
+    {
+     "bronne": [
+      "mynveers",
+      "delville"
+     ]
+    }
    ]
   },
   {

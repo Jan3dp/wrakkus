@@ -1,7 +1,7 @@
 // Die hele werf is klein, so alles word met die eerste besoek gebêre en werk dan sonder internet.
 // Ons deel die adres met Ons Helde: raak net aan kasse wat met "skeepswrakke:" begin.
 // Verhoog WEERGAWE as LÊERS verander.
-const VOOR = "skeepswrakke:", WEERGAWE = "0.16", KAS = VOOR + WEERGAWE;
+const VOOR = "skeepswrakke:", WEERGAWE = "0.18.3", KAS = VOOR + WEERGAWE;
 const LÊERS = [
   "index.html",
   "manifest.webmanifest",
@@ -52,7 +52,6 @@ const LÊERS = [
   "js/gedeel.js",
   "js/kanon.js",
   "js/klank.js",
-  "js/boot.js",
   "js/reels.js",
   "js/skip.js",
   "js/slot.js",
@@ -95,7 +94,21 @@ const LÊERS = [
   "beelde/zeepaard-klein.webp",
   "beelde/mis-zeepaard-klein.webp",
   "beelde/rots.webp",
-  "js/mis.js"];
+  "js/mis.js",
+  "js/branders.js",
+  "js/duikdele.js",
+  "beelde/brander-boeg.webp",
+  "beelde/brander-skoorsteen.webp",
+  "beelde/brander-agter.webp",
+  "beelde/brander-paal.webp",
+  "beelde/brander-seester.webp",
+  "beelde/goed-stoomfluit.webp",
+  "beelde/goed-patryspoort.webp",
+  "beelde/goed-kraan.webp",
+  "beelde/goed-doodsoog.webp",
+  "beelde/goed-dolfynvoet.webp",
+  "beelde/goed-roerbeslag.webp",
+];
 const WAG = 4000;
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(KAS)

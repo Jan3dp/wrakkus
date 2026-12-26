@@ -326,8 +326,9 @@ html.speloop { overflow: hidden; }
 /* Sterre vir die vlakke, en die draai-ikoon by ’n skerf */
 .pil { display: flex; align-items: center; justify-content: center; gap: .1rem; } .pil .ikoon svg { display: block; width: 1.2rem; height: 1.2rem; } .pil[aria-pressed="true"] .ikoon { color: #ffd76a; }
 .draaier { cursor: pointer; color: #fff; } .draaier .druk { fill: transparent; stroke: none; } .draaier circle:not(.druk) { fill: var(--pers); stroke: #fff; stroke-width: 3; }
-/* Die reddingsboot */
-.boottoneel { background: #1d6270; cursor: pointer; -webkit-touch-callout: none; } .misbegin.hou .skippie { animation-name: druk; } @keyframes druk { from { transform: translateY(-5px); } to { transform: translateY(5px) scale(.9); } }
+/* Die storm se duik */
+.brandertoneel { background: #1c6470; } .naduik .nota { margin: .7rem 0; } .speeldeel .baai-in { text-align: center; margin: 2.4rem auto 0; } .speeldeel .baaiboek + .baai-in { margin-top: 1.6rem; } .baaiboek { margin-top: 1.2rem; } .baaiskakel { display: inline-block; text-decoration: none; }
+.misbegin.hou .skippie { animation-name: druk; } @keyframes druk { from { transform: translateY(-5px); } to { transform: translateY(5px) scale(.9); } }
 .roete { position: absolute; top: 1.35rem; right: 2.6rem; width: min(38%, 11rem); height: 4px; background: rgb(251 248 238 / .85); pointer-events: none; } .roete i { position: absolute; top: -5px; width: 14px; height: 14px; margin-left: -7px; border: 2px solid #fff; border-radius: 50%; background: var(--pers); } .roete .ikoon { position: absolute; right: -2rem; top: -.85rem; color: #fbf8ee; } .roete svg { width: 1.7rem; height: 1.7rem; }
 .geredtel { position: absolute; top: 2.6rem; right: .6rem; display: flex; align-items: center; gap: .35rem; margin: 0; padding: .15rem .6rem; background: var(--papier); color: var(--ink); border: 2px solid var(--nag); font-size: 1.15rem; pointer-events: none; } .geredtel svg { display: block; width: 1.2rem; height: 1.2rem; color: #2f6b4f; }
 
@@ -370,3 +371,32 @@ html.speloop { overflow: hidden; }
 }
 
 .boekblad .ikoonknop { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; } .boekblad .ikoonknop > span:last-child { font: 700 1.3rem/1 Rokkitt, Rockwell, serif; }
+/* Langer stories: kort stukke, met iets om te leer tussenin */
+.deelkop { margin: 2.6rem 0 .5rem; font: 600 1.7rem/1.15 Literata, Georgia, serif; text-wrap: balance; } .deelkop:first-child { margin-top: 0; } .deelprent { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; margin-top: 2.6rem; object-fit: cover; border-radius: 4px; } .deelprent + .deelkop { margin-top: 1.1rem; }
+.weet { margin: 1.3rem 0 .4rem; padding: 1rem 1.2rem 1.1rem; border-radius: 4px; background: var(--nag); color: #fff; } .weet h3 { margin: 0 0 .35rem; color: #ffd76a; font: 700 1.45rem/1.15 Rokkitt, Rockwell, serif; } .weet p { font-size: 1.15rem; line-height: 1.5; } .storie .bron { margin-top: .7rem; font-size: .88rem; line-height: 1.4; }
+.vondsry { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 1.2rem 0 .4rem; color: var(--pers); font-weight: 600; font-size: 1.12rem; } .vondse { display: flex; gap: .4rem; } .vondse img { width: 3.6rem; height: 3.6rem; padding: .3rem; object-fit: contain; background: #fffaea; border: 1px solid #c6ab78; border-radius: 4px; }
+.duikin { max-width: 36rem; margin-top: .8rem; font-size: 1.15rem; line-height: 1.5; }
+.seelesse { max-width: 44rem; margin: 2.4rem 0; } .seelesse h2 { font: 700 1.7rem/1.1 Rokkitt, Rockwell, serif; } .seelesse dl { display: grid; gap: .9rem 1.6rem; margin: .9rem 0 .6rem; } .seelesse dt { color: #ffd76a; font-weight: 700; font-size: 1.15rem; } .seelesse dd { margin: .1rem 0 0; line-height: 1.5; }
+@media (min-width: 640px) { .seelesse dl { grid-template-columns: 1fr 1fr; } }
+.vatles { margin-top: 1.8rem; padding: 1rem 1.2rem; border: 2px solid #ffd76a; border-radius: 4px; } .vatles p { margin-top: .4rem; line-height: 1.5; } .speeldeel .seelesse .bron, .speeldeel .seelesse .bron a { color: #cfe0e6; }
+.storie .prentsê { margin-top: .4rem; font-size: 1rem; line-height: 1.4; color: #40535c; } .prentsê + .deelkop { margin-top: 1.1rem; }
+.vondse { flex-wrap: wrap; } @media (max-width: 380px) { .volgende { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+.deelprent:first-child { margin-top: 0; }
+@media (max-width: 420px) { .duikdoel { gap: .5rem; } .duikdoel .vraagtekens i { width: 2.1rem; } }
+/* Klein en dwars skerms: die knoppies van die eindpaneel bly altyd in sig, en die borde pas in die hoogte */
+.vel, .vel.vlootvel { padding-bottom: 0; } .vel .knopry { position: sticky; bottom: 0; z-index: 2; width: 100%; padding: .5rem 0 max(.7rem, env(safe-area-inset-bottom)); background: var(--papier); } .velteks { padding-bottom: 0; }
+.speelveld .mynbord { width: min(100%, 34rem, max(15rem, calc(100dvh - 21rem))); }
+.rand { min-width: 0; min-height: 0; } .bordraam { grid-template-columns: 100%; align-self: start; align-items: start; } .speelveld .bordraam .rand { font-size: clamp(.8rem, 2.6dvh, 1.25rem); }
+@media (orientation: portrait) and (max-height: 700px) {
+  .vloot { flex-wrap: nowrap; gap: .5rem; } .vloot span { width: calc(.85rem * var(--l)); }
+  .volspel > header { padding-block: 0; } .speelveld { gap: .3rem; padding-bottom: .4rem; } .speelveld .pil { min-height: 44px; } .speelveld .lewery { min-height: 2.4rem; } .speelveld .help { min-height: 46px; padding-block: .2rem; }
+  .speelveld .spelsê { font-size: 1.05rem; line-height: 1.25; } .speelveld .bordraam { width: min(100%, 34rem, max(15rem, calc(100dvh - 21rem))); } .vel img { max-height: 22dvh; }
+  .vel .vangsprent { min-height: 0; padding: .7rem; gap: .5rem; } .vel .vangsprent span { width: 3.3rem; } .vel .vangsprent img { width: 2.6rem; height: 2.6rem; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .vel { max-height: 94dvh; grid-template-columns: minmax(8rem, 17rem) minmax(0, 32rem); } .vel img { max-height: 70dvh; }
+  .vel .vangsprent { min-height: 0; padding: .7rem; gap: .5rem; } .vel .vangsprent span { width: 3.6rem; } .vel .vangsprent img { width: 2.8rem; height: 2.8rem; }
+  .speelveld > .bordraam, .speelveld.leer > .bordraam, .speelveld > .mynbord { grid-column: 1; grid-row: 1 / span 9; width: calc(100dvh - 4.8rem); } 
+  .speelveld .pil { min-height: 40px; } .speelveld .help { min-height: 44px; padding-block: .1rem; } .volspel .bordspel .bordvoet .help, .volspel .bordspel .bordvoet .groot { min-height: 42px; padding-block: .1rem; }
+}
+@media (orientation: landscape) and (max-height: 350px) { .vloot { flex-wrap: nowrap; gap: .5rem; } .vloot span { width: calc(.85rem * var(--l)); } .opdrag { gap: .2rem; padding: .3rem .6rem; } .opdrag p { font-size: 1.05rem; } .opdrag > svg:first-child { width: min(9rem, 44vh); height: min(9rem, 44vh); } .opdrag .groot { min-height: 42px; padding-block: .1rem; } }

@@ -11,23 +11,30 @@ const lys = (sleutel) => new Set((lees(`duikboek:${sleutel}`) ?? "").split(",").
 const by = (sleutel, ids) => stoor(`duikboek:${sleutel}`, [...new Set([...lys(sleutel), ...ids])].join(","));
 const skommel = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 
+/** Een duik se dinge: watter om weg te steek, en waar om dit te bêre. soort: "storm" vir die duik in Algoabaai, anders die eerste duik. sopas(ids): wat nuut is. */
+export function vondse(data, soort, sopas = () => {}) {
+  const ids = data.goed.filter((g) => g.duik === (soort === "storm" ? soort : undefined)).map((g) => g.id), het = (id) => lys("gevind").has(id) || lys("stempels").has(id);
+  return {
+    ids, het: () => ids.filter(het),
+    kies: (n) => skommel([...skommel(ids.filter((i) => !het(i))), ...skommel(ids.filter(het))].slice(0, n)), // eers wat nog nie in die boek is nie
+    bêre(nuwe) { sopas(nuwe.filter((i) => !het(i))); by("gevind", nuwe); },
+  };
+}
+
 /** data: inhoud/duikboek.json. kode: wat pas geskandeer is, of null. hou(kaart): tel die sterre. */
 export function duikboek({ T, data, kode = null, bronne, hou }) {
-  const B = T.duikboek, kaste = data.kaste !== "af", goed = data.goed;
+  const B = T.duikboek, kaste = data.kaste !== "af", goed = data.goed.filter((g) => !g.duik), baai = data.goed.filter((g) => g.duik === "storm");
   const gevind = () => lys("gevind"), gestempel = () => lys("stempels"), oop = (id) => (kaste ? gestempel().has(id) : gevind().has(id));
   const het = (id) => gevind().has(id) || gestempel().has(id);
   let nuut = [];
-  const spel = duiker({ T, boek: {
-    kies(n) { // eers wat nog nie in die boek is nie
-      const ids = goed.map((g) => g.id);
-      return skommel([...skommel(ids.filter((i) => !het(i))), ...skommel(ids.filter(het))].slice(0, n));
-    },
-    bêre(ids) { nuut = [...nuut, ...ids.filter((i) => !het(i))]; by("gevind", ids); },
-  } });
+  const spel = duiker({ T, boek: vondse(data, "duiker", (ids) => { nuut = [...nuut, ...ids]; }) });
   const kaart = volspel({ inhoud: spel.inhoud, woorde: T.duiker, opskrif: "duikerkop", eers: spel.begin, stop: spel.stop, prent: skildery("wrak-hout") });
   hou(kaart);
   const tel = el("p", { class: "boektel" }), gleuwe = el("ol", { class: "gleuwe" });
   const boek = el("section", { class: "duikboek", "aria-labelledby": "boekkop" }, el("h2", { id: "boekkop", text: B.binne }), tel, gleuwe);
+  const baaitel = el("p", { class: "boektel" }), baaigleuwe = el("ol", { class: "gleuwe" });
+  const baaiboek = el("section", { class: "duikboek baaiboek", "aria-labelledby": "baaikop" }, el("h2", { id: "baaikop", text: B.baai[0] }), baaitel, baaigleuwe);
+  const baaiskakel = el("a", { class: "groot baaiskakel", href: "#storm-1902" }, B.baai[2]);
   const penning = el("section", { class: "kenteken grootkenteken" });
   const blad = el("dialog", { class: "boekblad", "aria-labelledby": "dingkop" });
   blad.addEventListener("click", (ev) => { if (ev.target === blad) blad.close(); });
@@ -35,9 +42,9 @@ export function duikboek({ T, data, kode = null, bronne, hou }) {
   const vraag = () => el("span", { class: "vraag", "aria-hidden": "true", text: "?" });
 
   function wys(sopas = []) {
-    const n = goed.filter((x) => het(x.id)).length, vol = goed.filter((x) => oop(x.id)).length;
-    tel.replaceChildren(vul(B.tel, { n, m: goed.length }), ...(kaste ? [el("br"), vul(B.stempels, { n: vol, m: goed.length })] : []));
-    gleuwe.replaceChildren(...goed.map((x) => {
+    const vol = goed.filter((x) => oop(x.id)).length;
+    for (const [e, l] of [[tel, goed], [baaitel, baai]]) e.replaceChildren(vul(B.tel, { n: l.filter((x) => het(x.id)).length, m: l.length }), ...(kaste ? [el("br"), vul(B.stempels, { n: l.filter((x) => oop(x.id)).length, m: l.length })] : []));
+    for (const [e, l] of [[gleuwe, goed], [baaigleuwe, baai]]) e.replaceChildren(...l.map((x) => {
       const kry = het(x.id), kleur = oop(x.id);
       const k = el("button", { type: "button", class: ["gleuf", kry && "het", kleur && "kleur", sopas.includes(x.id) && "nuut"].filter(Boolean).join(" ") },
         el("span", { class: "raampie" }, kry ? goedprent(x.id) : vraag(), kleur && kaste ? stempel() : null),
@@ -56,7 +63,7 @@ export function duikboek({ T, data, kode = null, bronne, hou }) {
   function maakOop(x, sopas = false, ry = []) {
     const t = x && B.goed[x.id], kry = x && het(x.id), kleur = x && oop(x.id), maakof = data.kaste === "demo" && kry && !kleur;
     const teks = !x ? [el("p", { text: B.onbekend })] : !kry ? [kaste ? null : el("p", { class: "leidraad", text: raaisel(t) }), el("p", { text: B.leeglang })]
-      : kleur ? [el("p", { text: t.storie }), bronne(x.bronne, data.bronne), el("p", {}, el("a", { href: `#${x.skip}`, text: B.storie }))]
+      : kleur ? [el("p", { text: t.storie }), el("p", { text: t.meer }), bronne(x.bronne, data.bronne), ...(x.skip ? [el("p", {}, el("a", { href: `#${x.skip}`, text: B.storie }))] : [])]
         : [el("p", { class: "leidraad", text: t.leidraad }), el("p", { text: B.soek })];
     blad.classList.toggle("sopas", sopas);
     blad.replaceChildren(...[
@@ -72,6 +79,8 @@ export function duikboek({ T, data, kode = null, bronne, hou }) {
     blad.querySelector("h2").focus({ preventScroll: true });
     blad.scrollTop = 0;
   }
+  const lesse = el("section", { class: "seelesse" }, el("h2", { text: B.see[0] }), el("dl", {}, ...B.see[1].map(([a, b]) => el("div", {}, el("dt", { text: a }), el("dd", { text: b })))), bronne(data.see, data.bronne),
+    el("div", { class: "vatles" }, el("h2", { text: B.vat[0] }), el("p", { text: B.vat[1] }), bronne(data.vat, data.bronne)));
   wys();
   kaart.querySelector("dialog").addEventListener("close", () => { // wys dadelik wat nuut in die boek is
     wys(nuut);
@@ -80,10 +89,10 @@ export function duikboek({ T, data, kode = null, bronne, hou }) {
     nuut = [];
   });
   if (kode && kaste) {
-    const x = goed.find((g) => g.kode === kode) ?? null;
+    const x = data.goed.find((g) => g.kode === kode) ?? null;
     if (x) { by("stempels", [x.id]); wys([x.id]); }
     setTimeout(() => { if (blad.isConnected) maakOop(x, Boolean(x)); }, 60);
   }
-  return [el("header", { class: "kop" }, el("h1", { text: B.titel }), el("p", { class: "onder", text: B.onder })), kaart, boek, penning,
-    el("p", { class: "klein boeknota", text: B.wrak }), data.kaste === "demo" ? el("p", { class: "nota", text: B.demo }) : null, blad];
+  return [el("header", { class: "kop" }, el("h1", { text: B.titel }), el("p", { class: "onder", text: B.onder }), ...B.inleiding.map((p) => el("p", { class: "duikin", text: p })), el("p", { class: "duikin", text: B.wrak })), kaart, boek, penning, el("p", { class: "duikin baai-in", text: B.baai[1] }), baaiboek, el("p", { class: "baai-in" }, baaiskakel), lesse,
+    data.kaste === "demo" ? el("p", { class: "nota", text: B.demo }) : null, blad];
 }

@@ -278,6 +278,7 @@
  },
  "myne": {
   "title": "Sweep the mines",
+  "wyses": "What a tap does",
   "text": "The sea is full of mines. Clear a safe path for the ships.",
   "begin": "Start sweeping",
   "resume": "Keep sweeping",
@@ -319,54 +320,58 @@
   "close": "Close",
   "probeer": "Try again"
  },
- "redding": {
-  "title": "The lifeboat",
-  "text": "Row through the breakers to the ship, and bring everyone safely to the beach.",
-  "begin": "Start rowing",
-  "resume": "Keep rowing",
-  "again": "Row again",
+ "storm": {
+  "title": "Dive in the breakers",
+  "text": "Swim to a wreck in shallow water, and hold on when a wave comes.",
   "back": "Back to the story",
-  "close": "Close",
   "meer": "Next level",
-  "probeer": "Try again",
-  "kanse": "Chances left: {n}",
   "vlakke": [
-   "Rough sea",
-   "Storm",
-   "Great storm"
+   "Gentle waves",
+   "High waves",
+   "Wild sea"
   ],
-  "sleutels": "Hold the space bar to row.",
+  "doel": "Find {n} things in the sand, and bring them to the boat.",
+  "begin1": "Hold your finger where you want to swim.",
   "hoe": [
-   "Hold to row. Let go at the crest.",
-   "Only 4 people fit in at a time.",
-   "The sea gets wilder with every trip."
+   "Is a wave coming? Hold on to a post.",
+   "A wave can knock something out of your bag.",
+   "Cracked posts hold only once."
   ],
-  "val": "Too fast over the crest!",
-  "duik": "Too fast in front of the wave!",
-  "gooi": "Too slow! Row hard at white breakers.",
-  "skip": "Wait, they are climbing in. Hold to go.",
-  "vol": "Time to go. Row!",
-  "terug": "Let go when a wave comes from behind.",
-  "strand": "Safe! {n} still on the ship.",
-  "almal": "Everyone is safe!",
+  "rol": "A wave! Swim to a post.",
+  "vat": "Found: {wat}!",
+  "almal": "You have everything! Swim to the boat.",
+  "bottel": "Extra air!",
+  "seester": "Only a starfish. Leave it be.",
+  "hou": "You are holding on!",
+  "breek": "The post broke!",
+  "gooi": "The wave throws you around!",
+  "kwytgeraak": "You dropped something. Go and get it!",
+  "min": "Your air is low. Swim to the boat!",
   "einde": [
    [
-    "Row and wait",
-    "You must row hard up a wave. At the crest you hold back, or the boat drops hard on the other side."
+    "Back at the boat!",
+    "That was a calm day. In the storm of 1902 the waves were so strong that 18 ships ended up on the beach."
    ],
    [
-    "Called by a cannon shot",
-    "In the storm of 1902 a cannon was fired to call the lifeboat crew. We do not know yet if the boat could go out that night."
+    "You held on!",
+    "In 1902 an old wreck already lay in the bay, the Queen Victoria. In the storm at least five ships struck her."
    ],
    [
-    "You rescued everyone",
-    "In the real storm about 300 people were saved, but not everyone. Some of the people who came to help died too. We remember them."
+    "Strong diving!",
+    "In the storm of 1902 about 300 people were rescued. At least 38 died, some of them people who went to help. We remember them."
    ]
   ],
   "verloor": [
-   "The boat needs repairs first",
-   "You are safe on the beach, but people are still waiting on the ship. Let go just before the crest, and let waves from behind pass under you first."
-  ]
+   "Your air ran out",
+   "The boat pulled you up safely, but everything you carried is still down there. Every wave that throws you costs air, so hold on to a post."
+  ],
+  "nota": "The wreck in this dive is made up. The things look like things from real wrecks in Algoa Bay. The real ones lie in the shipwreck museum in St Francis.",
+  "kyk": "Read more about what you found",
+  "begin": "Start diving",
+  "resume": "Keep diving",
+  "again": "Dive again",
+  "close": "Close",
+  "probeer": "Try again"
  },
  "kenteken": {
   "kop": "Your badge",
@@ -381,17 +386,48 @@
    "kop": "The ship with the porcelain",
    "kort": "She carried a lot of blue and white porcelain from China.",
    "storie": [
-    "In 1647 the Santissimo Sacramento, a big Portuguese ship, was sailing from Goa in India to Portugal. She carried a lot of blue and white porcelain from China.",
-    "Near where Schoenmakerskop is today, she was wrecked on the rocks. Only 72 people reached the land.",
-    "They started walking north to find help, all the way to where Maputo is today. It was a very long and hard journey, and only nine arrived. We remember them all.",
-    "The sea broke the porcelain. But the pieces are still here, and they help to tell the story."
+    {
+     "kop": "A ship full of porcelain",
+     "teks": [
+      "The Santissimo Sacramento was a big Portuguese ship. She was built of teak in India. In 1647 she left Goa in India together with another ship, the Atalaia. It was her very first voyage, and Portugal was months away.",
+      "In her hold was blue and white porcelain from China. On her decks stood bronze cannons."
+     ],
+     "weet": [
+      "Why was porcelain so precious?",
+      "Nobody in Europe could make it. For almost two hundred years people there tried to find out how. The secret was a special white clay and a kiln hotter than 1,300 degrees. Only in 1708, more than sixty years after this ship, did someone in Germany get it right."
+     ]
+    },
+    {
+     "kop": "The night on the rocks",
+     "teks": [
+      "In June a storm drove the two ships apart. The Sacramento’s mainsail was destroyed, and she was taking in water. In the night of 29 to 30 June the wind blew her onto the rocks, near where Schoenmakerskop is today.",
+      "Only 72 people reached the land. Some held on to pieces of wood all the way to the beach, and many of them were hurt."
+     ]
+    },
+    {
+     "kop": "The long walk",
+     "teks": [
+      "They stayed at the beach for eleven days. Then they started walking to find help, northwards, all the way to where Maputo is today. Two sources say it was about 1,300 kilometres.",
+      "They were so hungry that they ate locusts and even shoe leather. On the way friendly people who lived there took them to survivors of the Atalaia. She had been wrecked too.",
+      "On 5 January 1648 nine of the 72 arrived. We remember them all."
+     ]
+    },
+    {
+     "kop": "What the sea kept",
+     "teks": [
+      "More than three hundred years later, in 1951, oxen pulled one of her cannons out of the sea. In 1977 divers found dozens more.",
+      "The porcelain had been broken long before. But today more than a hundred blue and white pieces lie in the museum in St Francis. People who study old things are called archaeologists. They fit piece to piece, like a puzzle, and sometimes a gap is left.",
+      "In the game you have a broken plate too, and one piece that the sea has kept."
+     ]
+    }
    ],
    "feite": [
     "She was wrecked on 30 June 1647, on her very first voyage.",
     "Nine people reached Delagoa Bay on 5 January 1648. The sources disagree about how far they walked and which way.",
     "Oxen pulled out her first cannon in 1951. One source says there were 10 oxen, another says 20.",
     "Most sources say that about 40 cannons were brought up. One source counts 61.",
-    "Another ship, the Atalaia, left Goa with her and was wrecked too. Her bronze cannons stand at the museum."
+    "Another ship, the Atalaia, left Goa with her and was wrecked too. Her bronze cannons stand at the museum.",
+    "The sources do not agree on how the group from the Sacramento became smaller. One source gives nine survivors in one place and ten in another."
    ],
    "kenteken": [
     "Shard Detective",
@@ -402,10 +438,38 @@
    "kop": "The man with the rope",
    "kort": "A navy ship on her way home from China hit the rocks at night.",
    "storie": [
-    "In 1867 the navy ship HMS Osprey was on her way home from China. There were 83 people on board.",
-    "In the middle of the night she hit the rocks. The beach was close, but the sea lay in between.",
-    "One of the officers swam with a rope. He could not fasten it. He tried a second time, and then it held.",
-    "One man drowned while he was trying to bring a heavy rope ashore. All the others lived."
+    {
+     "kop": "Too close to the land",
+     "teks": [
+      "In May 1867 the navy ship HMS Osprey was on her way home from China. She had sails and a steam engine, and 83 people were on board.",
+      "In the night of 29 to 30 May she came closer and closer to the land, west of Cape St Francis. Nobody measured how deep the water was. Then she ran onto the rocks."
+     ],
+     "weet": [
+      "How do you measure the sea?",
+      "Sailors let down a heavy piece of lead on a long rope until it touched the bottom. Marks on the rope showed how deep it was. The bottom of the lead had a hollow filled with fat. Sand from the sea floor stuck to it, and that helped them work out where they were."
+     ]
+    },
+    {
+     "kop": "The man with the rope",
+     "teks": [
+      "The beach was close, but the sea lay in between. Lieutenant Mead swam ashore with a rope. He could not fasten it. He tried again, and then it held.",
+      "Now a thick, strong rope had to follow. A stoker tried to bring it ashore, and he drowned. We remember him. The other 82 all lived."
+     ]
+    },
+    {
+     "kop": "Who made a mistake?",
+     "teks": [
+      "Back in England the captain and his navigator had to stand before a navy court. The court said they should have measured the depth. It was a mistake, but both had a good name.",
+      "The court heard something else. There was a book with the newest advice about the coast of Africa, and the Osprey did not have it on board. A map or a book only helps if it is up to date."
+     ]
+    },
+    {
+     "kop": "Wait for the wave",
+     "teks": [
+      "A bronze cannon from the Osprey stands in the museum today, with Queen Victoria’s mark on it. Another one still lies on the sea floor.",
+      "It was hard to fire a cannon like this at sea. When the ship rolls, the cannon rolls too. The gunners had to wait until the ship lay just right. Try it yourself, and see if you can wait for the wave."
+     ]
+    }
    ],
    "feite": [
     "She was wrecked in the night of 29 to 30 May 1867, to the west of Cape St Francis.",
@@ -413,7 +477,8 @@
     "The sailors went home to England on another ship, the Himalaya.",
     "A navy court found that the captain and his navigator had made mistakes. They had not measured how deep the water was.",
     "A bronze gun from the Osprey stands in the museum. It carries Queen Victoria’s mark.",
-    "The sources disagree about which guns she had. The museum says two big 68-pounders and one 110-pounder. Another source says one of each and two smaller guns."
+    "The sources disagree about which guns she had. The museum says two big 68-pounders and one 110-pounder. Another source says one of each and two smaller guns.",
+    "The sources differ about where she was wrecked. One says about four kilometres west of Seal Point, another says 10 miles west of Cape St Francis."
    ],
    "kenteken": [
     "Gunner",
@@ -429,11 +494,40 @@
    "kop": "The ship in the fog",
    "kort": "A candle fell over, but was it the candle’s fault?",
    "storie": [
-    "In 1823 the Zeepaard, a Dutch warship, was on her way home from Batavia. Today that city is called Jakarta.",
-    "One evening there was thick fog. Nobody saw the land, and the ship hit a reef at Sardinia Bay.",
-    "In the night some people started searching through chests. A candle fell over, and curtains caught fire. But by then the ship was already on the reef.",
-    "The next day most of the people reached the beach by boat. Eight people died. We remember them.",
-    "Farmers came to help, and later the people could go home."
+    {
+     "kop": "Nearly dark, and fog",
+     "teks": [
+      "The Zeepaard was a Dutch warship. In 1823 she was on her way home from Batavia. Today that city is called Jakarta. About 180 people were on board, women and children too.",
+      "On the evening of 29 March it was foggy and nearly dark. Nobody saw the land until the ship was already in the breakers. By then it was too late to turn, and she hit a reef at Sardinia Bay."
+     ]
+    },
+    {
+     "kop": "The longest night",
+     "teks": [
+      "The ship leaned over on her side. The beach was close, but the waves were too wild. Good swimmers tried, and came back half drowned. The people decided to wait for the sun.",
+      "Down below a few men broke open chests to steal. A candle fell over, and curtains caught fire. “Fire!” someone shouted, and an officer was sent to chase the thieves out."
+     ],
+     "weet": [
+      "Was it the candle’s fault?",
+      "If you only hear about a candle and a lost ship, it is easy to guess wrong. First ask what happened first. Between six and seven o’clock the ship hit the reef. The candle fell over only after that. This is how people who study history work: they put everything in the right order."
+     ]
+    },
+    {
+     "kop": "Seven or eight at a time",
+     "teks": [
+      "When the sun came up, there was hope. Later that morning one of the ship’s boats broke loose and drifted to the beach. People who were already ashore set her upright and went back. They fetched seven or eight people at a time: first the injured, then the women and children.",
+      "By twelve o’clock they were out of danger. Eight people died. We remember them.",
+      "Barrels of water, flour and butter washed ashore. Towards evening farmers came, and the next day they brought food."
+     ]
+    },
+    {
+     "kop": "A second life",
+     "teks": [
+      "The wreck was sold. A man bought the hull and built a small ship from it. He called her Perseverance. That means you do not give up.",
+      "A candlestick, jugs, a spoon and a silver comb from the Zeepaard lie in the museum today. You can dive for them in the diver’s book.",
+      "In the game you steer through the fog yourself. You will soon see how late a rock shows in the fog."
+     ]
+    }
    ],
    "feite": [
     "She was wrecked at Sardinia Bay on 29 March 1823, on the way from Batavia to Holland.",
@@ -451,19 +545,49 @@
    "kop": "Sails, steam and a giant gear",
    "kort": "How does a slow engine make a propeller turn fast?",
    "storie": [
-    "The SS Bosphorus was made of iron. She had sails, but also a steam engine with a propeller under the water.",
-    "Early steam engines turned slowly, but a propeller must turn fast. So her engine turned a giant gear, and that made a small gear fly round.",
-    "In 1850 she began to carry mail from England to the Cape. The first voyage took 40 days.",
-    "In October 1867 she was carrying supplies for soldiers. The sources say she was sailing to Bombay in India or to the Red Sea. In the night she ran onto the rocks near Tsitsikamma.",
-    "More than half of her crew died. We remember them."
+    {
+     "kop": "Mail from England",
+     "teks": [
+      "The SS Bosphorus was an iron ship with a steam engine and sails. In December 1850 a ship of this name began to carry the mail from England to the Cape every month.",
+      "Today a message arrives in a second. That first voyage took 40 days, and even that was five days late."
+     ]
+    },
+    {
+     "kop": "Big gear, small gear",
+     "teks": [
+      "Many steamships had big wheels on their sides. When such a ship rolls in the waves, a wheel comes out of the water and does no work. A propeller sits right under the water and pushes all the time.",
+      "But there was a problem. The engine turned slowly, and a propeller must turn fast. In the museum you can see how they solved it: the engine turned a giant gear, and that fitted into a small gear."
+     ],
+     "weet": [
+      "How does a big gear make a small gear fast?",
+      "Count the teeth. Say the big gear has 60 teeth and the small one has 20. Then the small gear turns three times while the big one turns only once. Another famous ship, the SS Great Britain, also had a propeller that turned about three times faster than her engine."
+     ]
+    },
+    {
+     "kop": "At full speed",
+     "teks": [
+      "In September 1867 the Bosphorus left Liverpool with food for soldiers. One night in October she ran onto the rocks near Tsitsikamma, with all her sails up and at full speed.",
+      "Two mates tried to take a rope ashore in the last lifeboat. The waves smashed the boat, but the two reached the beach. By six o’clock in the morning the ship broke up.",
+      "More than half of the crew died. We remember them."
+     ]
+    },
+    {
+     "kop": "A light at the cape",
+     "teks": [
+      "People in Port Elizabeth said the sea charts were not good enough. In the same year the Osprey was wrecked on this coast too.",
+      "In 1871 people came to look for a place for a lighthouse. On 4 July 1878 the light at Cape St Francis burned for the first time. We could not find out if it was because of these two ships.",
+      "In the game you are the engineer. Remember the giant gear and the small gear."
+     ]
+    }
    ],
    "feite": [
     "The sources do not agree about where and when. They say 21 or 22 October 1867, at Tsitsikamma Point, the Slang River or Cape St Francis.",
     "Of 85 people on board, 47 or 48 died. Another newspaper said there were 98 on board.",
     "Her first mail voyage to the Cape took five days longer than the contract allowed.",
     "The museum shows how her engine worked: a giant gear turned a small gear on the propeller’s shaft.",
-    "Another ship, the SS Great Britain, worked like this too. Her propeller turned 53 times for every 18 turns of the engine.",
-    "People at the port said the sea charts were not good enough."
+    "Another ship, the SS Great Britain, first used chains over a big and a small wheel, and later gears. Her propeller turned about 53 times for every 18 turns of the engine.",
+    "People at the port said the sea charts were not good enough.",
+    "The mail ship of 1850 and the ship of 1867 have the same name. No source we read says plainly that they are the same ship."
    ],
    "kenteken": [
     "Engineer",
@@ -475,21 +599,52 @@
    "kop": "The night people came to help",
    "kort": "One great storm, and many ships on the beach.",
    "storie": [
-    "In 1902 there was no safe harbour yet at Port Elizabeth, today called Gqeberha. About 38 ships lay at anchor in the open bay.",
-    "In the night of 31 August a great storm came from the south-east. The wind and the waves pushed the ships towards the beach.",
-    "When the sun came up, 18 ships were on the beach. People came to help, with ropes and with their bare hands.",
-    "Many people were rescued, but many also lost their lives. Some of them had come to save others. We remember them all."
+    {
+     "kop": "A bay full of ships",
+     "teks": [
+      "It is Sunday, 31 August 1902. In Algoa Bay about 38 ships lie at anchor under a dark sky. Port Elizabeth, today called Gqeberha, does not yet have a harbour with a thick wall against the sea."
+     ],
+     "weet": [
+      "Why is a south-east wind so dangerous here?",
+      "Look at a map: Algoa Bay is open to the south-east. When the wind blows from there, it pushes big waves straight into the bay. A sailing ship cannot sail out against such a storm. Only her anchors hold her. If she loses them, she is blown onto the beach."
+     ]
+    },
+    {
+     "kop": "Blue lights in the night",
+     "teks": [
+      "That evening the wind blew harder and harder. Then one ship showed a blue light. It means: we need help. A cannon shot woke the town to call the lifeboat crew.",
+      "From the beach there was only darkness, and rockets from ships asking for help. By dawn five ships were already on the beach. Many steamships used their engines and sailed out to the open sea. But the sailing ships could not get away. In all, 18 ships were driven ashore."
+     ]
+    },
+    {
+     "kop": "People who went to help",
+     "teks": [
+      "On the beach men made a line and walked right into the breakers to bring sailors out. Others fired a rope over a wreck with a rocket.",
+      "Four men tried to reach a ship with a rope, and all four drowned. In another place a rope broke and took five helpers with it. They went because other people needed them.",
+      "About 300 people were rescued. The sources do not agree on how many died, but it was at least 38. We remember them all."
+     ],
+     "prentsê": "This is a breeches buoy: a pair of trousers hanging from a rope. We do not know if one was used that night."
+    },
+    {
+     "kop": "What came after",
+     "teks": [
+      "In the South End cemetery stands a monument. The names of the ships are on it, and also the names of people who went to help.",
+      "Later a breakwater was built. That is a thick wall in the sea. Behind such a wall the water is calmer, and ships can lie more safely.",
+      "In the game you dive in the bay today. The sea is calmer than that night, but the waves are still strong. See what lies under the sand."
+     ]
+    }
    ],
    "feite": [
     "The storm was in the night of 31 August to 1 September 1902. Of about 38 ships in the bay, 18 ran ashore.",
     "About 300 people were rescued. The sources do not agree on how many died: 38, 58 or 60.",
     "The museum says that many sailors were rescued on this beach by lifeboat or breeches buoy. We do not know yet whether a breeches buoy was used that night. The wind made it almost impossible to get ropes to the ships.",
     "At least five ships struck the wreck of the Queen Victoria, which already lay there. Her steam whistle is in the museum.",
-    "In the South End Cemetery in Gqeberha there is a monument to the people who died."
+    "In the South End Cemetery in Gqeberha there is a monument to the people who died.",
+    "A newspaper of the time wrote that four ships sank with everyone on board. Many steamships sailed out to the open sea at daybreak."
    ],
    "kenteken": [
-    "Rescuer",
-    "Rescuers work together and wait for the right wave. Together they can help many people."
+    "Wave diver",
+    "Now you know how strong a wave is. In 1902 people walked into water like this to bring others out."
    ]
   },
   "cape-recife": {
@@ -581,9 +736,9 @@
    "kop": "The ship full of horses",
    "kort": "About 900 horses were on board, on their way to a war.",
    "storie": [
-    "In 1900 there was a war in South Africa. A big steamship, the SS Suffolk, was bringing about 900 horses to it.",
+    "In 1900 there was a war in South Africa. A big steamship, the SS Suffolk, was on her way there with about 900 horses.",
     "At twenty past three in the morning she hit the rocks. Another ship, the Lake Erie, came and saved the people.",
-    "The horses were let loose so that they could try to swim to land. Sadly, they did not make it.",
+    "The horses were let loose so that they could try to swim to land. One source says only one made it. Another says none did.",
     "The horses never chose the war. That is why we remember them too."
    ],
    "feite": [
@@ -602,11 +757,43 @@
    "kop": "The Helmspey and the mine­sweepers",
    "kort": "Who keeps ships safe in a war?",
    "storie": [
-    "In the Second World War ships carried food and goods along our coast. German submarines, called U-boats, hunted them.",
-    "On 11 February 1943 the British ship Helmspey was carrying tea, rubber and ore. About 18 km south of Cape St Francis the U-boat U-516 sank her with a torpedo.",
-    "A fast rescue boat of the South African Air Force picked up the survivors and brought them to Port Elizabeth.",
-    "Five of the 46 people on board died. We remember them.",
-    "There was another danger: mines, bombs that wait under the water. Small ships from Port Elizabeth and other harbours searched for them. They were the minesweepers."
+    {
+     "kop": "The long way around Africa",
+     "teks": [
+      "In the Second World War the short route through the Mediterranean Sea was closed. So many ships took the long way around Africa, past our coast. German submarines, called U-boats, hunted them here.",
+      "In February 1943 the British steamship Helmspey was on her way from Colombo, in today’s Sri Lanka, to Britain. She was carrying tea, rubber and ore."
+     ],
+     "weet": [
+      "How much tea is 2,772 tons?",
+      "Do the sum with us. A tea bag holds about 2 grams of tea. One ton is a million grams, enough for 500,000 cups. So the Helmspey’s tea was enough for more than a billion cups."
+     ]
+    },
+    {
+     "kop": "Twenty minutes",
+     "teks": [
+      "On 11 February the Helmspey was about 18 km south of Cape St Francis. She was alone, without a warship to guard her. A torpedo from the U-boat U-516 hit her. Twenty minutes later she was gone.",
+      "A fast rescue boat of the South African Air Force picked up the survivors and brought them to Port Elizabeth. Five of the 46 people on board died. We remember them."
+     ]
+    },
+    {
+     "kop": "Bombs that wait",
+     "teks": [
+      "There was another danger. A mine is a bomb that waits quietly under the water until a ship comes near. German ships laid mines near Cape Town and Cape Agulhas.",
+      "Small ships, the minesweepers, had to keep the way open. Many of them used to be fishing or whaling ships. Port Elizabeth’s two were the Arum and the Nerine."
+     ],
+     "weet": [
+      "How do you sweep the sea?",
+      "A minesweeper drags a long steel cable through the water. The cable catches the chain that holds a mine to the bottom, and brings the mine up to where people can see it. Every day they swept the same path, about 3.7 km wide."
+     ]
+    },
+    {
+     "kop": "Every day again",
+     "teks": [
+      "We found no source that says there was ever a mine in Algoa Bay. Still the minesweepers went to look every day. They could not guess. They had to make sure.",
+      "Later ships sailed together in groups, with other ships to guard them. Such a group is called a convoy.",
+      "In the game you must make sure too. Do not guess, count first."
+     ]
+    }
    ],
    "feite": [
     "The Helmspey was about 18 km south of Cape St Francis when U-516 sank her on 11 February 1943.",
@@ -735,35 +922,111 @@
    "skerf": {
     "naam": "Porcelain shard",
     "leidraad": "I came from far across the sea, and once I was whole. Look for me at the Sacramento.",
-    "storie": "In 1647 the Santissimo Sacramento was on her way from Goa to Portugal, with a lot of Chinese porcelain on board. More than a hundred blue and white shards lie in the museum. This picture was made with AI. It is not one of the real shards."
+    "storie": "In 1647 the Santissimo Sacramento was on her way from Goa to Portugal, with a lot of Chinese porcelain on board. More than a hundred blue and white shards lie in the museum. This picture was made with AI. It is not one of the real shards.",
+    "meer": "This kind of porcelain was baked in a kiln of more than 1,300 degrees. It is so hard that steel does not scratch it. Nobody in Europe could copy it in 1647, and so every plate was precious."
    },
    "kandelaar": {
     "naam": "Candlestick",
     "leidraad": "I hold the light, but I do not burn myself. Look for me at the Zeepaard.",
-    "storie": "While people were breaking open chests in the wreck at night, a candle fell over and curtains caught fire. Was it in this candlestick? Nobody knows."
+    "storie": "While people were breaking open chests in the wreck at night, a candle fell over and curtains caught fire. Was it in this candlestick? Nobody knows.",
+    "meer": "There was no electric light and there were no torches. When it got dark, people put a candle in a candlestick and carried it along. On a wooden ship one fallen candle could start a big fire."
    },
    "kruik": {
     "naam": "Jug",
     "leidraad": "I am baked from clay, and my neck is narrow. Look for me at the Zeepaard.",
-    "storie": "Three jugs from the Zeepaard stand in the museum. Jugs like these held spring water from Selters in Germany. In 1787 someone wrote that more than a million of them were sent all over the world."
+    "storie": "Three jugs from the Zeepaard stand in the museum. Jugs like these held spring water from Selters in Germany. In 1787 someone wrote that more than a million of them were sent all over the world.",
+    "meer": "The water of Selters has natural soda in it. People liked the taste, and many thought it made them healthy. That is how a jug from a small German village ended up on a beach in Africa."
    },
    "kam": {
     "naam": "Silver hair comb",
     "leidraad": "I have many teeth, but I never bite. Look for me at the Zeepaard.",
-    "storie": "About 180 people were on the Zeepaard when she was wrecked in 1823. Perhaps one of them used this silver comb. We do not know who it was."
+    "storie": "About 180 people were on the Zeepaard when she was wrecked in 1823. Perhaps one of them used this silver comb. We do not know who it was.",
+    "meer": "People have used combs for more than 5,000 years. A fine comb takes out not only knots, but lice too. Combs were also found on another famous wreck, the Mary Rose."
    },
    "lepel": {
     "naam": "Spoon",
     "leidraad": "I come to the table every day, but I eat nothing myself. Look for me at the Zeepaard.",
-    "storie": "After the disaster the wreck of the Zeepaard was sold, and the buyer built a new ship from her hull. This silver spoon is one of the small things that remained."
+    "storie": "After the disaster the wreck of the Zeepaard was sold, and the buyer built a new ship from her hull. This silver spoon is one of the small things that remained.",
+    "meer": "Long ago most spoons were made of wood or horn. A silver spoon was something special. Rich families gave one to a baby when it was baptised."
    },
    "katrol": {
     "naam": "Pulley",
     "leidraad": "A rope runs over my wheel, and then heavy things feel lighter. Look for me at the Zeepaard.",
-    "storie": "With ropes and pulleys, sailors could pull heavy things more easily. The museum has only the frame of this pulley. We added the wooden wheel in the picture."
+    "storie": "With ropes and pulleys, sailors could pull heavy things more easily. The museum has only the frame of this pulley. We added the wooden wheel in the picture.",
+    "meer": "A big warship of that time needed about 1,000 pulleys. In England there was a factory that made only pulleys, 130,000 in one year."
+   },
+   "stoomfluit": {
+    "naam": "Steam whistle",
+    "leidraad": "I sing only when the water boils. Look for me at the Queen Victoria.",
+    "storie": "This was the voice of a steamship, the Queen Victoria. In April 1896 she struck a reef in Algoa Bay. Her wreck stayed in the bay. In the storm of 1902 at least five ships struck her.",
+    "meer": "Steam from the boiler shot through the whistle and made a loud sound. That is how steamships warned each other. Some lighthouses had a whistle like this too, for when there was fog."
+   },
+   "patryspoort": {
+    "naam": "Bent porthole",
+    "leidraad": "You can see the sea through me, but you do not get wet. Look for me at the Queen Victoria.",
+    "storie": "A porthole is a ship’s window. One from the Queen Victoria is in the museum. Its round frame is bent right out of shape. Just think how strong something must be to do that.",
+    "meer": "The glass is thick and the frame is metal, because waves beat against it. Many portholes also have a metal cover that closes over the glass in a storm."
+   },
+   "kraan": {
+    "naam": "Valve",
+    "leidraad": "Turn my head, and something stops flowing. Look for me at the Queen Victoria.",
+    "storie": "This kind of valve comes from the steamship Queen Victoria. A steamship was full of pipes. Water went to the boiler, and steam to the engine.",
+    "meer": "A valve opens a pipe, closes it, or stops halfway. That is how the people in the engine room decided where the water and the steam would go."
+   },
+   "doodsoog": {
+    "naam": "Deadeye",
+    "leidraad": "I have three eyes, but I see nothing. Look for me at Algoa Bay.",
+    "storie": "Two deadeyes from Algoa Bay lie in the museum. Nobody knows which ship they come from. They are made of lignum vitae, a very hard and heavy wood.",
+    "meer": "They worked in pairs. A rope ran through all the holes. Pull it tight, and the mast stands firm. They got their name because the three holes look like the eyes and nose of a sheep’s skull."
+   },
+   "dolfynvoet": {
+    "naam": "Dolphin foot",
+    "leidraad": "I look like a sea animal, but I had to stand up straight and carry something. Look for me at Algoa Bay.",
+    "storie": "This is one leg of a compass stand. The compass stood on top, where the helmsman could see it. The one in the museum comes from an unknown wreck in Algoa Bay.",
+    "meer": "The stand protected the compass. There was usually a small lamp, so the helmsman could see in the dark too. An old compass stand on three bronze dolphins still exists. Perhaps this one looked like that too."
+   },
+   "roerbeslag": {
+    "naam": "Rudder pin",
+    "leidraad": "Without me a ship cannot turn left or right. Look for me at Algoa Bay.",
+    "storie": "The one in the museum is made of bronze and comes from a wooden ship in Algoa Bay. Nobody knows any more which ship it was, or when she was wrecked.",
+    "meer": "The rudder steers a ship. It hangs behind her like a door on hinges: a pin like this one fits into a ring, and then the rudder can swing. A ship needs at least two sets of them."
    }
   },
-  "nog": "Next find"
+  "nog": "Next find",
+  "inleiding": [
+   "You are a diver. Deep below you lies an old wooden ship. Nobody knows her name any more. Swim in with your lamp, and see what her people left behind."
+  ],
+  "see": [
+   "What does the sea do to a ship?",
+   [
+    [
+     "Wood",
+     "Shipworms look like worms, but they are really shellfish. They eat tunnels through the wood until little is left."
+    ],
+    [
+     "Iron",
+     "Iron rusts. Rust, sand and small sea animals together make a hard crust, sometimes so thick that you cannot see what is inside."
+    ],
+    [
+     "Copper and bronze",
+     "They turn green or black, but last much longer than iron."
+    ],
+    [
+     "Porcelain",
+     "It breaks, but it does not rust. That is why a piece still looks blue and white after hundreds of years."
+    ]
+   ]
+  ],
+  "vat": [
+   "May a diver take something?",
+   "In the game, yes. At a real wreck older than 60 years, no. The law protects it, because it belongs to the state, and so to all of us. You may not break, move or take anything without a permit from the heritage authority, SAHRA. Wood that dries out can also crumble within hours. Look, take photos, and leave it there."
+  ],
+  "baai": [
+   "From Algoa Bay",
+   "These six lie in the sand at the storm’s wreck.",
+   "Dive for them here"
+  ]
  },
- "nog": "More ships"
+ "nog": "More ships",
+ "duikna": "Dive for this in the diver’s book"
 }

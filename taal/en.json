@@ -5,8 +5,7 @@
  "onder": "True stories of ships that never got past this coast.",
  "proef": "Trial version. This is not an official museum website, and experts still need to check the facts.",
  "taalkies": "Language",
- "klank": "Sound",
- "tuis": "All the stories",
+ "tuis": "Back to the bookshelf",
  "spel": {
   "title": "Find the wrecks",
   "text": "Choose a square, like B4. Find the whole fleet, but watch out for sea mines.",
@@ -48,7 +47,7 @@
   "The mines win",
   "You are out of lives. Wrecks never touch each other, and when you get a hit, search right next to it. That way you risk fewer squares."
  ],
- "speletjies": "Every game belongs to a true story. Win it and you earn the ship’s badge.",
+ "speletjies": "Every game belongs to a true story. Win easy for one star, medium for two and hard for three.",
  "leeg": "Miss!",
  "raak": "Hit!",
  "gevind": "Whole wreck!",
@@ -290,11 +289,9 @@
   "myn": "mine",
   "veeg": "Sweep",
   "boei": "Buoy: there is a mine here",
-  "hoe": "The number shows how many mines touch.",
-  "boem": "A mine! Careful.",
-  "op": "The mines win.",
+  "hoe": "The number shows how many mines touch it. Hit one mine and you start again.",
+  "boem": "A mine! The mines win this time.",
   "klaar": "The path is clear!",
-  "kanse": "Hearts left: {n}",
   "oor": "Mines left: {n}",
   "einde": [
    [
@@ -324,74 +321,53 @@
   "probeer": "Try again"
  },
  "redding": {
-  "title": "Rescue the people",
-  "text": "A ship has run onto the beach. Pull the people to land, one by one.",
-  "begin": "Start the rescue",
-  "resume": "Keep going",
-  "again": "Rescue again",
+  "title": "The lifeboat",
+  "text": "Row through the breakers to the ship, and bring everyone safely to the beach.",
+  "begin": "Start rowing",
+  "resume": "Keep rowing",
+  "again": "Row again",
   "back": "Back to the story",
   "close": "Close",
-  "vlakke": [
-   "Set the ropes",
-   "Rescue them",
-   "Wild sea"
-  ],
-  "trek": "Pull!",
-  "los": "Let go!",
-  "toue": [
-   "Thin rope",
-   "Rope with pulley",
-   "Thick rope",
-   "Breeches buoy"
-  ],
-  "hoetou": "What goes first?",
-  "nognie": [
-   "Too heavy. What can fly far?",
-   "What can pull back and forth?",
-   "First something strong to hang from.",
-   "Now just the seat."
-  ],
-  "gespan": [
-   "The thin rope is across!",
-   "The pulley is across!",
-   "The thick rope is tight!",
-   "Ready to rescue!"
-  ],
-  "hoe": "Hold to pull. Let go at the wave.",
-  "golf": "Wave! Let go!",
-  "nou": "Pull!",
-  "nat": "Wet! Wait for the wave.",
-  "veilig": "Safe! {n} to go.",
-  "een": "Safe! 1 to go.",
-  "almal": "Everybody is safe!",
   "meer": "Next level",
-  "einde": [
-   [
-    "First thin, then thick",
-    "First a thin rope was shot to the ship. The people on the ship used it to pull the stronger ropes closer."
-   ],
-   [
-    "One by one",
-    "A breeches buoy is a seat like a pair of trousers that hangs from a rope, almost like a zip line. It carries only one person at a time."
-   ],
-   [
-    "You rescued them all",
-    "In the real storm about 300 people were rescued, but not everybody. Some of the people who came to help died too. We remember them."
-   ]
-  ],
   "probeer": "Try again",
   "kanse": "Chances left: {n}",
-  "verloor": [
+  "vlakke": [
+   "Rough sea",
+   "Storm",
+   "Great storm"
+  ],
+  "sleutels": "Hold the space bar to row.",
+  "hoe": [
+   "Hold to row. Let go at the crest.",
+   "Only 4 people fit in at a time.",
+   "The sea gets wilder with every trip."
+  ],
+  "val": "Too fast over the crest!",
+  "duik": "Too fast in front of the wave!",
+  "gooi": "Too slow! Row hard at white breakers.",
+  "skip": "Wait, they are climbing in. Hold to go.",
+  "vol": "Time to go. Row!",
+  "terug": "Let go when a wave comes from behind.",
+  "strand": "Safe! {n} still on the ship.",
+  "almal": "Everyone is safe!",
+  "einde": [
    [
-    "The thin rope broke",
-    "The storm does not wait. Think again: what is light enough to go first, and what can it pull closer?"
+    "Row and wait",
+    "You must row hard up a wave. At the crest you hold back, or the boat drops hard on the other side."
    ],
    [
-    "The rope broke",
-    "The people are still waiting on the ship, and the helpers must find a new rope. Let go as soon as the wave rises. In the real storm there was not always a second chance."
+    "Called by a cannon shot",
+    "In the storm of 1902 a cannon was fired to call the lifeboat crew. We do not know yet if the boat could go out that night."
+   ],
+   [
+    "You rescued everyone",
+    "In the real storm about 300 people were saved, but not everyone. Some of the people who came to help died too. We remember them."
    ]
   ],
-  "breek": "The rope is breaking! The person is safe on board."
+  "verloor": [
+   "The boat needs repairs first",
+   "You are safe on the beach, but people are still waiting on the ship. Let go just before the crest, and let waves from behind pass under you first."
+  ]
  },
  "kenteken": {
   "kop": "Your badge",
@@ -514,7 +490,7 @@
    ],
    "kenteken": [
     "Rescuer",
-    "Rescuers work together and wait for the right moment. One strong rope can help many people."
+    "Rescuers work together and wait for the right wave. Together they can help many people."
    ]
   },
   "cape-recife": {
@@ -658,9 +634,105 @@
  ],
  "rak": [
   "The bookshelf",
-  "Every book is a true story, from the oldest ship to the newest."
+  "Looking for a certain ship?"
  ],
- "beginhier": "Start here",
- "leesverder": "Read this one next",
- "gelees": "Read"
+ "gelees": "Read",
+ "boeke": {
+  "oorlog": {
+   "titel": "Ships in the war",
+   "teks": [
+    "These two were not warships. One was taking horses to a war. The other was carrying tea and rubber when a U-boat sank her."
+   ],
+   "meer": [
+    "The Helmspey and the U-516",
+    "The Suffolk and her horses"
+   ]
+  },
+  "redders": {
+   "titel": "The people who came to help",
+   "teks": [
+    "A rope, a bridge of planks and bare hands. That is how people along this coast helped others. Some of them did not come back."
+   ],
+   "meer": [
+    "Photos of the great storm of 1902",
+    "The bridge to the Lyngenfjord"
+   ]
+  },
+  "mis": {
+   "titel": "Fog, night and currents",
+   "teks": [
+    "Why were so many ships wrecked right here? Some could not see a thing. Others were pulled towards the rocks by the sea itself."
+   ],
+   "meer": [
+    "The night of the Zeepaard",
+    "More wrecks near St Francis"
+   ]
+  },
+  "land": {
+   "titel": "The long walk",
+   "teks": [
+    "For some people the shipwreck was only the beginning. They had to walk for months to find help. 72 people from the Sacramento reached the beach, but only nine reached help."
+   ],
+   "plan": [
+    "The people of the Noord (1690), who walked to the Cape. Only four arrived.",
+    "The São João Baptista (1622): 279 people reached the beach and started walking north.",
+    "What they carried and ate, and who helped them. We are still looking for sources."
+   ],
+   "meer": [
+    "People from other ships who also walked",
+    "The Sacramento and her cannons"
+   ]
+  },
+  "tyd": {
+   "titel": "What the sea does to a ship",
+   "teks": [
+    "A ship on the seabed does not stay the same. The sea slowly breaks her down, and animals move in."
+   ],
+   "plan": [
+    "Wood: shipworms eat it. Only what lies under the sand lasts long.",
+    "Iron: salt makes it rust, but it can keep the shape of a ship for decades.",
+    "New neighbours: first slime, then sponges and coral, then fish and crabs.",
+    "A game: move the years forward and watch the wreck change."
+   ],
+   "meer": [
+    "Pictures: from ship to wreck",
+    "Animals that live on wrecks"
+   ]
+  },
+  "heel": {
+   "titel": "Old things made whole",
+   "teks": [
+    "When something comes out of the sea, the work has only begun. Salt that dries inside can even break an iron cannon."
+   ],
+   "plan": [
+    "Why a cannon must first lie in a bath. A big one can take seven years or more.",
+    "How the wooden ship Mary Rose was sprayed wet for 19 years.",
+    "How broken porcelain comes together again, with the plate game here.",
+    "What the museum repaired itself. We must hear that from them."
+   ],
+   "meer": [
+    "Cannons in an electric bath",
+    "How an old wooden ship is saved"
+   ]
+  }
+ },
+ "boektel": [
+  "1 story",
+  "{n} stories",
+  "Coming soon"
+ ],
+ "plan": "Still to come in this book",
+ "leesmeer": "Read more",
+ "elders": [
+  "Read even more",
+  "These links go to other websites."
+ ],
+ "sterre": [
+  "{n} out of 3 stars",
+  "of {n} stars"
+ ],
+ "klankstaat": [
+  "Sound is on",
+  "Sound is off"
+ ]
 }

@@ -1,42 +1,64 @@
 // Die mynveër: maak die see oop, blok vir blok. Die getal sê hoeveel van die agt blokke rondom ’n myn het.
-// Tref jy ’n myn, kos dit ’n hart. Is die harte op, verloor jy. Die eerste blok is altyd veilig. Niemand kom seer nie.
-import { el, skildery } from "./gedeel.js";
+// Een myn, en jy begin weer. Die eerste blok is altyd veilig, en elke bord kan met dink alleen opgelos word: ’n mens hoef nooit te raai nie. Niemand kom seer nie.
+import { el, kenteken, skildery } from "./gedeel.js";
 import { ikoon, ikoonknop, vlakpil } from "./ikone.js";
 import { skommel } from "./reels.js";
 import { kanse, maakVel, slot } from "./slot.js";
 import { vul } from "./taal.js";
 import * as klank from "./klank.js";
 
-const HARTE = 3;
-export const VLAKKE = [{ n: 6, myne: 5 }, { n: 8, myne: 10 }, { n: 9, myne: 15 }];
+// slim: op die moeiliker vlakke moet jy soms twee getalle met mekaar vergelyk
+export const VLAKKE = [{ n: 6, myne: 4 }, { n: 8, myne: 9, slim: true }, { n: 9, myne: 13, slim: true }];
 
 export const bure = (n, s) => {
   const r = Math.floor(s / n), k = s % n, uit = [];
   for (let a = Math.max(0, r - 1); a <= Math.min(n - 1, r + 1); a++) for (let b = Math.max(0, k - 1); b <= Math.min(n - 1, k + 1); b++) if (a !== r || b !== k) uit.push(a * n + b);
   return uit;
 };
-/** Lê die myne, maar nooit op of langs die eerste blok nie. */
-export function leMyne(n, aantal, eerste, kans = Math.random) {
-  const veilig = new Set([eerste, ...bure(n, eerste)]);
-  return new Set(skommel(Array.from({ length: n * n }, (_, i) => i).filter((i) => !veilig.has(i)), kans).slice(0, aantal));
+/** Kan ’n mens hierdie bord oplos sonder om te raai? Dieselfde stappe as ’n speler: een getal op ’n slag, en met slim ook twee getalle langs mekaar. */
+export function losbaar(n, myne, eerste, slim = false) {
+  const oop = new Set(), seker = new Set();
+  const maakOop = (s) => { const ry = [s]; while (ry.length) { const x = ry.pop(); if (oop.has(x)) continue; oop.add(x); const b = bure(n, x); if (!b.some((y) => myne.has(y))) ry.push(...b); } };
+  maakOop(eerste);
+  for (let gaan = true; gaan && oop.size < n * n - myne.size;) {
+    gaan = false;
+    const reels = [];
+    for (const x of oop) {
+      const b = bure(n, x), toe = b.filter((y) => !oop.has(y) && !seker.has(y));
+      if (toe.length) reels.push([toe, b.filter((y) => myne.has(y)).length - b.filter((y) => seker.has(y)).length]);
+    }
+    if (slim) for (const [a, k] of [...reels]) for (const [b, m] of reels) if (a.length < b.length && a.every((y) => b.includes(y))) reels.push([b.filter((y) => !a.includes(y)), m - k]);
+    for (const [toe, k] of reels) {
+      if (k === 0) { toe.forEach(maakOop); gaan = true; } else if (k === toe.length) toe.forEach((y) => { if (!seker.has(y)) { seker.add(y); gaan = true; } });
+      if (gaan) break;
+    }
+  }
+  return oop.size === n * n - myne.size;
+}
+/** Lê die myne, maar nooit op of langs die eerste blok nie, en net so dat ’n mens dit kan uitdink. */
+export function leMyne({ n, myne: aantal, slim }, eerste, kans = Math.random) {
+  const veilig = new Set([eerste, ...bure(n, eerste)]), oor = Array.from({ length: n * n }, (_, i) => i).filter((i) => !veilig.has(i));
+  let myne;
+  for (let k = 0; k < 400; k++) { myne = new Set(skommel([...oor], kans).slice(0, aantal)); if (losbaar(n, myne, eerste, slim)) break; }
+  return myne;
 }
 
 /** wrak.myne: die bronne by elke vlak se slotsin. bronne(lys): ’n element met die skakels. */
 export function mynveer({ T, wrak, bronne }) {
   const W = T.myne;
-  let vlak = 0, n = 6, myne = null, oop = new Set(), boeie = new Set(), geraak = new Set(), harte = 0, klaar = true, merk = false, knoppies = [], druk = null, wag = null;
+  let vlak = 0, n = 6, myne = null, oop = new Set(), boeie = new Set(), geraak = new Set(), klaar = true, merk = false, knoppies = [], druk = null, wag = null;
   const pille = VLAKKE.map((_, i) => {
     const b = vlakpil(i, `${T.graad[i]}: ${W.vlakke[i]}`);
     b.addEventListener("click", () => bou(i));
     return b;
   });
-  const telbord = kanse(W.kanse), oor = kanse(W.oor, "myn");
+  const oor = kanse(W.oor, "myn");
   oor.e.classList.add("mynteller");
   const sê = el("p", { class: "spelsê", role: "status" });
   const bord = el("div", { class: "bord mynbord", role: "group", "aria-label": W.title });
   const veeg = ikoonknop("skip", W.veeg, "help wyse"), boei = ikoonknop("vlag", W.boei, "help wyse");
   const vel = maakVel();
-  const veld = el("div", { class: "speelveld" }, el("div", { class: "vlakke", role: "group", "aria-label": T.vlak }, ...pille), el("div", { class: "lewery" }, telbord.e, oor.e), sê, bord, el("div", { class: "wyses", role: "group" }, veeg, boei));
+  const veld = el("div", { class: "speelveld" }, el("div", { class: "vlakke", role: "group", "aria-label": T.vlak }, ...pille), el("div", { class: "lewery" }, oor.e), sê, bord, el("div", { class: "wyses", role: "group" }, veeg, boei));
 
   function wyse(m) {
     merk = m;
@@ -70,7 +92,6 @@ export function mynveer({ T, wrak, bronne }) {
       }
       b.setAttribute("aria-label", `${plek}, ${wat}`);
     });
-    telbord.wys(harte);
     oor.wys(Math.max(0, VLAKKE[vlak].myne - boeie.size - geraak.size));
     oor.e.classList.remove("min");
   }
@@ -83,13 +104,12 @@ export function mynveer({ T, wrak, bronne }) {
   }
   function maakOop(s) {
     if (klaar || oop.has(s) || boeie.has(s) || geraak.has(s)) return;
-    myne ??= leMyne(n, VLAKKE[vlak].myne, s);
+    myne ??= leMyne(VLAKKE[vlak], s);
     if (myne.has(s)) {
       geraak.add(s);
-      harte -= 1;
       klank.brander();
-      sê.textContent = harte ? W.boem : W.op;
-      if (!harte) eindig(true);
+      sê.textContent = W.boem;
+      eindig(true);
       verf();
       knoppies[s].classList.add("pieng");
       return;
@@ -111,7 +131,7 @@ export function mynveer({ T, wrak, bronne }) {
     klaar = true;
     if (!verloor) bord.classList.add("veilig"); // die skepe vaar deur
     wag = setTimeout(() => slot({ veld, vel, W, teks: verloor ? W.verloor : W.einde[vlak], verloor, laaste: vlak === VLAKKE.length - 1,
-      prent: verloor ? skildery(`myne-${wrak.id}`, "heelbord") : el("img", { class: "heelbord", src: `beelde/kenteken-${wrak.id}.svg`, alt: "", width: 200, height: 200 }),
+      prent: verloor ? skildery(`myne-${wrak.id}`, "heelbord") : kenteken(wrak.id, "heelpenning"),
       bron: verloor || !wrak.myne[vlak].length ? null : bronne(wrak.myne[vlak]), verder: () => bou(vlak + 1), weer: () => bou() }), verloor ? 2200 : 2600);
   }
 
@@ -149,7 +169,6 @@ export function mynveer({ T, wrak, bronne }) {
     oop = new Set();
     boeie = new Set();
     geraak = new Set();
-    harte = HARTE;
     klaar = false;
     bord.classList.remove("veilig");
     pille.forEach((b, i) => b.setAttribute("aria-pressed", String(i === v)));

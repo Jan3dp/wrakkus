@@ -140,6 +140,14 @@
    "https://ahoy.tk-jk.net/macslog/TheAuxiliaryGermanMinelay.html"
   ]
  },
+ "boeke": [
+  {"id": "oorlog", "prent": "helmspey", "skepe": ["suffolk", "helmspey"], "meer": [["uboat.net", "https://uboat.net/allies/merchants/ship/2652.html"], ["Wikipedia", "https://en.wikipedia.org/wiki/SS_Suffolk_(1899)"]]},
+  {"id": "redders", "prent": "storm-1902", "skepe": ["osprey", "storm-1902", "lyngenfjord"], "meer": [["The Heritage Portal", "https://www.theheritageportal.co.za/article/south-african-maritime-catastrophe-photographed"], ["Lurie Norway", "https://lurienorway.blogspot.com/2020/01/the-wreck-of-ss-lyngenfjord.html"]]},
+  {"id": "mis", "prent": "zeepaard", "skepe": ["zeepaard", "bosphorus", "eliza-alice", "cape-recife"], "meer": [["The Casual Observer", "https://thecasualobserver.co.za/port-elizabeth-yore-sinking-zeepaard/"], ["St Francis Kromme Enviro-Trust", "https://stfranciskrommetrust.co.za/coastal-treasure/shipwrecks-in-the-greater-st-francis-bay-area/"]]},
+  {"id": "land", "prent": "sacramento", "skepe": ["sacramento"], "meer": [["The Heritage Portal", "https://www.theheritageportal.co.za/article/early-shipwrecks-eastern-coast"], ["ShipLib", "https://www.shiplib.org/portugal-uch/santissimo-sacramento-1647"]]},
+  {"id": "tyd", "prent": "wrak-hout", "skepe": [], "meer": [["Google Arts & Culture", "https://artsandculture.google.com/story/igXxtG0zWYA2Pw"], ["NOAA", "https://oceanexplorer.noaa.gov/wp-content/uploads/2024/08/maritime-heritage-ecology-fact-sheet.pdf"]]},
+  {"id": "heel", "prent": "bord-sacramento", "skepe": [], "meer": [["Queen Anne’s Revenge Project", "https://www.qaronline.org/blog/2017-12-15/conservation-highlights-electrolytic-reduction"], ["Royal Society of Chemistry", "https://edu.rsc.org/feature/the-chemistry-of-shipwrecks/4015904.article"]]}
+ ],
  "wrakke": [
   {
    "id": "sacramento",
@@ -358,18 +366,7 @@
      "firefly"
     ]
    ],
-   "redding": [
-    [
-     "nps"
-    ],
-    [
-     "museum",
-     "nps"
-    ],
-    [
-     "portaal"
-    ]
-   ]
+   "redding": [[], ["portaal"], ["portaal"]], "speelprent": "storm-1902", "feiteprent": "redding-storm-1902"
   },
   {
    "id": "lady-head",

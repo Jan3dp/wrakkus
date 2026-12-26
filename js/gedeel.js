@@ -30,6 +30,10 @@ export function el(naam, eienskappe = {}, ...kinders) {
 /** ’n Geskilderde prent, groot of klein na gelang van die skerm. sizes: hoe breed dit op die blad staan. */
 export const skildery = (naam, klas = null, sizes = "(max-width: 700px) 100vw, 1000px") => el("img", { src: `beelde/${naam}.webp`, srcset: `beelde/${naam}-klein.webp 600w, beelde/${naam}.webp 1200w`, sizes, alt: "", width: 1200, height: 800, class: klas, draggable: "false" });
 
+/** Die kenteken van ’n speletjie: ’n geverfde prent in ’n koperring, soos ’n patryspoort. Die CSS kies watter deel van die prent wys. */
+const PENNING = { sacramento: "bord-sacramento", osprey: "kanon-osprey", zeepaard: "zeepaard", bosphorus: "ratte-bosphorus", "storm-1902": "storm-1902", helmspey: "myne-helmspey", soek: "tuis" };
+export const kenteken = (id, klas = "") => el("span", { class: `penning p-${id} ${klas}`.trim(), "aria-hidden": "true" }, el("span", {}, skildery(PENNING[id], null, "480px")));
+
 export async function laai(pad) {
   const r = await fetch(pad);
   if (!r.ok) throw new Error(`${pad}: ${r.status}`);

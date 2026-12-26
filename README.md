@@ -1,4 +1,4 @@
-# Wreck Coast / Wrakkus (proef 0.11)
+# Wreck Coast / Wrakkus (proef 0.12)
 
 ’n Proefwebwerf oor skeepswrakke om Kaap St Francis, in Afrikaans en Engels. Dit is **nie** ’n amptelike museumwebwerf nie. Die feite moet nog deur kenners nagegaan word.
 
@@ -16,16 +16,21 @@ Die lêers in hierdie vouer is die webwerf self. Maak ’n repo met die naam `wr
 ## QR-kodes
 
 - Een wrak: `…/wrakkus/#osprey`. Met ’n taal: `…/wrakkus/?taal=af#osprey`. Los die taal liewer uit, dan kies die foon self.
+- Een boek: `…/wrakkus/#boek-oorlog` (`oorlog`, `redders`, `mis`, `land`, `tyd`, `heel`).
 - Die wrakke: `sacramento`, `zeepaard`, `osprey`, `bosphorus`, `storm-1902`, `lady-head`, `helmspey`, `cape-recife`, `lyngenfjord`, `eliza-alice`, `suffolk`.
 
 ## Waar is wat
 
 - `inhoud/wrakke.json`: die wrakke, die bronne by elke feit en die dinge op die duik. Die woorde self is in `taal/`; elke lys daar het dieselfde volgorde.
-- `groep` in `inhoud/wrakke.json` is `museum` (die museum wys iets van die skip) of `kus`. Die boekrak op die tuisblad staan in tydsvolgorde, volgens `jaar`. Die speletjies het hulle eie deel by `#speletjies`. ’n Wrak het ’n `duik`, `bord`, `mis`, `kanon`, `ratte`, `myne` of `redding`, of twee daarvan. `"soek": false` hou dit uit die soektog. Met `kenteken` verdien die eerste een die kenteken.
-- `js/reels.js`: die reëls van die soektog. `js/sonar.js`: die soektog op die skerm. `js/duik.js`: die duik. `js/bord.js` en `js/bordprent.js`: die porselein-legkaart. `js/kanon.js`: die skyfskiet. `js/redding.js`: die redding met die broekboei. `js/mis.js`: die Zeepaard deur die mis. `js/ingenieur.js`: die ratte. `js/myne.js`: die mynveër. `js/ikone.js`: die prentjies op die knoppies. `js/slot.js`: die paneel aan die einde van ’n vlak. `js/tuis.js`: die bladsye.
+- `groep` in `inhoud/wrakke.json` is `museum` (die museum wys iets van die skip) of `kus`. Die boekrak op die tuisblad kom uit `boeke`: elke temaboek se omslagprent, sy skepe en die skakels na ander webwerwe. Die titels en teks is by `boeke` in `taal/`. ’n Boek sonder skepe wys “Binnekort”, en `plan` wys wat nog kom. Die speletjies het hulle eie deel by `#speletjies`. ’n Wrak het ’n `duik`, `bord`, `mis`, `kanon`, `ratte`, `myne` of `redding`, of twee daarvan. `"soek": false` hou dit uit die soektog. Met `kenteken` verdien die eerste een die kenteken.
+- `js/reels.js`: die reëls van die soektog. `js/sonar.js`: die soektog op die skerm. `js/duik.js`: die duik. `js/bord.js` en `js/bordprent.js`: die porselein-legkaart. `js/kanon.js`: die skyfskiet. `js/boot.js`: die reddingsboot deur die branders (sleutel `redding`). `js/mis.js`: die Zeepaard deur die mis. `js/ingenieur.js`: die ratte. `js/myne.js`: die mynveër. `js/ikone.js`: die prentjies op die knoppies. `js/slot.js`: die paneel aan die einde van ’n vlak. `js/tuis.js`: die bladsye.
 - `js/volspel.js`: die volskermraam, oorgeneem uit Ons Helde v11.11.
-- `beelde/`: die `.webp`-prente is met ChatGPT gemaak volgens ons eie sketse en opdragte. Elkeen het ’n groot (1200) en ’n `-klein` (600) weergawe. Die `.svg`-kentekens, en dinge is ons eie tekeninge. `romp` in `inhoud/wrakke.json` (`hout` of `yster`) kies die wrak onder die see.
+- `beelde/`: die `.webp`-prente is met ChatGPT gemaak volgens ons eie sketse en opdragte. Elkeen het ’n groot (1200) en ’n `-klein` (600) weergawe. Die kentekens gebruik dieselfde prente, in ’n koperring wat `css/styl.css` teken (`kenteken` in `js/gedeel.js`). Die `ding-*.svg` is ons eie tekeninge. `romp` in `inhoud/wrakke.json` (`hout` of `yster`) kies die wrak onder die see.
 - Verander jy lêers, verhoog `WEERGAWE` in `sw.js`.
+
+## Sterre
+
+Die beste vlak wat iemand by ’n speletjie gewen het, is sy sterre: 1, 2 of 3. Dit bly net op die foon self (`skeepswrakke:sterre:<speletjie>`).
 
 ## Vaste reëls
 

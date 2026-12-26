@@ -1,7 +1,7 @@
 // Die hele werf is klein, so alles word met die eerste besoek gebêre en werk dan sonder internet.
 // Ons deel die adres met Ons Helde: raak net aan kasse wat met "skeepswrakke:" begin.
 // Verhoog WEERGAWE as LÊERS verander.
-const VOOR = "skeepswrakke:", WEERGAWE = "0.11", KAS = VOOR + WEERGAWE;
+const VOOR = "skeepswrakke:", WEERGAWE = "0.12", KAS = VOOR + WEERGAWE;
 const LÊERS = [
   "index.html",
   "manifest.webmanifest",
@@ -22,9 +22,6 @@ const LÊERS = [
   "beelde/ding-spyker.svg",
   "beelde/ding-straat.svg",
   "beelde/ding-veer.svg",
-  "beelde/kenteken-osprey.svg",
-  "beelde/kenteken-sacramento.svg",
-  "beelde/kenteken-storm-1902.svg",
   "beelde/sand.svg",
   "beelde/water.svg",
   "css/rokkitt.woff2",
@@ -38,7 +35,7 @@ const LÊERS = [
   "js/gedeel.js",
   "js/kanon.js",
   "js/klank.js",
-  "js/redding.js",
+  "js/boot.js",
   "js/reels.js",
   "js/skip.js",
   "js/slot.js",
@@ -55,9 +52,6 @@ const LÊERS = [
   "ikoon/ikoon.svg",
   "ikoon/ikoon-180.png",
   "ikoon/ikoon-192.png",
-  "beelde/kenteken-bosphorus.svg",
-  "beelde/kenteken-zeepaard.svg",
-  "beelde/kenteken-helmspey.svg",
   "js/ikone.js",
   "js/myne.js",
   "js/ingenieur.js",

@@ -1,6 +1,6 @@
 // Deur die mis: stuur die Zeepaard tussen die rotse deur. ’n Mens sien net wat in die lig van die lantern is, en die kers brand op.
 // Drie stampe en die skip sit vas. Gryp ’n lantern vir meer lig. Die reëls (maakVaart) werk sonder enige skerm, sodat dit apart getoets kan word.
-import { el, skildery } from "./gedeel.js";
+import { el, kenteken, skildery } from "./gedeel.js";
 import { vlakpil } from "./ikone.js";
 import { kanse, maakVel, slot } from "./slot.js";
 import * as klank from "./klank.js";
@@ -233,7 +233,7 @@ export function mis({ T, wrak, bronne }) {
     wagvir();
     const b = wrak.mis[vlak];
     slot({ veld, vel, W, teks: verloor ? W.verloor : W.einde[vlak], verloor, laaste: vlak === VLAKKE.length - 1,
-      prent: verloor ? skildery(`mis-${wrak.id}`, "heelbord") : el("img", { class: "heelbord", src: `beelde/kenteken-${wrak.id}.svg`, alt: "", width: 200, height: 200 }),
+      prent: verloor ? skildery(`mis-${wrak.id}`, "heelbord") : kenteken(wrak.id, "heelpenning"),
       bron: b.length ? bronne(b) : null, verder: () => bou(vlak + 1), weer: () => bou() });
   }
 

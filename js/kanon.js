@@ -1,7 +1,7 @@
 // Skyfskiet: jy staan agter die Osprey se kanon. Die teikens dryf sywaarts, en die golwe wieg die kanon op en af.
 // Die koeël vlieg ’n rukkie, so ’n mens mik voor ’n teiken wat beweeg. Is die koeëls op voordat al die teikens raak is, verloor jy die vlak.
 // Geen mense of ander skepe nie. Die reëls (maakSkietsee) werk sonder enige skerm, sodat dit apart getoets kan word.
-import { el, skildery } from "./gedeel.js";
+import { el, kenteken, skildery } from "./gedeel.js";
 import { ikoonknop, vlakpil } from "./ikone.js";
 import { kanse, maakVel, slot } from "./slot.js";
 import * as klank from "./klank.js";
@@ -236,7 +236,7 @@ export function kanon({ T, wrak, bronne }) {
     doek.focus({ preventScroll: true });
   }
   function wysEinde(verloor) {
-    slot({ veld, vel, W, teks: verloor ? W.verloor : W.einde[vlak], verloor, laaste: vlak === VLAKKE.length - 1, prent: verloor ? skildery(`kanon-${wrak.id}`, "heelbord") : el("img", { class: "heelbord", src: `beelde/kenteken-${wrak.id}.svg`, alt: "", width: 200, height: 200 }),
+    slot({ veld, vel, W, teks: verloor ? W.verloor : W.einde[vlak], verloor, laaste: vlak === VLAKKE.length - 1, prent: verloor ? skildery(`kanon-${wrak.id}`, "heelbord") : kenteken(wrak.id, "heelpenning"),
       bron: verloor ? null : bronne(wrak.kanon[vlak]), verder: () => bou(vlak + 1), weer: () => bou() });
   }
 

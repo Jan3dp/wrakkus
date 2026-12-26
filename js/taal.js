@@ -1,5 +1,5 @@
 // Die taal van die werf. ’n Nuwe taal: sit taal/<kode>.json by en sy kode in inhoud/tale.json. Niks anders nie.
-// ’n QR-kode kan die taal vra: ?taal=xh. Anders geld wat laas gekies is, dan die foon se eie taal, dan Engels.
+// ’n QR-kode kan die taal vra: ?taal=af. Anders geld wat laas gekies is, dan die foon se eie taal, dan Engels.
 import { laai, lees, stoor } from "./gedeel.js";
 
 export const kodes = await laai("inhoud/tale.json");

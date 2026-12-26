@@ -1,51 +1,673 @@
 {
-  "_naam": "Afrikaans", "_nota": "",
-  "naam": "Wrakkus", "onder": "Ses skepe wat nooit verby Kaap St Francis gekom het nie. Duik af en soek hulle.",
-  "proef": "Proefweergawe. Dit is nie ’n amptelike museumwebwerf nie, en kenners moet die feite nog nagaan.",
-  "taalkies": "Taal", "klank": "Klank", "tuis": "Al die skepe",
-  "spel": { "title": "Soek die wrakke", "text": "Soek blok vir blok oor die seebodem. Watter skip gaan jy kry?", "begin": "Begin soek", "resume": "Soek verder", "again": "Soek weer", "back": "Terug", "close": "Maak toe" },
-  "leer": ["Kom ons oefen eers. Raak aan die blok wat flikker.", "Geel: jy word warm. Probeer die volgende een.", "Rooi: ’n wrak lê reg langs jou! Raak weer.", "Jy het iets gekry! ’n Skip is langer as een blok, so daar moet nog wees."],
-  "leerklaar": "Jy het die hele skip gekry. Nou weet jy hoe dit werk!", "leernou": "Soek nou regtig", "leerskip": "Slaan die oefening oor", "leerweer": "Wys my hoe",
-  "vlak": "Kies ’n vlak",
-  "vlakke": { "klein": ["Maklik", "2 wrakke"], "medium": ["Medium", "3 wrakke"], "groot": ["Moeilik", "5 wrakke"] },
-  "hoe": { "klein": "Rooi is naby ’n wrak, geel is warm, blou is ver.", "medium": "Die getal wys hoeveel stappe dit na die naaste wrak is. Skuins stappe tel ook.", "groot": "Die getalle langs die kant wys hoeveel blokke in daardie ry of kolom ’n stuk wrak het. Wrakke raak nooit aan mekaar nie, ook nie by die hoeke nie." },
-  "mis": { "1": "Baie naby!", "2": "Warmer. Soek hier rond.", "3": "Koud. Soek verder weg." },
-  "stap": { "een": "1 stap weg.", "meer": "{n} stappe weg." }, "leeg": "Net sand hier.",
-  "raak": "Jy het iets gekry! Daar is nog van dit.", "gevind": "Jy het ’n wrak gevind!",
-  "verder": "Soek verder", "lees": "Lees die storie", "klaar": "Jy het almal gevind!", "beurte": "Jy het {n} keer gesoek.", "beste": "Jou beste op hierdie vlak: {n}.", "nuwebeste": "Dit is jou beste tot nou toe!",
-  "weer": "Soek weer", "teller": "Wrakke gevind: {a} van {b}",
-  "sel": "Ry {r}, kolom {k}", "toe": "nog nie gesoek nie", "selleeg": "leeg", "selwrak": "wrak", "ryrand": "Ry {r}: {n}", "kolrand": "Kolom {k}: {n}",
-  "nuweplek": "Die wrakke lê elke keer op ’n nuwe plek. Dit is ’n speelbord, nie ’n regte kaart nie.",
-  "stories": "Ses skepe, ses stories", "merk": "Gevind",
-  "storie": "Die storie", "feite": "Die ware feite", "bron": "Bron:", "volgende": "Volgende skip",
-  "duik": { "title": "Duik af na die wrak", "text": "Dit is donker daar onder. Skuif jou lig en soek drie dinge.", "begin": "Duik", "resume": "Duik verder", "again": "Duik weer", "back": "Terug na die storie", "close": "Maak toe" },
-  "duikhoe": "Skuif die lig met jou vinger of muis. Raak aan wat jy kry.", "duiktel": "Gevind: {a} van 3", "duikklaar": "Jy het al drie gekry!", "duikding": "Iets in die donker",
-  "duiknota": "Ons het hierdie duik self geteken. Die dinge daarin is waar, maar hulle lê nie so onder die see nie.",
-  "bronkop": "Oor hierdie webwerf", "bronsê": "By elke feit staan waar ons dit gekry het. Waar die bronne verskil, sê ons so. Die prente is ons eie tekeninge en wys nie presies hoe die skepe gelyk het nie.",
-  "wrakke": {
-    "osprey": { "kop": "Die man met die tou", "kort": "’n Vlootskip op pad huis toe van China af het in die nag op die rotse geloop.",
-      "storie": ["In 1867 was die vlootskip HMS Osprey op pad huis toe van China af. Daar was 83 mense aan boord.", "In die middel van die nag het sy op die rotse geloop. Die strand was naby, maar die see het tussenin gelê.", "Een van die offisiere het met ’n tou geswem. Hy kon dit nie vasmaak nie. Hy het ’n tweede keer probeer, en toe hou dit.", "Een man het verdrink toe hy ’n swaar tou aan land wou bring. Al die ander het oorleef."],
-      "feite": ["Sy het in die nag van 29 op 30 Mei 1867 wes van Kaap St Francis gestrand.", "Van die 83 mense aan boord is een dood.", "Die matrose is met ’n ander skip, die Himalaya, terug Engeland toe.", "’n Vloothof het bevind dat die kaptein en sy navigator foute gemaak het. Hulle het nie gemeet hoe diep die water is nie."],
-      "duik": ["’n Stoomketel! Verroeste stukke van die regte een lê nog op die strand.", "’n Koperspyker. Duikers het honderde daarvan uitgehaal, elkeen omtrent so lank soos jou hand.", "’n Kanon. Een van die Osprey se kanonne lê nog op die seebodem."] },
-    "cape-recife": { "kop": "Die geraas in die mis", "kort": "Die vuurtoringwagters kon haar nie sien nie, maar hulle kon haar hoor.",
-      "storie": ["Dit was Februarie 1929. Die mis was so dik dat die vuurtoringwagters niks kon sien nie.", "Toe hoor hulle ’n harde geraas. Hulle het uitgegaan en daarheen geloop.", "Daar op die rotse, naby die vuurtoring, lê ’n groot stoomskip: die Cape Recife.", "Almal aan boord was veilig."],
-      "feite": ["Sy het op 20 Februarie 1929 gestrand, op pad van Kaapstad na Durban.", "Sy het geen vrag gehad nie, net ballas. Dit is gewig wat ’n leë skip stewig hou.", "Niemand is dood nie.", "Met laagwater kan jy nog stukke van haar sien."],
-      "duik": ["’n Lantern. Die wagters kon nie die skip sien nie, toe volg hulle die geraas.", "’n Skroef! Die regte een is in 1979, vyftig jaar later, uitgehaal deur ’n boot met die naam Moby Dick.", "’n Staalplaat. Stukke van die regte skip steek nog uit met laagwater."] },
-    "lady-head": { "kop": "Die swane wat gebly het", "kort": "’n Skip vol rys, met baie vreemde passasiers.",
-      "storie": ["In 1859 was die Lady Head op pad huis toe van Rangoen in Asië af, gelaai met rys.", "Naby die mond van die Kromrivier het sy die rotse getref. Dit was ’n hartseer dag. Van haar bemanning van 26 het net drie oorleef.", "Maar mense vertel nog iets. Daar was swane op die skip. Hulle het die rivier gehaal, en daar het hulle gebly.", "Baie jare lank was daar swane op die Krom. Het hulle regtig van die skip af gekom? Niemand weet vir seker nie."],
-      "feite": ["Sy het in 1859 naby die mond van die Kromrivier vergaan.", "Die presiese dag is nie seker nie. Party berigte sê 20 April, ander sê 26 April.", "Party bronne vertel die storie van die swane as ’n feit. ’n Ander sê dit is iets wat mense glo.", "Die swane het intussen van die rivier af verdwyn."],
-      "duik": ["’n Sak rys. Die hele skip was daarmee gelaai.", "’n Swaanveer. Die storie sê die swane het die rivier gehaal en daar gebly.", "’n Straatnaam. ’n Straat hier heet Lady Heal. Dit is ’n spelfout: die skip was die Lady Head!"] },
-    "lyngenfjord": { "kop": "Die brug van planke", "kort": "Haar passasiers het oor ’n brug van planke van die wrak af gekom.",
-      "storie": ["In Januarie 1938 was ’n Noorse skip, die Lyngenfjord, op pad van Frankryk na Madagaskar.", "Naby Kaap St Francis het sy op die rotse geloop.", "Sy het so naby die land gelê dat die redders ’n brug van planke kon maak. So het die passasiers afgekom.", "Die see het die skip stukkend geslaan, maar niemand is dood nie."],
-      "feite": ["Sy het op 14 Januarie 1938 gestrand.", "Die bronne verskil oor die weer. Een sê digte mis, die ander ’n storm.", "Sy het sement, hout en sterk drank gedra. Die meeste is gered, maar nie die drank nie.", "Sy was toe al 25 jaar oud. Sy is in 1913 gebou."],
-      "duik": ["Planke. Die redders het ’n brug gemaak met planke soos dié.", "’n Sak sement. Die skip was met sement op pad Madagaskar toe.", "’n Skroef. ’n Duiker wat in 1980 by die wrak gewerk het, het twee gekry."] },
-    "eliza-alice": { "kop": "Die trek wat jy nie sien nie", "kort": "Sy het heelpad van Swede af gekom, en was amper daar.",
-      "storie": ["Die Eliza and Alice was ’n seilskip. In 1870 was sy op pad van Swede, in die koue noorde, na Algoabaai.", "Sy was amper daar. Maar die see het strome: water wat soos ’n rivier vloei, en wat jy nie van bo af kan sien nie.", "Die stroom het haar na die land toe getrek, en sy het vergaan.", "Haar groot ankers is gered. Vandag staan hulle op droë grond by Kaap St Francis."],
-      "feite": ["Sy was ’n bark, ’n seilskip met drie of meer maste, en het in 1870 vergaan.", "Sy was een van verskeie skepe wat die strome hier na die kus toe getrek het.", "Een bron sê niemand is dood nie.", "Dieselfde bron noem haar Liza and Alice, sonder die E."],
-      "duik": ["’n Anker! Jy kan die regtes by Kaap St Francis sien.", "’n Kompas. Sy het van Swede af gekom en was op pad na Algoabaai, waar Gqeberha vandag is.", "’n Naambord. Was sy Eliza of Liza? Die bronne spel dit verskillend."] },
-    "suffolk": { "kop": "Die skip vol perde", "kort": "Omtrent 900 perde was aan boord, op pad na ’n oorlog.",
-      "storie": ["In 1900 was daar oorlog in Suid-Afrika. ’n Groot stoomskip, die SS Suffolk, het omtrent 900 perde daarheen gebring.", "Twintig oor drie in die oggend het sy die rotse getref. ’n Ander skip, die Lake Erie, het gekom en die mense gered.", "Die perde is losgelaat sodat hulle kon probeer om land toe te swem. Ongelukkig het hulle dit nie gemaak nie.", "Die perde het nooit die oorlog gekies nie. Daarom onthou ons hulle ook."],
-      "feite": ["Sy het op 24 September 1900 naby Kaap St Francis vergaan, tydens die Anglo-Boereoorlog.", "Die bronne stem nie saam oor hoeveel perde daar was nie. Twee sê 900, ’n ander sê 930.", "Een bron sê een enkele perd het oorleef. ’n Ander sê nie een nie.", "Daarna het ’n hof die kaptein se lisensie vir ses maande weggevat."],
-      "duik": ["’n Horlosie. Die skip het omtrent twintig oor drie in die oggend die rotse getref.", "’n Reddingsboei. Die Lake Erie het die mense gered en na Port Elizabeth geneem, wat vandag Gqeberha heet.", "’n Hoefyster. Ons onthou die perde."] }
+ "_naam": "Afrikaans",
+ "_nota": "",
+ "naam": "Wrakkus",
+ "onder": "Skepe wat nooit verby hierdie kus gekom het nie. Duik af en soek hulle.",
+ "proef": "Proefweergawe. Dit is nie ’n amptelike museumwebwerf nie, en kenners moet die feite nog nagaan.",
+ "taalkies": "Taal",
+ "klank": "Klank",
+ "tuis": "Al die skepe",
+ "spel": {
+  "title": "Soek die wrakke",
+  "text": "Kies ’n blok, soos B4. Raak of mis? Vind die hele vloot voordat jou lewens op is.",
+  "begin": "Begin soek",
+  "resume": "Soek verder",
+  "again": "Soek weer",
+  "back": "Terug",
+  "close": "Maak toe"
+ },
+ "leer": [
+  "Tik die blok.",
+  "Wit is mis: 1 lewe minder.",
+  "Rooi is raak! Soek langsaan."
+ ],
+ "leerklaar": "Jy het die hele skip gekry. Nou weet jy hoe dit werk!",
+ "leernou": "Soek nou regtig",
+ "leerskip": "Slaan die oefening oor",
+ "leerweer": "Wys my hoe",
+ "vlak": "Kies ’n vlak",
+ "vlakke": {
+  "klein": [
+   "Maklik",
+   "3 wrakke"
+  ],
+  "medium": [
+   "Medium",
+   "5 wrakke"
+  ],
+  "groot": [
+   "Moeilik",
+   "Groot see"
+  ]
+ },
+ "hoe": "Elke mis kos ’n lewe. ’n Hele wrak gee jou {n} lewens terug. Wrakke raak nooit aan mekaar nie.",
+ "lewens": "Lewens: {n}",
+ "op": "Daar was hulle!",
+ "verloor": [
+  "Die see hou sy geheime",
+  "Jou lewens is op. Wenk: soek eers oral rond, nie blok langs blok nie. Kry jy een raak, soek dan reg langs hom."
+ ],
+ "speletjies": [
+  "Nog speletjies",
+  "Elkeen hoort by ’n ware storie en het sy eie kenteken."
+ ],
+ "leeg": "Mis!",
+ "raak": "Raak!",
+ "gevind": "Hele wrak! +{n}",
+ "verder": "Soek verder",
+ "lees": "Lees die storie",
+ "klaar": "Jy het almal gevind!",
+ "beurte": "Jy het {n} keer gesoek.",
+ "beste": "Jou beste op hierdie vlak: {n}.",
+ "nuwebeste": "Dit is jou beste tot nou toe!",
+ "weer": "Soek weer",
+ "teller": "Wrakke gevind: {a} van {b}",
+ "toe": "nog nie gesoek nie",
+ "selleeg": "leeg",
+ "selwrak": "wrak",
+ "nuweplek": "Die wrakke lê elke keer op ’n nuwe plek. Dit is ’n speelbord, nie ’n regte kaart nie.",
+ "groepe": {
+  "museum": [
+   "In die museum",
+   "Iets van hierdie skepe kan jy in die skeepswrakmuseum op St Francisbaai sien."
+  ],
+  "kus": [
+   "Langs die kus",
+   "Hierdie skepe het ook hier naby vergaan."
+  ]
+ },
+ "merk": "Gevind",
+ "storie": "Die storie",
+ "feite": "Die ware feite",
+ "bron": "Bron:",
+ "volgende": "Volgende skip",
+ "duik": {
+  "title": "Duik af na die wrak",
+  "text": "Dit is donker daar onder. Skuif jou lig en soek drie dinge.",
+  "begin": "Duik",
+  "resume": "Duik verder",
+  "again": "Duik weer",
+  "back": "Terug na die storie",
+  "close": "Maak toe"
+ },
+ "duikhoe": "Skuif die lig met jou vinger of muis. Raak aan wat jy kry.",
+ "duiktel": "Gevind: {a} van 3",
+ "duikklaar": "Jy het al drie gekry!",
+ "duikding": "Iets in die donker",
+ "duiknota": "Ons het hierdie duik self geteken. Die dinge daarin is waar, maar hulle lê nie so onder die see nie.",
+ "bord": {
+  "title": "Die stukkende bord",
+  "text": "Die see het ’n bord gebreek. Kan jy dit weer heel maak?",
+  "begin": "Begin bou",
+  "resume": "Bou verder",
+  "again": "Bou weer",
+  "back": "Terug na die storie",
+  "close": "Maak toe",
+  "vlak": "{n} skerwe",
+  "help": "Help my (1 kans)",
+  "hoe": "Sleep die skerwe.",
+  "hoedraai": "Tik om te draai. Sleep dan.",
+  "sleep": "Sleep hom na die bord.",
+  "draai": "Amper! Tik om te draai.",
+  "nog": "Pas! Nog {n}.",
+  "een": "Pas! Nog 1.",
+  "wys": "Hier!",
+  "skerf": "Skerf {n}",
+  "meer": "Meer skerwe",
+  "einde": [
+   [
+    "Jy het hom heel gemaak!",
+    "Hierdie bord het ons self geteken. Regte blou en wit skerwe van die skip lê in die museum."
+   ],
+   [
+    "Heelpad van China af",
+    "Die skip was op pad van Goa in Indië na Portugal, met baie Chinese porselein aan boord."
+   ],
+   [
+    "Een skerf het die see gehou",
+    "’n Skip se storie is ook soos ’n stukkende bord. Ons het nie al die stukke nie."
+   ]
+  ],
+  "probeer": "Probeer weer",
+  "mis": "Pas nie! Die see kom nader.",
+  "kanse": "Kanse oor: {n}",
+  "verloor": [
+   "Die see was eerste",
+   "Die water het die ander skerwe weggespoel. Kyk mooi na die lyne en die rand van elke skerf, en probeer weer."
+  ]
+ },
+ "kanon": {
+  "title": "Tref die teiken",
+  "text": "Rig die kanon van die Osprey op teikens in die see. Niemand is op die teikens nie.",
+  "begin": "Begin skiet",
+  "resume": "Skiet verder",
+  "again": "Skiet weer",
+  "back": "Terug na die storie",
+  "close": "Maak toe",
+  "vlakke": [
+   "Stil see",
+   "Sonder hulp",
+   "Hoë golwe"
+  ],
+  "loop": "Lig die loop",
+  "skiet": "Skiet!",
+  "hoe": "Mik en skiet.",
+  "hoewieg": "Skiet as die skip reg lê.",
+  "kort": "Te kort! Hoër.",
+  "ver": "Te ver! Laer.",
+  "wieg": "Amper! Wag vir die golf.",
+  "raak": "Raak!",
+  "meer": "Volgende vlak",
+  "einde": [
+   [
+    "Hoër is verder",
+    "As jy die loop lig, vlieg die koeël verder. Regte kanonne soos hierdie se loop kon net omtrent 15 grade op."
+   ],
+   [
+    "Jou foute het jou gehelp",
+    "Elke skoot wat mis was, het jou iets gewys. ’n Kanon soos die Osprey s’n kon ’n koeël van 31 kilogram meer as 3 kilometer ver skiet."
+   ],
+   [
+    "Jy het vir die golf gewag",
+    "’n Skip lê nooit stil nie. Die kanonniers het gewag tot die skip se rol die kanon reg laat wys, en dan geskiet."
+   ]
+  ],
+  "probeer": "Probeer weer",
+  "kanse": "Koeëls oor: {n}",
+  "verloor": [
+   "Jou koeëls is op",
+   "Daar dryf nog teikens in die see. Kyk waar elke skoot val, en skuif die loop net ’n bietjie op ’n slag."
+  ]
+ },
+ "leidrade": {
+  "title": "Die speurder se kers",
+  "text": "Wat het met die Zeepaard gebeur? Sit die leidrade in volgorde voordat jou kers uitbrand.",
+  "begin": "Begin speur",
+  "resume": "Speur verder",
+  "again": "Speur weer",
+  "meer": "Volgende saak",
+  "vlakke": [
+   "4 leidrade",
+   "6 leidrade",
+   "Waar of vals?"
+  ],
+  "hoe": "Wat was eerste?",
+  "hoevals": "Twee is vals! Wat was eerste?",
+  "gebeur": {
+   "mis": "Dik mis",
+   "rif": "Skip tref rif",
+   "kers": "Kers val om",
+   "boot": "Eerste boot land",
+   "almal": "Almal kom aan land",
+   "boere": "Boere help",
+   "verkoop": "Wrak word verkoop",
+   "brand": "Hele skip brand af",
+   "son": "Son skyn oor die rif"
+  },
+  "nognie": {
+   "mis": "Wat was voor die rif?",
+   "rif": "Mis en land. Wat volg?",
+   "kers": "Dit is nog nag.",
+   "boot": "Eers kom die son op.",
+   "almal": "Wie is nog op die skip?",
+   "boere": "Wie help op die strand?",
+   "verkoop": "Wat word van die wrak?"
+  },
+  "vals": {
+   "brand": "Nee! Die wrak is later verkoop.",
+   "son": "Nee! Dit was aand, met mis."
+  },
+  "reg": "Reg! Nog {n}.",
+  "klaar": "Saak opgelos!",
+  "einde": [
+   [
+    "Eers dit, dan dat",
+    "’n Speurder soek nie net leidrade nie. Hy vra ook wat eerste gebeur het."
+   ],
+   [
+    "Die kers was onskuldig",
+    "Die skip het al op die rif gesit toe die kers omval. Die kers het haar nie laat vergaan nie."
+   ],
+   [
+    "Jy het die vals stories gevang",
+    "’n Kandelaar van die skip is in die museum. Niemand weet of dit die kers se kandelaar was nie. Nie elke saak kry ’n antwoord nie."
+   ]
+  ],
+  "verloor": [
+   "Jou kers is uit",
+   "Nou is dit te donker om te speur. Soek leidrade in die prente: Is dit dag of nag? Wie is nog op die skip?"
+  ],
+  "back": "Terug na die storie",
+  "close": "Maak toe",
+  "probeer": "Probeer weer",
+  "kanse": "Kanse oor: {n}"
+ },
+ "ratte": {
+  "title": "Laat die skroef draai",
+  "text": "Pas die ratte in sodat die enjin die skip se skroef kan draai.",
+  "begin": "Begin bou",
+  "resume": "Bou verder",
+  "again": "Bou weer",
+  "meer": "Volgende enjin",
+  "vlakke": [
+   "Een rat",
+   "Twee ratte",
+   "Vinniger!"
+  ],
+  "kis": "Los ratte",
+  "rat": "Rat met {n} tande",
+  "leeg": "Leë as {n}",
+  "haalaf": "Haal die rat met {n} tande af",
+  "enjin": "Enjin",
+  "skroef": "Skroef",
+  "doel": "Skroef × {n}",
+  "hoe": "Sit ’n rat in.",
+  "hoedoel": "Laat die skroef {n} keer draai.",
+  "waar": "Waar?",
+  "kies": "Kies eers ’n rat.",
+  "gereed": "Reg? Gee stoom!",
+  "toets": "Gee stoom!",
+  "loop": "…",
+  "gaping": "Gaping! Die tande raak nie.",
+  "knel": "Te groot! Dit sit vas.",
+  "stadig": "Te stadig!",
+  "vinnig": "Te vinnig!",
+  "einde": [
+   [
+    "Tand vir tand",
+    "As een rat draai, stoot sy tande die volgende rat. Die twee draai altyd in teenoorgestelde rigtings."
+   ],
+   [
+    "Rat na rat na rat",
+    "’n Ry ratte dra die enjin se krag van een plek na ’n ander."
+   ],
+   [
+    "Groot draai klein",
+    "’n Groot rat laat ’n klein rat vinnig draai. In die Bosphorus het ’n reuserat die klein rat op die skroef se as gedraai."
+   ]
+  ],
+  "verloor": [
+   [
+    "Die stoom is op",
+    "Die skip lê stil. Kyk goed voordat jy stoom gee: is daar ’n gaping, of druk die ratte teen mekaar?"
+   ],
+   [
+    "Die stoom is op",
+    "Die skip lê stil. Sit ’n groot rat by die enjin en ’n klein een by die skroef. Hoeveel keer pas die klein getal in die groot getal?"
+   ]
+  ],
+  "kanse": "Stoom oor: {n}",
+  "back": "Terug na die storie",
+  "close": "Maak toe",
+  "probeer": "Probeer weer"
+ },
+ "myne": {
+  "title": "Vee die myne",
+  "text": "Die see is vol myne. Maak ’n veilige pad vir die skepe.",
+  "begin": "Begin vee",
+  "resume": "Vee verder",
+  "again": "Vee weer",
+  "meer": "Volgende stuk see",
+  "blok": "Ry {r}, kolom {k}",
+  "toe": "toe",
+  "myn": "myn",
+  "veeg": "Vee",
+  "boei": "Boei: hier is ’n myn",
+  "hoe": "Die getal wys hoeveel myne raak.",
+  "boem": "’n Myn! Pasop.",
+  "op": "Die myne wen.",
+  "klaar": "Die pad is oop!",
+  "kanse": "Harte oor: {n}",
+  "oor": "Myne oor: {n}",
+  "einde": [
+   [
+    "Elke dag",
+    "Mynveërs het elke dag ’n pad deur die see gevee, sowat 3,7 km breed. So kon skepe veilig vaar."
+   ],
+   [
+    "Visskepe word mynveërs",
+    "Baie Suid-Afrikaanse mynveërs was eers skepe wat walvisse of vis gevang het."
+   ],
+   [
+    "Saam is veiliger",
+    "Later in die oorlog het skepe in groepe gevaar, met ander skepe om hulle op te pas. So ’n groep is ’n konvooi."
+   ]
+  ],
+  "vlakke": [
+   "Klein baai",
+   "Groot baai",
+   "Oop see"
+  ],
+  "verloor": [
+   "Die pad is nog toe",
+   "Staan daar ’n 1 en raak dit net een toe blok? Dan is die myn daar. Sit ’n boei op."
+  ],
+  "back": "Terug na die storie",
+  "close": "Maak toe",
+  "probeer": "Probeer weer"
+ },
+ "redding": {
+  "title": "Red die mense",
+  "text": "’n Skip het op die strand geloop. Trek die mense een vir een land toe.",
+  "begin": "Begin red",
+  "resume": "Red verder",
+  "again": "Red weer",
+  "back": "Terug na die storie",
+  "close": "Maak toe",
+  "vlakke": [
+   "Span die tou",
+   "Red hulle",
+   "Wilde see"
+  ],
+  "trek": "Trek!",
+  "los": "Los!",
+  "toue": [
+   "Dun tou",
+   "Tou met katrol",
+   "Dik tou",
+   "Broekboei"
+  ],
+  "hoetou": "Wat gaan eerste?",
+  "nognie": [
+   "Te swaar. Wat kan ver vlieg?",
+   "Wat kan heen en weer trek?",
+   "Eers iets sterks om aan te hang.",
+   "Nou net die sitplek."
+  ],
+  "gespan": [
+   "Die dun tou is oor!",
+   "Die katrol is oor!",
+   "Die dik tou is styf!",
+   "Reg om te red!"
+  ],
+  "hoe": "Hou in om te trek. Los by die golf.",
+  "golf": "Golf! Los!",
+  "nou": "Trek!",
+  "nat": "Nat! Wag vir die golf.",
+  "veilig": "Veilig! Nog {n}.",
+  "een": "Veilig! Nog 1.",
+  "almal": "Almal is veilig!",
+  "meer": "Volgende vlak",
+  "einde": [
+   [
+    "Eers dun, dan dik",
+    "Eers is ’n dun tou na die skip geskiet. Daarmee kon die mense op die skip die sterker toue nader trek."
+   ],
+   [
+    "Een vir een",
+    "’n Broekboei is ’n sitplek soos ’n broek wat aan ’n tou hang, amper soos ’n zipline. Dit dra net een mens op ’n slag."
+   ],
+   [
+    "Jy het almal gered",
+    "In die regte storm is omtrent 300 mense gered, maar nie almal nie. Van die mense wat kom help het, het ook gesterf. Ons onthou hulle."
+   ]
+  ],
+  "probeer": "Probeer weer",
+  "kanse": "Kanse oor: {n}",
+  "verloor": [
+   [
+    "Die dun tou het gebreek",
+    "Die storm wag nie. Dink weer: wat is lig genoeg om eerste te gaan, en wat kan dit dan nader trek?"
+   ],
+   [
+    "Die tou het gebreek",
+    "Die mense wag nog op die skip, en die helpers moet ’n nuwe tou kry. Los sodra die golf opkom. In die regte storm was daar nie altyd ’n tweede kans nie."
+   ]
+  ],
+  "breek": "Die tou breek! Die mens is veilig aan boord."
+ },
+ "kenteken": {
+  "kop": "Jou kenteken",
+  "hoe": "Speel die speletjie om hierdie kenteken te verdien.",
+  "het": "Jy het dit verdien!",
+  "merk": "Kenteken verdien"
+ },
+ "bronkop": "Oor hierdie webwerf",
+ "bronsê": "By elke feit staan waar ons dit gekry het. Waar die bronne verskil, sê ons so. Die prente is ons eie tekeninge en wys nie presies hoe die skepe gelyk het nie.",
+ "wrakke": {
+  "sacramento": {
+   "kop": "Die skip met die porselein",
+   "kort": "Sy het baie blou en wit porselein uit China gedra.",
+   "storie": [
+    "In 1647 was die Santissimo Sacramento, ’n groot Portugese skip, op pad van Goa in Indië na Portugal. Sy het baie blou en wit porselein uit China gedra.",
+    "Naby waar Schoenmakerskop vandag is, het sy op die rotse vergaan. Net 72 mense het die land gehaal.",
+    "Hulle het noordwaarts begin loop om hulp te kry, tot waar Maputo vandag is. Dit was ’n baie lang en swaar tog, en net nege het daar aangekom. Ons onthou hulle almal.",
+    "Die see het die porselein gebreek. Maar die skerwe is nog hier, en hulle help om die storie te vertel."
+   ],
+   "feite": [
+    "Sy het op 30 Junie 1647 vergaan, op haar heel eerste reis.",
+    "Nege mense het op 5 Januarie 1648 by Delagoabaai aangekom. Die bronne verskil oor hoe ver en waarlangs hulle geloop het.",
+    "Haar eerste kanon is in 1951 met osse uitgetrek. Een bron sê dit was 10 osse, ’n ander sê 20.",
+    "Die meeste bronne sê omtrent 40 kanonne is uitgehaal. Een bron tel 61.",
+    "’n Ander skip, die Atalaia, het saam met haar uit Goa vertrek en ook vergaan. Haar brons kanonne staan by die museum."
+   ],
+   "kenteken": [
+    "Skerfspeurder",
+    "Mense wat ou dinge bestudeer, heet argeoloë. Hulle pas stukkies bymekaar om uit te vind wat lank gelede gebeur het."
+   ]
+  },
+  "osprey": {
+   "kop": "Die man met die tou",
+   "kort": "’n Vlootskip op pad huis toe van China af het in die nag op die rotse geloop.",
+   "storie": [
+    "In 1867 was die vlootskip HMS Osprey op pad huis toe van China af. Daar was 83 mense aan boord.",
+    "In die middel van die nag het sy op die rotse geloop. Die strand was naby, maar die see het tussenin gelê.",
+    "Een van die offisiere het met ’n tou geswem. Hy kon dit nie vasmaak nie. Hy het ’n tweede keer probeer, en toe hou dit.",
+    "Een man het verdrink toe hy ’n swaar tou aan land wou bring. Al die ander het oorleef."
+   ],
+   "feite": [
+    "Sy het in die nag van 29 op 30 Mei 1867 wes van Kaap St Francis gestrand.",
+    "Van die 83 mense aan boord is een dood.",
+    "Die matrose is met ’n ander skip, die Himalaya, terug Engeland toe.",
+    "’n Vloothof het bevind dat die kaptein en sy navigator foute gemaak het. Hulle het nie gemeet hoe diep die water is nie.",
+    "’n Brons kanon van die Osprey staan in die museum. Koningin Victoria se merk is daarop.",
+    "Die bronne verskil oor watter kanonne sy gehad het. Die museum sê twee groot 68-ponders en een 110-ponder. ’n Ander bron sê een van elk en twee kleiner kanonne."
+   ],
+   "kenteken": [
+    "Kanonnier",
+    "’n Kanonnier rig en skiet die kanon. Hy leer uit elke skoot: te kort, te ver, raak!"
+   ],
+   "duik": [
+    "’n Stoomketel! Verroeste stukke van die regte een lê nog op die strand.",
+    "’n Koperspyker. Duikers het honderde daarvan uitgehaal, elkeen omtrent so lank soos jou hand.",
+    "’n Kanon. Een van die Osprey se kanonne lê nog op die seebodem."
+   ]
+  },
+  "zeepaard": {
+   "kop": "Die skip in die mis",
+   "kort": "’n Kers het omgeval, maar was dit die kers se skuld?",
+   "storie": [
+    "In 1823 was die Zeepaard, ’n Nederlandse oorlogskip, op pad huis toe van Batavia af. Daardie stad se naam is vandag Jakarta.",
+    "Een aand was daar dik mis. Niemand het die land gesien nie, en die skip het ’n rif by Sardiniëbaai getref.",
+    "In die nag het party mense in kiste begin rondsoek. ’n Kers het omgeval, en gordyne het begin brand. Maar toe het die skip al klaar op die rif gesit.",
+    "Die volgende dag het die meeste mense met ’n boot die strand gehaal. Agt mense is dood. Ons onthou hulle.",
+    "Boere het kom help, en later kon die mense huis toe gaan."
+   ],
+   "feite": [
+    "Sy het op 29 Maart 1823 by Sardiniëbaai vergaan, op pad van Batavia na Holland.",
+    "Omtrent 180 mense was aan boord. Agt is dood.",
+    "Die bronne stem nie saam oor die maste nie. Een sê hulle het geval, ’n ander sê hulle is afgekap.",
+    "Die kers het omgeval toe mense in die nag kiste oopgebreek het. Daar is ’n kandelaar van die skip in die museum, maar niemand weet of dit daardie een was nie.",
+    "Die wrak is op 16 Mei 1823 verkoop. Die koper het ’n nuwe skip uit die romp gebou."
+   ],
+   "kenteken": [
+    "Speurder",
+    "Goeie speurders glo nie die eerste storie wat hulle hoor nie. Hulle vra eers: kon dit so gebeur het?"
+   ]
+  },
+  "bosphorus": {
+   "kop": "Seile, stoom en ’n reuserat",
+   "kort": "Hoe laat ’n stadige enjin ’n skroef vinnig draai?",
+   "storie": [
+    "Die SS Bosphorus was van yster. Sy het seile gehad, maar ook ’n stoomenjin met ’n skroef onder die water.",
+    "Vroeë stoomenjins het stadig gedraai, maar ’n skroef moet vinnig draai. Daarom het haar enjin ’n reuserat gedraai, en dié het ’n klein rattjie laat vlieg.",
+    "In 1850 het sy begin om pos van Engeland na die Kaap te bring. Die eerste reis het 40 dae geduur.",
+    "In Oktober 1867 het sy voorraad vir soldate gedra. Die bronne sê sy was op pad na Bombaai in Indië of na die Rooi See. In die nag het sy naby Tsitsikamma op die rotse geloop.",
+    "Meer as die helfte van haar bemanning het gesterf. Ons onthou hulle."
+   ],
+   "feite": [
+    "Die bronne stem nie saam oor waar en wanneer nie. Hulle sê 21 of 22 Oktober 1867, by Tsitsikammapunt, die Slangrivier of Kaap St Francis.",
+    "Van 85 mense aan boord het 47 of 48 gesterf. ’n Ander koerant het gesê daar was 98 aan boord.",
+    "Haar eerste posreis na die Kaap was vyf dae langer as wat die kontrak toegelaat het.",
+    "Die museum wys hoe haar enjin gewerk het: ’n reuserat het ’n klein rat op die skroef se as gedraai.",
+    "’n Ander skip, die SS Great Britain, het ook so gewerk. Haar skroef het 53 keer gedraai vir elke 18 draaie van die enjin.",
+    "Mense by die hawe het gesê die seekaarte was nie goed genoeg nie."
+   ],
+   "kenteken": [
+    "Ingenieur",
+    "Ingenieurs toets hulle planne. Werk dit nie, kyk hulle hoekom, en probeer weer."
+   ]
+  },
+  "storm-1902": {
+   "naam": "Algoabaai",
+   "kop": "Die nag toe mense kom help het",
+   "kort": "Een groot storm, en baie skepe op die strand.",
+   "storie": [
+    "In 1902 was daar nog nie ’n veilige hawe by Port Elizabeth, vandag Gqeberha, nie. Omtrent 38 skepe het in die oop baai voor anker gelê.",
+    "In die nag van 31 Augustus het ’n groot storm uit die suidooste gekom. Die wind en die golwe het die skepe na die strand toe gestoot.",
+    "Toe die son opkom, was daar 18 skepe op die strand. Mense het gekom om te help, met toue en met hulle blote hande.",
+    "Baie mense is gered, maar baie het ook hulle lewens verloor. Van hulle was mense wat gekom het om ander te red. Ons onthou hulle almal."
+   ],
+   "feite": [
+    "Die storm was in die nag van 31 Augustus op 1 September 1902. Van omtrent 38 skepe in die baai het 18 gestrand.",
+    "Omtrent 300 mense is gered. Die bronne stem nie saam oor hoeveel gesterf het nie: 38, 58 of 60.",
+    "Die museum sê baie matrose is op hierdie strand met reddingsbote of ’n broekboei gered. Ons weet nog nie of ’n broekboei daardie nag gebruik is nie. Die wind het dit amper onmoontlik gemaak om toue by die skepe te kry.",
+    "Minstens vyf skepe het teen die wrak van die Queen Victoria gebots, wat reeds daar gelê het. Haar stoomfluit is in die museum.",
+    "In die South End-begraafplaas in Gqeberha staan ’n monument vir die mense wat gesterf het."
+   ],
+   "kenteken": [
+    "Redder",
+    "Redders werk saam en wag vir die regte oomblik. Een sterk tou kan baie mense help."
+   ]
+  },
+  "cape-recife": {
+   "kop": "Die geraas in die mis",
+   "kort": "Die vuurtoringwagters kon haar nie sien nie, maar hulle kon haar hoor.",
+   "storie": [
+    "Dit was Februarie 1929. Die mis was so dik dat die vuurtoringwagters niks kon sien nie.",
+    "Toe hoor hulle ’n harde geraas. Hulle het uitgegaan en daarheen geloop.",
+    "Daar op die rotse, naby die vuurtoring, lê ’n groot stoomskip: die Cape Recife.",
+    "Almal aan boord was veilig."
+   ],
+   "feite": [
+    "Sy het op 20 Februarie 1929 gestrand, op pad van Kaapstad na Durban.",
+    "Sy het geen vrag gehad nie, net ballas. Dit is gewig wat ’n leë skip stewig hou.",
+    "Niemand is dood nie.",
+    "Met laagwater kan jy nog stukke van haar sien."
+   ],
+   "duik": [
+    "’n Lantern. Die wagters kon nie die skip sien nie, toe volg hulle die geraas.",
+    "’n Skroef! Die regte een is in 1979, vyftig jaar later, uitgehaal deur ’n boot met die naam Moby Dick.",
+    "’n Staalplaat. Stukke van die regte skip steek nog uit met laagwater."
+   ]
+  },
+  "lady-head": {
+   "kop": "Die swane wat gebly het",
+   "kort": "’n Skip vol rys, met baie vreemde passasiers.",
+   "storie": [
+    "In 1859 was die Lady Head op pad huis toe van Rangoen in Asië af, gelaai met rys.",
+    "Naby die mond van die Kromrivier het sy die rotse getref. Dit was ’n hartseer dag. Van haar bemanning van 26 het net drie oorleef.",
+    "Maar mense vertel nog iets. Daar was swane op die skip. Hulle het die rivier gehaal, en daar het hulle gebly.",
+    "Baie jare lank was daar swane op die Krom. Het hulle regtig van die skip af gekom? Niemand weet vir seker nie."
+   ],
+   "feite": [
+    "Sy het in 1859 naby die mond van die Kromrivier vergaan.",
+    "Die presiese dag is nie seker nie. Party berigte sê 20 April, ander sê 26 April.",
+    "Party bronne vertel die storie van die swane as ’n feit. ’n Ander sê dit is iets wat mense glo.",
+    "Die swane het intussen van die rivier af verdwyn.",
+    "Volgens die museum is van haar ankers by die museum en in die ankertuin by Kaap St Francis te sien."
+   ],
+   "duik": [
+    "’n Sak rys. Die hele skip was daarmee gelaai.",
+    "’n Swaanveer. Die storie sê die swane het die rivier gehaal en daar gebly.",
+    "’n Straatnaam. ’n Straat hier heet Lady Heal. Dit is ’n spelfout: die skip was die Lady Head!"
+   ]
+  },
+  "lyngenfjord": {
+   "kop": "Die brug van planke",
+   "kort": "Haar passasiers het oor ’n brug van planke van die wrak af gekom.",
+   "storie": [
+    "In Januarie 1938 was ’n Noorse skip, die Lyngenfjord, op pad van Frankryk na Madagaskar.",
+    "Naby Kaap St Francis het sy op die rotse geloop.",
+    "Sy het so naby die land gelê dat die redders ’n brug van planke kon maak. So het die passasiers afgekom.",
+    "Die see het die skip stukkend geslaan, maar niemand is dood nie."
+   ],
+   "feite": [
+    "Sy het op 14 Januarie 1938 gestrand.",
+    "Die bronne verskil oor die weer. Een sê digte mis, die ander ’n storm.",
+    "Sy het sement, hout en sterk drank gedra. Die meeste is gered, maar nie die drank nie.",
+    "Sy was toe al 25 jaar oud. Sy is in 1913 gebou."
+   ],
+   "duik": [
+    "Planke. Die redders het ’n brug gemaak met planke soos dié.",
+    "’n Sak sement. Die skip was met sement op pad Madagaskar toe.",
+    "’n Skroef. ’n Duiker wat in 1980 by die wrak gewerk het, het twee gekry."
+   ]
+  },
+  "eliza-alice": {
+   "kop": "Die trek wat jy nie sien nie",
+   "kort": "Sy het heelpad van Swede af gekom, en was amper daar.",
+   "storie": [
+    "Die Eliza and Alice was ’n seilskip. In 1870 was sy op pad van Swede, in die koue noorde, na Algoabaai.",
+    "Sy was amper daar. Maar die see het strome: water wat soos ’n rivier vloei, en wat jy nie van bo af kan sien nie.",
+    "Die stroom het haar na die land toe getrek, en sy het vergaan.",
+    "Haar groot ankers is gered. Vandag staan hulle op droë grond by Kaap St Francis."
+   ],
+   "feite": [
+    "Sy was ’n bark, ’n seilskip met drie of meer maste, en het in 1870 vergaan.",
+    "Sy was een van verskeie skepe wat die strome hier na die kus toe getrek het.",
+    "Een bron sê niemand is dood nie.",
+    "Dieselfde bron noem haar Liza and Alice, sonder die E."
+   ],
+   "duik": [
+    "’n Anker! Jy kan die regtes by Kaap St Francis sien.",
+    "’n Kompas. Sy het van Swede af gekom en was op pad na Algoabaai, waar Gqeberha vandag is.",
+    "’n Naambord. Was sy Eliza of Liza? Die bronne spel dit verskillend."
+   ]
+  },
+  "suffolk": {
+   "kop": "Die skip vol perde",
+   "kort": "Omtrent 900 perde was aan boord, op pad na ’n oorlog.",
+   "storie": [
+    "In 1900 was daar oorlog in Suid-Afrika. ’n Groot stoomskip, die SS Suffolk, het omtrent 900 perde daarheen gebring.",
+    "Twintig oor drie in die oggend het sy die rotse getref. ’n Ander skip, die Lake Erie, het gekom en die mense gered.",
+    "Die perde is losgelaat sodat hulle kon probeer om land toe te swem. Ongelukkig het hulle dit nie gemaak nie.",
+    "Die perde het nooit die oorlog gekies nie. Daarom onthou ons hulle ook."
+   ],
+   "feite": [
+    "Sy het op 24 September 1900 naby Kaap St Francis vergaan, tydens die Anglo-Boereoorlog.",
+    "Die bronne stem nie saam oor hoeveel perde daar was nie. Twee sê 900, ’n ander sê 930.",
+    "Een bron sê een enkele perd het oorleef. ’n Ander sê nie een nie.",
+    "Daarna het ’n hof die kaptein se lisensie vir ses maande weggevat."
+   ],
+   "duik": [
+    "’n Horlosie. Die skip het omtrent twintig oor drie in die oggend die rotse getref.",
+    "’n Reddingsboei. Die Lake Erie het die mense gered en na Port Elizabeth geneem, wat vandag Gqeberha heet.",
+    "’n Hoefyster. Ons onthou die perde."
+   ]
+  },
+  "helmspey": {
+   "kop": "Die Helmspey en die mynveërs",
+   "kort": "Wie hou skepe veilig in ’n oorlog?",
+   "storie": [
+    "In die Tweede Wêreldoorlog het skepe kos en goed langs ons kus vervoer. Duitse duikbote, wat mense U-bote noem, het hulle gejag.",
+    "Op 11 Februarie 1943 het die Britse skip Helmspey tee, rubber en erts gedra. Sowat 18 km suid van Kaap St Francis het die U-boot U-516 haar met ’n torpedo gesink.",
+    "’n Vinnige reddingsboot van die Suid-Afrikaanse lugmag het die oorlewendes gehaal en na Port Elizabeth gebring.",
+    "Vyf van die 46 mense aan boord het gesterf. Ons onthou hulle.",
+    "Daar was nog ’n gevaar: myne, bomme wat onder die water wag. Klein skepe van Port Elizabeth en ander hawens het daarna gesoek. Hulle was die mynveërs."
+   ],
+   "feite": [
+    "Die Helmspey was op 11 Februarie 1943 sowat 18 km suid van Kaap St Francis toe die U-516 haar gesink het.",
+    "Daar was 46 mense aan boord. Vier is op see dood en een later in die hospitaal.",
+    "Ses dae later het ’n ander U-boot, die U-182, die Llanashe ook suid van Kaap St Francis gesink. Net nege van die 42 mense is gered, ná 11 dae op see.",
+    "In die bronne wat ons gelees het, lê U-bote nie die myne hier nie. Gewone Duitse skepe het dit naby Kaapstad en Kaap Agulhas gedoen.",
+    "Port Elizabeth het aan die begin twee mynveërs gehad. Ons het geen bron gekry wat sê daar was myne in Algoabaai nie.",
+    "Die eerste mynveërs was nie oorlogskepe nie. Baie was walvisjagters en visskepe wat omgebou is."
+   ],
+   "kenteken": [
+    "Mynveër",
+    "Mynveërs dink voor elke tree. Hulle maak die pad veilig vir mense wat ná hulle kom."
+   ]
   }
+ }
 }

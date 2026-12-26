@@ -1,6 +1,6 @@
-# Wreck Coast / Wrakkus (proef 0.2)
+# Wreck Coast / Wrakkus (proef 0.8.1)
 
-’n Proefwebwerf oor skeepswrakke om Kaap St Francis, in Engels, Afrikaans, isiXhosa, Duits en Nederlands. Dit is **nie** ’n amptelike museumwebwerf nie. Die feite moet nog deur kenners nagegaan word.
+’n Proefwebwerf oor skeepswrakke om Kaap St Francis, in Afrikaans en Engels. Dit is **nie** ’n amptelike museumwebwerf nie. Die feite moet nog deur kenners nagegaan word.
 
 Gewone statiese werf: geen bediener, rekening of analitika nie. Kyk plaaslik met `python -m http.server 8000` in hierdie vouer, en maak `http://localhost:8000/` oop.
 
@@ -12,17 +12,17 @@ Die lêers in hierdie vouer is die webwerf self. Maak ’n repo met die naam `wr
 
 - Elke taal is een lêer: `taal/<kode>.json`. ’n Nuwe taal: kopieer `taal/en.json`, vertaal dit, sit die kode in `inhoud/tale.json` en die lêer in `LÊERS` in `sw.js`.
 - `_nota` is die boodskap dat ’n vertaling nog nagegaan moet word. Maak dit leeg (`""`) as ’n moedertaalspreker klaar gekyk het.
-- **Nog na te gaan:** isiXhosa (die belangrikste), Duits en Nederlands. Al drie is masjienvertalings.
 
 ## QR-kodes
 
-- Een wrak: `…/wrakkus/#osprey`. Met ’n taal: `…/wrakkus/?taal=xh#osprey`. Los die taal liewer uit, dan kies die foon self.
-- Die wrakke: `osprey`, `cape-recife`, `lady-head`, `lyngenfjord`, `eliza-alice`, `suffolk`.
+- Een wrak: `…/wrakkus/#osprey`. Met ’n taal: `…/wrakkus/?taal=af#osprey`. Los die taal liewer uit, dan kies die foon self.
+- Die wrakke: `sacramento`, `zeepaard`, `osprey`, `bosphorus`, `storm-1902`, `lady-head`, `helmspey`, `cape-recife`, `lyngenfjord`, `eliza-alice`, `suffolk`.
 
 ## Waar is wat
 
 - `inhoud/wrakke.json`: die wrakke, die bronne by elke feit en die dinge op die duik. Die woorde self is in `taal/`; elke lys daar het dieselfde volgorde.
-- `js/reels.js`: die reëls van die soektog. `js/sonar.js`: die soektog op die skerm. `js/duik.js`: die duik. `js/tuis.js`: die bladsye.
+- `groep` in `inhoud/wrakke.json` is `museum` of `kus`, en bepaal onder watter opskrif ’n skip staan. ’n Wrak het ’n `duik`, `bord`, `leidrade`, `kanon`, `ratte`, `myne` of `redding`, of twee daarvan. `"soek": false` hou dit uit die soektog. Met `kenteken` verdien die eerste een die kenteken.
+- `js/reels.js`: die reëls van die soektog. `js/sonar.js`: die soektog op die skerm. `js/duik.js`: die duik. `js/bord.js` en `js/bordprent.js`: die porselein-legkaart. `js/kanon.js`: die skyfskiet. `js/redding.js`: die redding met die broekboei. `js/speurder.js`: die leidrade in volgorde. `js/ingenieur.js`: die ratte. `js/myne.js`: die mynveër. `js/ikone.js`: die prentjies op die knoppies. `js/slot.js`: die paneel aan die einde van ’n vlak. `js/tuis.js`: die bladsye.
 - `js/volspel.js`: die volskermraam, oorgeneem uit Ons Helde v11.11.
 - `beelde/`: ons eie tekeninge. Vir ’n geskilderde prent: verander die lêernaam in `js/tuis.js` en `js/sonar.js`.
 - Verander jy lêers, verhoog `WEERGAWE` in `sw.js`.

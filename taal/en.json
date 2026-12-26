@@ -1,51 +1,673 @@
 {
-  "_naam": "English", "_nota": "",
-  "naam": "Wreck Coast", "onder": "Six ships that never got past Cape St Francis. Go down and find them.",
-  "proef": "Trial version. This is not an official museum website, and experts still need to check the facts.",
-  "taalkies": "Language", "klank": "Sound", "tuis": "All the ships",
-  "spel": { "title": "Find the wrecks", "text": "Search the seabed, square by square. Which ship will you find?", "begin": "Start searching", "resume": "Keep searching", "again": "Search again", "back": "Back", "close": "Close" },
-  "leer": ["Let us practise. Tap the flashing square.", "Yellow: you are getting warm. Try the next one.", "Red: a wreck is right next to you! Tap again.", "You hit something! A ship is longer than one square, so there must be more."],
-  "leerklaar": "You found the whole ship. Now you know how it works!", "leernou": "Search for real", "leerskip": "Skip the practice", "leerweer": "Show me how",
-  "vlak": "Choose a level",
-  "vlakke": { "klein": ["Easy", "2 wrecks"], "medium": ["Medium", "3 wrecks"], "groot": ["Hard", "5 wrecks"] },
-  "hoe": { "klein": "Red is close to a wreck, yellow is warm, blue is far away.", "medium": "The number shows how many steps it is to the nearest wreck. Diagonal steps count too.", "groot": "The numbers along the edges show how many squares in that row or column hold a piece of wreck. Wrecks never touch, not even at the corners." },
-  "mis": { "1": "So close!", "2": "Warmer. Try nearby.", "3": "Cold. Try further away." },
-  "stap": { "een": "1 step away.", "meer": "{n} steps away." }, "leeg": "Only sand here.",
-  "raak": "You hit something! There is more of it.", "gevind": "You found a wreck!",
-  "verder": "Keep searching", "lees": "Read the story", "klaar": "You found them all!", "beurte": "You searched {n} times.", "beste": "Your best on this level: {n}.", "nuwebeste": "That is your best yet!",
-  "weer": "Search again", "teller": "Wrecks found: {a} of {b}",
-  "sel": "Row {r}, column {k}", "toe": "not searched", "selleeg": "empty", "selwrak": "wreck", "ryrand": "Row {r}: {n}", "kolrand": "Column {k}: {n}",
-  "nuweplek": "The wrecks lie in a new place every time. This is a game board, not a real map.",
-  "stories": "Six ships, six stories", "merk": "Found",
-  "storie": "The story", "feite": "The true facts", "bron": "Source:", "volgende": "Next ship",
-  "duik": { "title": "Dive to the wreck", "text": "It is dark down there. Move your light and find three things.", "begin": "Dive", "resume": "Keep diving", "again": "Dive again", "back": "Back to the story", "close": "Close" },
-  "duikhoe": "Move the light with your finger or mouse. Tap whatever you find.", "duiktel": "Found: {a} of 3", "duikklaar": "You found all three!", "duikding": "Something in the dark",
-  "duiknota": "We drew this dive ourselves. The things in it are true, but they do not lie like this under the sea.",
-  "bronkop": "About this website", "bronsê": "Every fact says where we found it. Where the sources disagree, we say so. The pictures are our own drawings and do not show exactly what the ships looked like.",
-  "wrakke": {
-    "osprey": { "kop": "The man with the rope", "kort": "A navy ship on her way home from China hit the rocks at night.",
-      "storie": ["In 1867 the navy ship HMS Osprey was on her way home from China. There were 83 people on board.", "In the middle of the night she hit the rocks. The beach was close, but the sea lay in between.", "One of the officers swam with a rope. He could not fasten it. He tried a second time, and then it held.", "One man drowned while he was trying to bring a heavy rope ashore. All the others lived."],
-      "feite": ["She was wrecked in the night of 29 to 30 May 1867, to the west of Cape St Francis.", "Of the 83 people on board, one died.", "The sailors went home to England on another ship, the Himalaya.", "A navy court found that the captain and his navigator had made mistakes. They had not measured how deep the water was."],
-      "duik": ["A steam boiler! Rusted pieces of the real one still lie on the beach.", "A copper nail. Divers brought up hundreds of them, each about as long as your hand.", "A cannon. One of the Osprey’s cannons still lies on the seabed."] },
-    "cape-recife": { "kop": "The noise in the fog", "kort": "The lighthouse keepers could not see her, but they could hear her.",
-      "storie": ["It was February 1929. The fog was so thick that the lighthouse keepers could see nothing.", "Then they heard a loud noise. They went out and walked towards it.", "There on the rocks, close to the lighthouse, lay a great steamship: the Cape Recife.", "Everybody on board was safe."],
-      "feite": ["She ran ashore on 20 February 1929, on her way from Cape Town to Durban.", "She had no cargo on board, only ballast. That is weight that keeps an empty ship steady.", "Nobody died.", "At low tide you can still see pieces of her."],
-      "duik": ["A lantern. The keepers could not see the ship, so they followed the noise.", "A propeller! The real one was brought up in 1979, fifty years later, by a boat called Moby Dick.", "A steel plate. Pieces of the real ship still show at low tide."] },
-    "lady-head": { "kop": "The swans that stayed", "kort": "A ship full of rice, and some very unusual passengers.",
-      "storie": ["In 1859 the Lady Head was sailing home from Rangoon in Asia, loaded with rice.", "Near the mouth of the Kromme River she struck the rocks. It was a sad day. Of the 26 people in her crew, only three lived.", "But people tell something else as well. There were swans on the ship. They reached the river, and there they stayed.", "For many years there were swans on the Kromme. Did they really come from the ship? Nobody knows for certain."],
-      "feite": ["She was wrecked in 1859 near the mouth of the Kromme River.", "The exact day is not certain. Some reports say 20 April, others 26 April.", "Some sources tell the swan story as fact. Another calls it something that people believe.", "The swans have since disappeared from the river."],
-      "duik": ["A bag of rice. The whole ship was loaded with it.", "A swan’s feather. The story says the swans reached the river and stayed.", "A street sign. A street here is called Lady Heal. That is a spelling mistake: the ship was the Lady Head!"] },
-    "lyngenfjord": { "kop": "The bridge of planks", "kort": "Her passengers walked off the wreck over a bridge of planks.",
-      "storie": ["In January 1938 a Norwegian ship, the Lyngenfjord, was sailing from France to Madagascar.", "Near Cape St Francis she ran onto the rocks.", "She lay so close to land that the rescuers could make a bridge of planks. That is how the passengers got off.", "The sea broke the ship to pieces, but nobody died."],
-      "feite": ["She was wrecked on 14 January 1938.", "The sources disagree about the weather. One says thick fog, the other a storm.", "She carried cement, wood and strong drink. Most of it was saved, but not the drink.", "She was already 25 years old. She was built in 1913."],
-      "duik": ["Planks. The rescuers made a bridge with planks like these.", "A bag of cement. The ship was carrying cement to Madagascar.", "A propeller. A diver who worked at the wreck in 1980 found two of them."] },
-    "eliza-alice": { "kop": "The pull you cannot see", "kort": "She came all the way from Sweden, and was nearly there.",
-      "storie": ["The Eliza and Alice was a sailing ship. In 1870 she was on her way from Sweden, in the cold north, to Algoa Bay.", "She was nearly there. But the sea has currents: water that flows like a river, and that you cannot see from above.", "The current pulled her towards the land, and she was wrecked.", "Her big anchors were saved. Today they stand on dry land at Cape St Francis."],
-      "feite": ["She was a barque, a sailing ship with three masts or more, and was wrecked in 1870.", "She was one of several ships that the currents here pulled towards the shore.", "One source says that nobody died.", "The same source calls her Liza and Alice, without the E."],
-      "duik": ["An anchor! You can see the real ones at Cape St Francis.", "A compass. She came from Sweden and was on her way to Algoa Bay, where Gqeberha is today.", "A name board. Was she Eliza or Liza? The sources spell it differently."] },
-    "suffolk": { "kop": "The ship full of horses", "kort": "About 900 horses were on board, on their way to a war.",
-      "storie": ["In 1900 there was a war in South Africa. A big steamship, the SS Suffolk, was bringing about 900 horses to it.", "At twenty past three in the morning she hit the rocks. Another ship, the Lake Erie, came and saved the people.", "The horses were let loose so that they could try to swim to land. Sadly, they did not make it.", "The horses never chose the war. That is why we remember them too."],
-      "feite": ["She was wrecked near Cape St Francis on 24 September 1900, during the Anglo-Boer War.", "The sources do not agree on the number of horses. Two say 900, another says 930.", "One source says that a single horse survived. Another says that none did.", "Afterwards a court took away the captain’s licence for six months."],
-      "duik": ["A clock. The ship hit the rocks at about twenty past three in the morning.", "A lifebuoy. The Lake Erie saved the people and took them to Port Elizabeth, now called Gqeberha.", "A horseshoe. We remember the horses."] }
+ "_naam": "English",
+ "_nota": "",
+ "naam": "Wreck Coast",
+ "onder": "Ships that never got past this coast. Go down and find them.",
+ "proef": "Trial version. This is not an official museum website, and experts still need to check the facts.",
+ "taalkies": "Language",
+ "klank": "Sound",
+ "tuis": "All the ships",
+ "spel": {
+  "title": "Find the wrecks",
+  "text": "Choose a square, like B4. Hit or miss? Find the whole fleet before your lives run out.",
+  "begin": "Start searching",
+  "resume": "Keep searching",
+  "again": "Search again",
+  "back": "Back",
+  "close": "Close"
+ },
+ "leer": [
+  "Tap the square.",
+  "White is a miss: 1 life less.",
+  "Red is a hit! Search next to it."
+ ],
+ "leerklaar": "You found the whole ship. Now you know how it works!",
+ "leernou": "Search for real",
+ "leerskip": "Skip the practice",
+ "leerweer": "Show me how",
+ "vlak": "Choose a level",
+ "vlakke": {
+  "klein": [
+   "Easy",
+   "3 wrecks"
+  ],
+  "medium": [
+   "Medium",
+   "5 wrecks"
+  ],
+  "groot": [
+   "Hard",
+   "Big sea"
+  ]
+ },
+ "hoe": "Every miss costs a life. A whole wreck gives you {n} lives back. Wrecks never touch each other.",
+ "lewens": "Lives: {n}",
+ "op": "There they were!",
+ "verloor": [
+  "The sea keeps its secrets",
+  "You are out of lives. Tip: search all over first, not square by square. When you get a hit, search right next to it."
+ ],
+ "speletjies": [
+  "More games",
+  "Each one belongs to a true story and has its own badge."
+ ],
+ "leeg": "Miss!",
+ "raak": "Hit!",
+ "gevind": "Whole wreck! +{n}",
+ "verder": "Keep searching",
+ "lees": "Read the story",
+ "klaar": "You found them all!",
+ "beurte": "You searched {n} times.",
+ "beste": "Your best on this level: {n}.",
+ "nuwebeste": "That is your best yet!",
+ "weer": "Search again",
+ "teller": "Wrecks found: {a} of {b}",
+ "toe": "not searched",
+ "selleeg": "empty",
+ "selwrak": "wreck",
+ "nuweplek": "The wrecks lie in a new place every time. This is a game board, not a real map.",
+ "groepe": {
+  "museum": [
+   "In the museum",
+   "You can see something from each of these ships in the shipwreck museum in St Francis Bay."
+  ],
+  "kus": [
+   "Along the coast",
+   "These ships were wrecked near here too."
+  ]
+ },
+ "merk": "Found",
+ "storie": "The story",
+ "feite": "The true facts",
+ "bron": "Source:",
+ "volgende": "Next ship",
+ "duik": {
+  "title": "Dive to the wreck",
+  "text": "It is dark down there. Move your light and find three things.",
+  "begin": "Dive",
+  "resume": "Keep diving",
+  "again": "Dive again",
+  "back": "Back to the story",
+  "close": "Close"
+ },
+ "duikhoe": "Move the light with your finger or mouse. Tap whatever you find.",
+ "duiktel": "Found: {a} of 3",
+ "duikklaar": "You found all three!",
+ "duikding": "Something in the dark",
+ "duiknota": "We drew this dive ourselves. The things in it are true, but they do not lie like this under the sea.",
+ "bord": {
+  "title": "The broken plate",
+  "text": "The sea broke a plate. Can you put it back together?",
+  "begin": "Start building",
+  "resume": "Keep building",
+  "again": "Build again",
+  "back": "Back to the story",
+  "close": "Close",
+  "vlak": "{n} pieces",
+  "help": "Help me (1 chance)",
+  "hoe": "Drag the pieces.",
+  "hoedraai": "Tap to turn. Then drag.",
+  "sleep": "Drag it to the plate.",
+  "draai": "Almost! Tap to turn.",
+  "nog": "It fits! {n} to go.",
+  "een": "It fits! 1 to go.",
+  "wys": "Here!",
+  "skerf": "Piece {n}",
+  "meer": "More pieces",
+  "einde": [
+   [
+    "You put it back together!",
+    "We drew this plate ourselves. Real blue and white pieces from the ship lie in the museum."
+   ],
+   [
+    "All the way from China",
+    "The ship was sailing from Goa in India to Portugal, with a lot of Chinese porcelain on board."
+   ],
+   [
+    "The sea kept one piece",
+    "The story of a ship is like a broken plate too. We do not have all the pieces."
+   ]
+  ],
+  "probeer": "Try again",
+  "mis": "No fit! The sea comes closer.",
+  "kanse": "Chances left: {n}",
+  "verloor": [
+   "The sea got there first",
+   "The water washed the other pieces away. Look closely at the lines and the edge of each piece, and try again."
+  ]
+ },
+ "kanon": {
+  "title": "Hit the target",
+  "text": "Aim the Osprey’s gun at targets in the sea. Nobody is on the targets.",
+  "begin": "Start",
+  "resume": "Keep going",
+  "again": "Play again",
+  "back": "Back to the story",
+  "close": "Close",
+  "vlakke": [
+   "Calm sea",
+   "No help",
+   "High waves"
+  ],
+  "loop": "Raise the barrel",
+  "skiet": "Fire!",
+  "hoe": "Aim and fire.",
+  "hoewieg": "Fire when the ship is level.",
+  "kort": "Too short! Higher.",
+  "ver": "Too far! Lower.",
+  "wieg": "Almost! Wait for the wave.",
+  "raak": "Hit!",
+  "meer": "Next level",
+  "einde": [
+   [
+    "Higher goes further",
+    "When you raise the barrel, the ball flies further. The barrel of a real gun like this could only go up about 15 degrees."
+   ],
+   [
+    "Your misses helped you",
+    "Every shot that missed showed you something. A gun like the Osprey’s could fire a ball of 31 kilograms more than 3 kilometres."
+   ],
+   [
+    "You waited for the wave",
+    "A ship never lies still. The gunners waited until the roll of the ship lined up the gun, and then fired."
+   ]
+  ],
+  "probeer": "Try again",
+  "kanse": "Cannonballs left: {n}",
+  "verloor": [
+   "You are out of cannonballs",
+   "There are still targets floating in the sea. Watch where each shot lands, and move the barrel just a little at a time."
+  ]
+ },
+ "leidrade": {
+  "title": "The detective’s candle",
+  "text": "What happened to the Zeepaard? Put the clues in order before your candle burns out.",
+  "begin": "Start the case",
+  "resume": "Keep going",
+  "again": "Investigate again",
+  "meer": "Next case",
+  "vlakke": [
+   "4 clues",
+   "6 clues",
+   "True or false?"
+  ],
+  "hoe": "What was first?",
+  "hoevals": "Two are false! What was first?",
+  "gebeur": {
+   "mis": "Thick fog",
+   "rif": "Ship hits reef",
+   "kers": "Candle falls over",
+   "boot": "First boat lands",
+   "almal": "Everyone comes ashore",
+   "boere": "Farmers help",
+   "verkoop": "Wreck is sold",
+   "brand": "Whole ship burns down",
+   "son": "Sun shines on the reef"
+  },
+  "nognie": {
+   "mis": "What came before the reef?",
+   "rif": "Fog and land. What next?",
+   "kers": "It is still night.",
+   "boot": "First the sun comes up.",
+   "almal": "Who is still on the ship?",
+   "boere": "Who helps on the beach?",
+   "verkoop": "What happens to the wreck?"
+  },
+  "vals": {
+   "brand": "No! The wreck was sold later.",
+   "son": "No! It was evening, with fog."
+  },
+  "reg": "Right! {n} to go.",
+  "klaar": "Case solved!",
+  "einde": [
+   [
+    "First this, then that",
+    "A detective does not only look for clues. A detective also asks what happened first."
+   ],
+   [
+    "The candle was innocent",
+    "The ship was already on the reef when the candle fell over. The candle did not wreck her."
+   ],
+   [
+    "You caught the false stories",
+    "A candlestick from the ship is in the museum. Nobody knows whether it held that candle. Not every case gets an answer."
+   ]
+  ],
+  "verloor": [
+   "Your candle is out",
+   "Now it is too dark to investigate. Look for clues in the pictures: Is it day or night? Who is still on the ship?"
+  ],
+  "back": "Back to the story",
+  "close": "Close",
+  "probeer": "Try again",
+  "kanse": "Chances left: {n}"
+ },
+ "ratte": {
+  "title": "Make the propeller turn",
+  "text": "Fit the gears so that the engine can turn the ship’s propeller.",
+  "begin": "Start building",
+  "resume": "Keep building",
+  "again": "Build again",
+  "meer": "Next engine",
+  "vlakke": [
+   "One gear",
+   "Two gears",
+   "Faster!"
+  ],
+  "kis": "Loose gears",
+  "rat": "Gear with {n} teeth",
+  "leeg": "Empty axle {n}",
+  "haalaf": "Take off the gear with {n} teeth",
+  "enjin": "Engine",
+  "skroef": "Propeller",
+  "doel": "Propeller × {n}",
+  "hoe": "Put in a gear.",
+  "hoedoel": "Make the propeller turn {n} times.",
+  "waar": "Where?",
+  "kies": "Choose a gear first.",
+  "gereed": "Right? Give it steam!",
+  "toets": "Give it steam!",
+  "loop": "…",
+  "gaping": "Gap! The teeth do not touch.",
+  "knel": "Too big! It is stuck.",
+  "stadig": "Too slow!",
+  "vinnig": "Too fast!",
+  "einde": [
+   [
+    "Tooth by tooth",
+    "When one gear turns, its teeth push the next gear. The two always turn in opposite directions."
+   ],
+   [
+    "Gear to gear to gear",
+    "A row of gears carries the engine’s power from one place to another."
+   ],
+   [
+    "Big turns small",
+    "A big gear makes a small gear turn fast. In the Bosphorus a huge gear turned the small gear on the propeller’s shaft."
+   ]
+  ],
+  "verloor": [
+   [
+    "The steam is finished",
+    "The ship lies still. Look closely before you give it steam: is there a gap, or do the gears push into each other?"
+   ],
+   [
+    "The steam is finished",
+    "The ship lies still. Put a big gear at the engine and a small one at the propeller. How many times does the small number fit into the big number?"
+   ]
+  ],
+  "kanse": "Steam left: {n}",
+  "back": "Back to the story",
+  "close": "Close",
+  "probeer": "Try again"
+ },
+ "myne": {
+  "title": "Sweep the mines",
+  "text": "The sea is full of mines. Clear a safe path for the ships.",
+  "begin": "Start sweeping",
+  "resume": "Keep sweeping",
+  "again": "Sweep again",
+  "meer": "Next stretch of sea",
+  "blok": "Row {r}, column {k}",
+  "toe": "closed",
+  "myn": "mine",
+  "veeg": "Sweep",
+  "boei": "Buoy: there is a mine here",
+  "hoe": "The number shows how many mines touch.",
+  "boem": "A mine! Careful.",
+  "op": "The mines win.",
+  "klaar": "The path is clear!",
+  "kanse": "Hearts left: {n}",
+  "oor": "Mines left: {n}",
+  "einde": [
+   [
+    "Every day",
+    "Minesweepers swept a path through the sea every day, about 3.7 km wide. That kept ships safe."
+   ],
+   [
+    "Fishing boats become minesweepers",
+    "Many South African minesweepers were first ships that caught whales or fish."
+   ],
+   [
+    "Safer together",
+    "Later in the war ships sailed in groups, with other ships to guard them. A group like that is a convoy."
+   ]
+  ],
+  "vlakke": [
+   "Small bay",
+   "Big bay",
+   "Open sea"
+  ],
+  "verloor": [
+   "The path is still closed",
+   "Is there a 1 that touches only one closed square? Then the mine is there. Put a buoy on it."
+  ],
+  "back": "Back to the story",
+  "close": "Close",
+  "probeer": "Try again"
+ },
+ "redding": {
+  "title": "Rescue the people",
+  "text": "A ship has run onto the beach. Pull the people to land, one by one.",
+  "begin": "Start the rescue",
+  "resume": "Keep going",
+  "again": "Rescue again",
+  "back": "Back to the story",
+  "close": "Close",
+  "vlakke": [
+   "Set the ropes",
+   "Rescue them",
+   "Wild sea"
+  ],
+  "trek": "Pull!",
+  "los": "Let go!",
+  "toue": [
+   "Thin rope",
+   "Rope with pulley",
+   "Thick rope",
+   "Breeches buoy"
+  ],
+  "hoetou": "What goes first?",
+  "nognie": [
+   "Too heavy. What can fly far?",
+   "What can pull back and forth?",
+   "First something strong to hang from.",
+   "Now just the seat."
+  ],
+  "gespan": [
+   "The thin rope is across!",
+   "The pulley is across!",
+   "The thick rope is tight!",
+   "Ready to rescue!"
+  ],
+  "hoe": "Hold to pull. Let go at the wave.",
+  "golf": "Wave! Let go!",
+  "nou": "Pull!",
+  "nat": "Wet! Wait for the wave.",
+  "veilig": "Safe! {n} to go.",
+  "een": "Safe! 1 to go.",
+  "almal": "Everybody is safe!",
+  "meer": "Next level",
+  "einde": [
+   [
+    "First thin, then thick",
+    "First a thin rope was shot to the ship. The people on the ship used it to pull the stronger ropes closer."
+   ],
+   [
+    "One by one",
+    "A breeches buoy is a seat like a pair of trousers that hangs from a rope, almost like a zip line. It carries only one person at a time."
+   ],
+   [
+    "You rescued them all",
+    "In the real storm about 300 people were rescued, but not everybody. Some of the people who came to help died too. We remember them."
+   ]
+  ],
+  "probeer": "Try again",
+  "kanse": "Chances left: {n}",
+  "verloor": [
+   [
+    "The thin rope broke",
+    "The storm does not wait. Think again: what is light enough to go first, and what can it pull closer?"
+   ],
+   [
+    "The rope broke",
+    "The people are still waiting on the ship, and the helpers must find a new rope. Let go as soon as the wave rises. In the real storm there was not always a second chance."
+   ]
+  ],
+  "breek": "The rope is breaking! The person is safe on board."
+ },
+ "kenteken": {
+  "kop": "Your badge",
+  "hoe": "Play the game to earn this badge.",
+  "het": "You earned it!",
+  "merk": "Badge earned"
+ },
+ "bronkop": "About this website",
+ "bronsê": "Every fact says where we found it. Where the sources disagree, we say so. The pictures are our own drawings and do not show exactly what the ships looked like.",
+ "wrakke": {
+  "sacramento": {
+   "kop": "The ship with the porcelain",
+   "kort": "She carried a lot of blue and white porcelain from China.",
+   "storie": [
+    "In 1647 the Santissimo Sacramento, a big Portuguese ship, was sailing from Goa in India to Portugal. She carried a lot of blue and white porcelain from China.",
+    "Near where Schoenmakerskop is today, she was wrecked on the rocks. Only 72 people reached the land.",
+    "They started walking north to find help, all the way to where Maputo is today. It was a very long and hard journey, and only nine arrived. We remember them all.",
+    "The sea broke the porcelain. But the pieces are still here, and they help to tell the story."
+   ],
+   "feite": [
+    "She was wrecked on 30 June 1647, on her very first voyage.",
+    "Nine people reached Delagoa Bay on 5 January 1648. The sources disagree about how far they walked and which way.",
+    "Oxen pulled out her first cannon in 1951. One source says there were 10 oxen, another says 20.",
+    "Most sources say that about 40 cannons were brought up. One source counts 61.",
+    "Another ship, the Atalaia, left Goa with her and was wrecked too. Her bronze cannons stand at the museum."
+   ],
+   "kenteken": [
+    "Shard Detective",
+    "People who study old things are called archaeologists. They fit pieces together to find out what happened long ago."
+   ]
+  },
+  "osprey": {
+   "kop": "The man with the rope",
+   "kort": "A navy ship on her way home from China hit the rocks at night.",
+   "storie": [
+    "In 1867 the navy ship HMS Osprey was on her way home from China. There were 83 people on board.",
+    "In the middle of the night she hit the rocks. The beach was close, but the sea lay in between.",
+    "One of the officers swam with a rope. He could not fasten it. He tried a second time, and then it held.",
+    "One man drowned while he was trying to bring a heavy rope ashore. All the others lived."
+   ],
+   "feite": [
+    "She was wrecked in the night of 29 to 30 May 1867, to the west of Cape St Francis.",
+    "Of the 83 people on board, one died.",
+    "The sailors went home to England on another ship, the Himalaya.",
+    "A navy court found that the captain and his navigator had made mistakes. They had not measured how deep the water was.",
+    "A bronze gun from the Osprey stands in the museum. It carries Queen Victoria’s mark.",
+    "The sources disagree about which guns she had. The museum says two big 68-pounders and one 110-pounder. Another source says one of each and two smaller guns."
+   ],
+   "kenteken": [
+    "Gunner",
+    "A gunner aims and fires the gun. Gunners learn from every shot: too short, too far, hit!"
+   ],
+   "duik": [
+    "A steam boiler! Rusted pieces of the real one still lie on the beach.",
+    "A copper nail. Divers brought up hundreds of them, each about as long as your hand.",
+    "A cannon. One of the Osprey’s cannons still lies on the seabed."
+   ]
+  },
+  "zeepaard": {
+   "kop": "The ship in the fog",
+   "kort": "A candle fell over, but was it the candle’s fault?",
+   "storie": [
+    "In 1823 the Zeepaard, a Dutch warship, was on her way home from Batavia. Today that city is called Jakarta.",
+    "One evening there was thick fog. Nobody saw the land, and the ship hit a reef at Sardinia Bay.",
+    "In the night some people started searching through chests. A candle fell over, and curtains caught fire. But by then the ship was already on the reef.",
+    "The next day most of the people reached the beach by boat. Eight people died. We remember them.",
+    "Farmers came to help, and later the people could go home."
+   ],
+   "feite": [
+    "She was wrecked at Sardinia Bay on 29 March 1823, on the way from Batavia to Holland.",
+    "About 180 people were on board. Eight died.",
+    "The sources do not agree about the masts. One says they fell, another says they were cut down.",
+    "The candle fell over when people broke open chests in the night. There is a candlestick from the ship in the museum, but nobody knows whether it was that one.",
+    "The wreck was sold on 16 May 1823. The buyer built a new ship from the hull."
+   ],
+   "kenteken": [
+    "Detective",
+    "Good detectives do not believe the first story they hear. They ask: could it have happened like that?"
+   ]
+  },
+  "bosphorus": {
+   "kop": "Sails, steam and a giant gear",
+   "kort": "How does a slow engine make a propeller turn fast?",
+   "storie": [
+    "The SS Bosphorus was made of iron. She had sails, but also a steam engine with a propeller under the water.",
+    "Early steam engines turned slowly, but a propeller must turn fast. So her engine turned a giant gear, and that made a small gear fly round.",
+    "In 1850 she began to carry mail from England to the Cape. The first voyage took 40 days.",
+    "In October 1867 she was carrying supplies for soldiers. The sources say she was sailing to Bombay in India or to the Red Sea. In the night she ran onto the rocks near Tsitsikamma.",
+    "More than half of her crew died. We remember them."
+   ],
+   "feite": [
+    "The sources do not agree about where and when. They say 21 or 22 October 1867, at Tsitsikamma Point, the Slang River or Cape St Francis.",
+    "Of 85 people on board, 47 or 48 died. Another newspaper said there were 98 on board.",
+    "Her first mail voyage to the Cape took five days longer than the contract allowed.",
+    "The museum shows how her engine worked: a giant gear turned a small gear on the propeller’s shaft.",
+    "Another ship, the SS Great Britain, worked like this too. Her propeller turned 53 times for every 18 turns of the engine.",
+    "People at the port said the sea charts were not good enough."
+   ],
+   "kenteken": [
+    "Engineer",
+    "Engineers test their plans. If it does not work, they look for the reason and try again."
+   ]
+  },
+  "storm-1902": {
+   "naam": "Algoa Bay",
+   "kop": "The night people came to help",
+   "kort": "One great storm, and many ships on the beach.",
+   "storie": [
+    "In 1902 there was no safe harbour yet at Port Elizabeth, today called Gqeberha. About 38 ships lay at anchor in the open bay.",
+    "In the night of 31 August a great storm came from the south-east. The wind and the waves pushed the ships towards the beach.",
+    "When the sun came up, 18 ships were on the beach. People came to help, with ropes and with their bare hands.",
+    "Many people were rescued, but many also lost their lives. Some of them had come to save others. We remember them all."
+   ],
+   "feite": [
+    "The storm was in the night of 31 August to 1 September 1902. Of about 38 ships in the bay, 18 ran ashore.",
+    "About 300 people were rescued. The sources do not agree on how many died: 38, 58 or 60.",
+    "The museum says that many sailors were rescued on this beach by lifeboat or breeches buoy. We do not know yet whether a breeches buoy was used that night. The wind made it almost impossible to get ropes to the ships.",
+    "At least five ships struck the wreck of the Queen Victoria, which already lay there. Her steam whistle is in the museum.",
+    "In the South End Cemetery in Gqeberha there is a monument to the people who died."
+   ],
+   "kenteken": [
+    "Rescuer",
+    "Rescuers work together and wait for the right moment. One strong rope can help many people."
+   ]
+  },
+  "cape-recife": {
+   "kop": "The noise in the fog",
+   "kort": "The lighthouse keepers could not see her, but they could hear her.",
+   "storie": [
+    "It was February 1929. The fog was so thick that the lighthouse keepers could see nothing.",
+    "Then they heard a loud noise. They went out and walked towards it.",
+    "There on the rocks, close to the lighthouse, lay a great steamship: the Cape Recife.",
+    "Everybody on board was safe."
+   ],
+   "feite": [
+    "She ran ashore on 20 February 1929, on her way from Cape Town to Durban.",
+    "She had no cargo on board, only ballast. That is weight that keeps an empty ship steady.",
+    "Nobody died.",
+    "At low tide you can still see pieces of her."
+   ],
+   "duik": [
+    "A lantern. The keepers could not see the ship, so they followed the noise.",
+    "A propeller! The real one was brought up in 1979, fifty years later, by a boat called Moby Dick.",
+    "A steel plate. Pieces of the real ship still show at low tide."
+   ]
+  },
+  "lady-head": {
+   "kop": "The swans that stayed",
+   "kort": "A ship full of rice, and some very unusual passengers.",
+   "storie": [
+    "In 1859 the Lady Head was sailing home from Rangoon in Asia, loaded with rice.",
+    "Near the mouth of the Kromme River she struck the rocks. It was a sad day. Of the 26 people in her crew, only three lived.",
+    "But people tell something else as well. There were swans on the ship. They reached the river, and there they stayed.",
+    "For many years there were swans on the Kromme. Did they really come from the ship? Nobody knows for certain."
+   ],
+   "feite": [
+    "She was wrecked in 1859 near the mouth of the Kromme River.",
+    "The exact day is not certain. Some reports say 20 April, others 26 April.",
+    "Some sources tell the swan story as fact. Another calls it something that people believe.",
+    "The swans have since disappeared from the river.",
+    "According to the museum, some of her anchors can be seen at the museum and in the anchor garden at Cape St Francis."
+   ],
+   "duik": [
+    "A bag of rice. The whole ship was loaded with it.",
+    "A swan’s feather. The story says the swans reached the river and stayed.",
+    "A street sign. A street here is called Lady Heal. That is a spelling mistake: the ship was the Lady Head!"
+   ]
+  },
+  "lyngenfjord": {
+   "kop": "The bridge of planks",
+   "kort": "Her passengers walked off the wreck over a bridge of planks.",
+   "storie": [
+    "In January 1938 a Norwegian ship, the Lyngenfjord, was sailing from France to Madagascar.",
+    "Near Cape St Francis she ran onto the rocks.",
+    "She lay so close to land that the rescuers could make a bridge of planks. That is how the passengers got off.",
+    "The sea broke the ship to pieces, but nobody died."
+   ],
+   "feite": [
+    "She was wrecked on 14 January 1938.",
+    "The sources disagree about the weather. One says thick fog, the other a storm.",
+    "She carried cement, wood and strong drink. Most of it was saved, but not the drink.",
+    "She was already 25 years old. She was built in 1913."
+   ],
+   "duik": [
+    "Planks. The rescuers made a bridge with planks like these.",
+    "A bag of cement. The ship was carrying cement to Madagascar.",
+    "A propeller. A diver who worked at the wreck in 1980 found two of them."
+   ]
+  },
+  "eliza-alice": {
+   "kop": "The pull you cannot see",
+   "kort": "She came all the way from Sweden, and was nearly there.",
+   "storie": [
+    "The Eliza and Alice was a sailing ship. In 1870 she was on her way from Sweden, in the cold north, to Algoa Bay.",
+    "She was nearly there. But the sea has currents: water that flows like a river, and that you cannot see from above.",
+    "The current pulled her towards the land, and she was wrecked.",
+    "Her big anchors were saved. Today they stand on dry land at Cape St Francis."
+   ],
+   "feite": [
+    "She was a barque, a sailing ship with three masts or more, and was wrecked in 1870.",
+    "She was one of several ships that the currents here pulled towards the shore.",
+    "One source says that nobody died.",
+    "The same source calls her Liza and Alice, without the E."
+   ],
+   "duik": [
+    "An anchor! You can see the real ones at Cape St Francis.",
+    "A compass. She came from Sweden and was on her way to Algoa Bay, where Gqeberha is today.",
+    "A name board. Was she Eliza or Liza? The sources spell it differently."
+   ]
+  },
+  "suffolk": {
+   "kop": "The ship full of horses",
+   "kort": "About 900 horses were on board, on their way to a war.",
+   "storie": [
+    "In 1900 there was a war in South Africa. A big steamship, the SS Suffolk, was bringing about 900 horses to it.",
+    "At twenty past three in the morning she hit the rocks. Another ship, the Lake Erie, came and saved the people.",
+    "The horses were let loose so that they could try to swim to land. Sadly, they did not make it.",
+    "The horses never chose the war. That is why we remember them too."
+   ],
+   "feite": [
+    "She was wrecked near Cape St Francis on 24 September 1900, during the Anglo-Boer War.",
+    "The sources do not agree on the number of horses. Two say 900, another says 930.",
+    "One source says that a single horse survived. Another says that none did.",
+    "Afterwards a court took away the captain’s licence for six months."
+   ],
+   "duik": [
+    "A clock. The ship hit the rocks at about twenty past three in the morning.",
+    "A lifebuoy. The Lake Erie saved the people and took them to Port Elizabeth, now called Gqeberha.",
+    "A horseshoe. We remember the horses."
+   ]
+  },
+  "helmspey": {
+   "kop": "The Helmspey and the minesweepers",
+   "kort": "Who keeps ships safe in a war?",
+   "storie": [
+    "In the Second World War ships carried food and goods along our coast. German submarines, called U-boats, hunted them.",
+    "On 11 February 1943 the British ship Helmspey was carrying tea, rubber and ore. About 18 km south of Cape St Francis the U-boat U-516 sank her with a torpedo.",
+    "A fast rescue boat of the South African Air Force picked up the survivors and brought them to Port Elizabeth.",
+    "Five of the 46 people on board died. We remember them.",
+    "There was another danger: mines, bombs that wait under the water. Small ships from Port Elizabeth and other harbours searched for them. They were the minesweepers."
+   ],
+   "feite": [
+    "The Helmspey was about 18 km south of Cape St Francis when U-516 sank her on 11 February 1943.",
+    "There were 46 people on board. Four died at sea and one later in hospital.",
+    "Six days later another U-boat, U-182, sank the Llanashe, also south of Cape St Francis. Only nine of the 42 people were saved, after 11 days at sea.",
+    "In the sources we read, U-boats did not lay the mines here. Ordinary German ships did, near Cape Town and Cape Agulhas.",
+    "Port Elizabeth had two minesweepers at the start. We found no source that says there were mines in Algoa Bay.",
+    "The first minesweepers were not warships. Many were whale catchers and fishing boats that had been changed."
+   ],
+   "kenteken": [
+    "Minesweeper",
+    "Minesweepers think before every step. They make the way safe for the people who come after them."
+   ]
   }
+ }
 }

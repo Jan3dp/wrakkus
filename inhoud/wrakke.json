@@ -1,33 +1,669 @@
 {
-  "bronne": {
-    "kromme": ["St Francis Kromme Enviro-Trust", "https://stfranciskrommetrust.co.za/coastal-treasure/shipwrecks-in-the-greater-st-francis-bay-area/"],
-    "chokka": ["Chokka Trail", "https://chokkatrail.co.za/rates/shipwrecks-en-route/"],
-    "csf": ["Cape St Francis Resort", "https://www.capestfrancis.co.za/cape-st-francis-history"],
-    "news24": ["News24, 2015", "https://www.news24.com/News24/Visit-Seal-Point-Lighthouse-and-shipwrecks-20150916"],
-    "times": ["The Times, 1867", "https://pdavis.nl/Times.php?id=1843"],
-    "wiki": ["Wikipedia", "https://en.wikipedia.org/wiki/SS_Suffolk_(1899)"],
-    "mq": ["MaritimeQuest", "https://maritimequest.com/daily_event_archive/2010/09_sept/24_ss_suffolk_1899.htm"],
-    "noorweg": ["Lurie Norway blog", "https://lurienorway.blogspot.com/2020/01/the-wreck-of-ss-lyngenfjord.html"],
-    "blog": ["sa-nam-news blog", "https://sa-nam-news.blogspot.com/search/label/St%20Francis%20Bay?m=0"]
-  },
-  "wrakke": [
-    { "id": "osprey", "naam": "HMS Osprey", "jaar": 1867, "soort": "stoom",
-      "feite": [["kromme", "news24"], ["kromme", "news24"], ["times"], ["times"]],
-      "duik": [["ketel", 24, 72, ["kromme", "csf", "news24"]], ["spyker", 58, 84, ["kromme"]], ["kanon", 83, 66, ["kromme"]]] },
-    { "id": "cape-recife", "naam": "Cape Recife", "jaar": 1929, "soort": "stoom",
-      "feite": [["chokka"], ["kromme"], ["kromme", "chokka"], ["chokka", "news24"]],
-      "duik": [["lantern", 78, 80, ["chokka"]], ["skroef", 14, 62, ["kromme", "news24"]], ["plaat", 48, 85, ["chokka", "news24"]]] },
-    { "id": "lady-head", "naam": "Lady Head", "jaar": 1859, "soort": "seil",
-      "feite": [["kromme", "chokka"], ["blog"], ["kromme", "chokka", "blog"], ["kromme"]],
-      "duik": [["rys", 40, 83, ["kromme", "chokka"]], ["veer", 72, 40, ["kromme", "chokka", "blog"]], ["straat", 86, 76, ["kromme", "chokka", "csf"]]] },
-    { "id": "lyngenfjord", "naam": "Lyngenfjord", "jaar": 1938, "soort": "stoom",
-      "feite": [["noorweg"], ["chokka", "noorweg"], ["noorweg"], ["noorweg"]],
-      "duik": [["planke", 66, 84, ["chokka"]], ["sement", 30, 82, ["noorweg"]], ["skroef", 13, 60, ["noorweg"]]] },
-    { "id": "eliza-alice", "naam": "Eliza and Alice", "jaar": 1870, "soort": "seil",
-      "feite": [["kromme"], ["kromme"], ["news24"], ["news24"]],
-      "duik": [["anker", 20, 74, ["kromme", "csf"]], ["kompas", 54, 85, ["kromme"]], ["naambord", 82, 72, ["news24"]]] },
-    { "id": "suffolk", "naam": "SS Suffolk", "jaar": 1900, "soort": "stoom",
-      "feite": [["wiki", "mq"], ["chokka", "mq", "wiki"], ["chokka", "wiki"], ["wiki"]],
-      "duik": [["horlosie", 30, 82, ["wiki"]], ["boei", 76, 45, ["wiki", "mq"]], ["hoefyster", 60, 86, ["chokka", "wiki"]]] }
+ "bronne": {
+  "kromme": [
+   "St Francis Kromme Enviro-Trust",
+   "https://stfranciskrommetrust.co.za/coastal-treasure/shipwrecks-in-the-greater-st-francis-bay-area/"
+  ],
+  "chokka": [
+   "Chokka Trail",
+   "https://chokkatrail.co.za/rates/shipwrecks-en-route/"
+  ],
+  "csf": [
+   "Cape St Francis Resort",
+   "https://www.capestfrancis.co.za/cape-st-francis-history"
+  ],
+  "news24": [
+   "News24, 2015",
+   "https://www.news24.com/News24/Visit-Seal-Point-Lighthouse-and-shipwrecks-20150916"
+  ],
+  "times": [
+   "The Times, 1867",
+   "https://pdavis.nl/Times.php?id=1843"
+  ],
+  "wiki": [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/SS_Suffolk_(1899)"
+  ],
+  "mq": [
+   "MaritimeQuest",
+   "https://maritimequest.com/daily_event_archive/2010/09_sept/24_ss_suffolk_1899.htm"
+  ],
+  "noorweg": [
+   "Lurie Norway blog",
+   "https://lurienorway.blogspot.com/2020/01/the-wreck-of-ss-lyngenfjord.html"
+  ],
+  "blog": [
+   "sa-nam-news blog",
+   "https://sa-nam-news.blogspot.com/search/label/St%20Francis%20Bay?m=0"
+  ],
+  "museum": [
+   "Shipwreck museum display, St Francis Bay"
+  ],
+  "navypedia": [
+   "Navypedia",
+   "https://www.navypedia.org/ships/uk/brit_of_vigilant.htm"
+  ],
+  "wik68": [
+   "Wikipedia, 68-pounder gun",
+   "https://en.wikipedia.org/wiki/68-pounder_gun"
+  ],
+  "wikvloot": [
+   "Wikipedia, Naval artillery",
+   "https://en.wikipedia.org/wiki/Naval_artillery_in_the_Age_of_Sail"
+  ],
+  "portaal": [
+   "The Heritage Portal",
+   "https://www.theheritageportal.co.za/article/south-african-maritime-catastrophe-photographed"
+  ],
+  "firefly": [
+   "Firefly Africa",
+   "https://fireflyafrica.co.za/the-great-gale-memorial-in-south-end-cemetery/"
+  ],
+  "saho1902": [
+   "SA History Online, 1902",
+   "https://sahistory.org.za/dated-event/one-worst-winter-storms-ever-eighteen-ships-are-wrecked-algoa-bay-port-elizabeth-and"
+  ],
+  "nps": [
+   "US National Park Service",
+   "https://www.nps.gov/caha/learn/historyculture/breechesbuoy.htm"
+  ],
+  "saho": [
+   "SA History Online",
+   "https://sahistory.org.za/place/sacramento-cannon-cape-recife"
+  ],
+  "shiplib": [
+   "ShipLib",
+   "https://www.shiplib.org/portugal-uch/santissimo-sacramento-1647"
+  ],
+  "roete": [
+   "Sacramento Trail leaflet",
+   "https://www.nelsonmandelabay.gov.za/datarepository/documents/JOsPW_Sacramento%20Trail.pdf"
+  ],
+  "kanonne": [
+   "The Casual Observer",
+   "https://thecasualobserver.co.za/port-elizabeth-of-yore-the-mystery-cannons-near-schoenmakerskop/"
+  ],
+  "citizen": [
+   "The Citizen, 2026",
+   "https://www.citizen.co.za/travel/new-shipwreck-museum-recalls-southern-coastlines-legacy/"
+  ],
+  "zeepaard": [
+   "The Casual Observer, Zeepaard",
+   "https://thecasualobserver.co.za/port-elizabeth-yore-sinking-zeepaard/"
+  ],
+  "mass": [
+   "Dutch heritage agency (MaSS)",
+   "https://mass.cultureelerfgoed.nl/zeepaard-1819"
+  ],
+  "lys1867": [
+   "Wikipedia, October 1867",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_October_1867"
+  ],
+  "koerant": [
+   "Newspapers of 1867",
+   "https://warshipsresearch.blogspot.com/2012/03/loss-of-british-transport-bosphorus.html"
+  ],
+  "vuurtoring": [
+   "The Heritage Portal, lighthouse",
+   "https://www.theheritageportal.co.za/article/short-history-cape-st-francis-lighthouse"
+  ],
+  "gss": [
+   "Wikipedia, General Screw Company",
+   "https://en.wikipedia.org/wiki/General_Screw_Steam_Shipping_Company"
+  ],
+  "wonders": [
+   "Shipping Wonders of the World",
+   "https://shippingwondersoftheworld.com/trunk_engines.html"
+  ],
+  "helmspey": [
+   "uboat.net, Helmspey",
+   "https://uboat.net/allies/merchants/ship/2652.html"
+  ],
+  "llanashe": [
+   "uboat.net, Llanashe",
+   "https://uboat.net/allies/merchants/ship/2656.html"
+  ],
+  "mynveers": [
+   "Scientia Militaria, minesweepers",
+   "https://scientiamilitaria.journals.ac.za/pub/article/download/333/370"
+  ],
+  "delville": [
+   "Delville Wood, South African Navy",
+   "https://www.delvillewood.com/navy.htm"
+  ],
+  "kaapmyne": [
+   "The Heritage Portal, mines",
+   "https://www.theheritageportal.co.za/node/5535"
+  ],
+  "mynleer": [
+   "Ahoy, Doggerbank",
+   "https://ahoy.tk-jk.net/macslog/TheAuxiliaryGermanMinelay.html"
   ]
+ },
+ "wrakke": [
+  {
+   "id": "sacramento",
+   "kenteken": true,
+   "naam": "Santissimo Sacramento",
+   "jaar": 1647,
+   "groep": "museum",
+   "soort": "seil",
+   "feite": [
+    [
+     "saho"
+    ],
+    [
+     "saho",
+     "shiplib"
+    ],
+    [
+     "kanonne",
+     "shiplib"
+    ],
+    [
+     "roete",
+     "shiplib"
+    ],
+    [
+     "shiplib",
+     "citizen",
+     "museum"
+    ]
+   ],
+   "bord": [
+    [
+     "museum"
+    ],
+    [
+     "shiplib"
+    ],
+    []
+   ]
+  },
+  {
+   "id": "zeepaard",
+   "kenteken": true,
+   "soort": "seil",
+   "naam": "Zeepaard",
+   "jaar": 1823,
+   "groep": "museum",
+   "feite": [
+    [
+     "zeepaard"
+    ],
+    [
+     "zeepaard",
+     "mass"
+    ],
+    [
+     "zeepaard"
+    ],
+    [
+     "zeepaard",
+     "museum"
+    ],
+    [
+     "zeepaard"
+    ]
+   ],
+   "leidrade": [
+    [],
+    [
+     "zeepaard"
+    ],
+    [
+     "museum"
+    ]
+   ]
+  },
+  {
+   "id": "osprey",
+   "kenteken": true,
+   "naam": "HMS Osprey",
+   "jaar": 1867,
+   "groep": "museum",
+   "soort": "stoom",
+   "feite": [
+    [
+     "kromme",
+     "news24"
+    ],
+    [
+     "kromme",
+     "news24"
+    ],
+    [
+     "times"
+    ],
+    [
+     "times"
+    ],
+    [
+     "museum"
+    ],
+    [
+     "museum",
+     "navypedia"
+    ]
+   ],
+   "kanon": [
+    [
+     "wik68"
+    ],
+    [
+     "wik68"
+    ],
+    [
+     "wikvloot"
+    ]
+   ],
+   "duik": [
+    [
+     "ketel",
+     24,
+     72,
+     [
+      "kromme",
+      "csf",
+      "news24"
+     ]
+    ],
+    [
+     "spyker",
+     58,
+     84,
+     [
+      "kromme"
+     ]
+    ],
+    [
+     "kanon",
+     83,
+     66,
+     [
+      "kromme"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bosphorus",
+   "kenteken": true,
+   "soort": "stoom",
+   "naam": "SS Bosphorus",
+   "jaar": 1867,
+   "groep": "museum",
+   "feite": [
+    [
+     "lys1867",
+     "koerant",
+     "vuurtoring"
+    ],
+    [
+     "lys1867",
+     "koerant"
+    ],
+    [
+     "gss"
+    ],
+    [
+     "museum"
+    ],
+    [
+     "wonders"
+    ],
+    [
+     "koerant"
+    ]
+   ],
+   "ratte": [
+    [],
+    [],
+    [
+     "museum",
+     "wonders"
+    ]
+   ]
+  },
+  {
+   "id": "storm-1902",
+   "kenteken": true,
+   "soek": false,
+   "jaar": 1902,
+   "groep": "museum",
+   "feite": [
+    [
+     "portaal",
+     "firefly"
+    ],
+    [
+     "portaal",
+     "saho1902",
+     "firefly"
+    ],
+    [
+     "museum",
+     "portaal"
+    ],
+    [
+     "museum"
+    ],
+    [
+     "portaal",
+     "firefly"
+    ]
+   ],
+   "redding": [
+    [
+     "nps"
+    ],
+    [
+     "museum",
+     "nps"
+    ],
+    [
+     "portaal"
+    ]
+   ]
+  },
+  {
+   "id": "lady-head",
+   "naam": "Lady Head",
+   "jaar": 1859,
+   "groep": "museum",
+   "soort": "seil",
+   "feite": [
+    [
+     "kromme",
+     "chokka"
+    ],
+    [
+     "blog"
+    ],
+    [
+     "kromme",
+     "chokka",
+     "blog"
+    ],
+    [
+     "kromme"
+    ],
+    [
+     "museum"
+    ]
+   ],
+   "duik": [
+    [
+     "rys",
+     40,
+     83,
+     [
+      "kromme",
+      "chokka"
+     ]
+    ],
+    [
+     "veer",
+     72,
+     40,
+     [
+      "kromme",
+      "chokka",
+      "blog"
+     ]
+    ],
+    [
+     "straat",
+     86,
+     76,
+     [
+      "kromme",
+      "chokka",
+      "csf"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "helmspey",
+   "kenteken": true,
+   "soort": "stoom",
+   "soek": false,
+   "naam": "SS Helmspey",
+   "jaar": 1943,
+   "groep": "kus",
+   "feite": [
+    [
+     "helmspey"
+    ],
+    [
+     "helmspey"
+    ],
+    [
+     "llanashe"
+    ],
+    [
+     "kaapmyne",
+     "mynleer"
+    ],
+    [
+     "mynveers"
+    ],
+    [
+     "delville"
+    ]
+   ],
+   "myne": [
+    [
+     "mynveers"
+    ],
+    [
+     "delville"
+    ],
+    [
+     "delville"
+    ]
+   ]
+  },
+  {
+   "id": "cape-recife",
+   "naam": "Cape Recife",
+   "jaar": 1929,
+   "groep": "kus",
+   "soort": "stoom",
+   "feite": [
+    [
+     "chokka"
+    ],
+    [
+     "kromme"
+    ],
+    [
+     "kromme",
+     "chokka"
+    ],
+    [
+     "chokka",
+     "news24"
+    ]
+   ],
+   "duik": [
+    [
+     "lantern",
+     78,
+     80,
+     [
+      "chokka"
+     ]
+    ],
+    [
+     "skroef",
+     14,
+     62,
+     [
+      "kromme",
+      "news24"
+     ]
+    ],
+    [
+     "plaat",
+     48,
+     85,
+     [
+      "chokka",
+      "news24"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "lyngenfjord",
+   "naam": "Lyngenfjord",
+   "jaar": 1938,
+   "groep": "kus",
+   "soort": "stoom",
+   "feite": [
+    [
+     "noorweg"
+    ],
+    [
+     "chokka",
+     "noorweg"
+    ],
+    [
+     "noorweg"
+    ],
+    [
+     "noorweg"
+    ]
+   ],
+   "duik": [
+    [
+     "planke",
+     66,
+     84,
+     [
+      "chokka"
+     ]
+    ],
+    [
+     "sement",
+     30,
+     82,
+     [
+      "noorweg"
+     ]
+    ],
+    [
+     "skroef",
+     13,
+     60,
+     [
+      "noorweg"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "eliza-alice",
+   "naam": "Eliza and Alice",
+   "jaar": 1870,
+   "groep": "kus",
+   "soort": "seil",
+   "feite": [
+    [
+     "kromme"
+    ],
+    [
+     "kromme"
+    ],
+    [
+     "news24"
+    ],
+    [
+     "news24"
+    ]
+   ],
+   "duik": [
+    [
+     "anker",
+     20,
+     74,
+     [
+      "kromme",
+      "csf"
+     ]
+    ],
+    [
+     "kompas",
+     54,
+     85,
+     [
+      "kromme"
+     ]
+    ],
+    [
+     "naambord",
+     82,
+     72,
+     [
+      "news24"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "suffolk",
+   "naam": "SS Suffolk",
+   "jaar": 1900,
+   "groep": "kus",
+   "soort": "stoom",
+   "feite": [
+    [
+     "wiki",
+     "mq"
+    ],
+    [
+     "chokka",
+     "mq",
+     "wiki"
+    ],
+    [
+     "chokka",
+     "wiki"
+    ],
+    [
+     "wiki"
+    ]
+   ],
+   "duik": [
+    [
+     "horlosie",
+     30,
+     82,
+     [
+      "wiki"
+     ]
+    ],
+    [
+     "boei",
+     76,
+     45,
+     [
+      "wiki",
+      "mq"
+     ]
+    ],
+    [
+     "hoefyster",
+     60,
+     86,
+     [
+      "chokka",
+      "wiki"
+     ]
+    ]
+   ]
+  }
+ ]
 }

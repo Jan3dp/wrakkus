@@ -1,4 +1,4 @@
-// Oorgeneem uit Ons Helde v11.11. Die woorde kom hier uit taal/<kode>.json; gee altyd al vyf.
+// Oorgeneem uit Ons Helde v11.11. Die woorde kom hier uit taal/<kode>.json; gee dit altyd in elke taal.
 // Een gedeelde raam vir ’n speletjie oor die hele skerm. In die storie staan net ’n kaart met ’n Begin-knoppie.
 // Dit weet niks van stories nie: gee enige speletjie se elemente, ’n prent en die woorde, dan werk dit ook op ’n ander bladsy.
 // Ons gebruik ’n laag oor die bladsy (<dialog>), nie die blaaier se eie volskerm nie: dié werk nie op ’n iPhone nie.
@@ -17,7 +17,7 @@ const WOORDE = {}; // begin, resume, again, back, close
 export function volspel({ kop = null, inhoud, prent, woorde, etiket = null, opskrif = null, eers = null, stop = () => {} }) {
   const W = { ...WOORDE, ...woorde };
   const id = `volspel-${tel += 1}`;
-  const teken = el("span", { class: "teken" }), sê = el("span", { text: W.begin });
+  const teken = el("span", { class: "teken" }), sê = el("span", { class: "sr", text: W.begin });
   teken.innerHTML = SPEEL;
   const begin = el("button", { class: "groot beginspel", type: "button", "aria-label": `${W.begin}: ${W.title}` }, teken, sê);
   const kaart = el("div", { class: "spelkaart" }, prent,

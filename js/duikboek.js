@@ -3,6 +3,7 @@
 // Alles bly net op die foon self: duikboek:gevind en duikboek:stempels.
 import { el, goedprent, kenteken, lees, skildery, stoor } from "./gedeel.js";
 import { duiker } from "./duiker.js";
+import { ikoonknop } from "./ikone.js";
 import { vul } from "./taal.js";
 import { volspel } from "./volspel.js";
 
@@ -49,10 +50,12 @@ export function duikboek({ T, data, kode = null, bronne, hou }) {
     penning.replaceChildren(kenteken("duiker"), el("div", {}, el("h2", { text: p[0] }), el("p", { role: "status", text: alles ? p[2] : p[1] })));
   }
   const knop = (teks, klas, doen) => { const k = el("button", { class: klas, type: "button", text: teks }); k.addEventListener("click", doen); return k; };
-  /** Een ding se bladsy. x is null as die kode verkeerd is. sopas: dit is nou net gestempel. */
-  function maakOop(x, sopas = false) {
+  const raaisel = (t) => t.leidraad.replace(/\s[^.!?]*[.!?]$/, ""); // sonder die laaste sin, wat sê waar in die museum
+  const volgende = (ry) => { const k = ikoonknop("speel", `${B.nog} (${ry.length})`); k.append(el("span", { text: String(ry.length), "aria-hidden": "true" })); k.addEventListener("click", () => maakOop(ry[0], true, ry.slice(1))); return k; };
+  /** Een ding se bladsy. x is null as die kode verkeerd is. sopas: dit is nou net gestempel of gevind. ry: nuwe vondse wat hierna kom. */
+  function maakOop(x, sopas = false, ry = []) {
     const t = x && B.goed[x.id], kry = x && het(x.id), kleur = x && oop(x.id), maakof = data.kaste === "demo" && kry && !kleur;
-    const teks = !x ? [el("p", { text: B.onbekend })] : !kry ? [el("p", { text: B.leeglang })]
+    const teks = !x ? [el("p", { text: B.onbekend })] : !kry ? [kaste ? null : el("p", { class: "leidraad", text: raaisel(t) }), el("p", { text: B.leeglang })]
       : kleur ? [el("p", { text: t.storie }), bronne(x.bronne, data.bronne), el("p", {}, el("a", { href: `#${x.skip}`, text: B.storie }))]
         : [el("p", { class: "leidraad", text: t.leidraad }), el("p", { text: B.soek })];
     blad.classList.toggle("sopas", sopas);
@@ -61,7 +64,8 @@ export function duikboek({ T, data, kode = null, bronne, hou }) {
       el("h2", { id: "dingkop", tabindex: -1, text: !x ? B.titel : kry ? t.naam : B.leeg }), ...teks,
       maakof && el("p", { class: "nota", text: B.demo }),
       el("div", { class: "knopry" }, maakof ? knop(B.maakof, "groot", () => { by("stempels", [x.id]); wys(); maakOop(x, true); }) : null,
-        sopas && !lees("sterre:duiker") ? knop(B.duik, "groot", () => { blad.close(); kaart.querySelector(".beginspel").click(); }) : null,
+        ry.length ? volgende(ry) : null,
+        kaste && sopas && !lees("sterre:duiker") ? knop(B.duik, "groot", () => { blad.close(); kaart.querySelector(".beginspel").click(); }) : null,
         knop(B.toe, "groot lig", () => blad.close())),
     ].filter(Boolean));
     if (!blad.open) blad.showModal();
@@ -71,7 +75,8 @@ export function duikboek({ T, data, kode = null, bronne, hou }) {
   wys();
   kaart.querySelector("dialog").addEventListener("close", () => { // wys dadelik wat nuut in die boek is
     wys(nuut);
-    if (nuut.length) setTimeout(() => boek.scrollIntoView({ block: "start" }), 260);
+    const ry = kaste ? [] : goed.filter((x) => nuut.includes(x.id)); // sonder stempels is die ware storie self die beloning: blaai dadelik deur wat nuut is
+    if (nuut.length) setTimeout(() => { boek.scrollIntoView({ block: "start" }); if (ry.length && blad.isConnected) maakOop(ry[0], true, ry.slice(1)); }, 260);
     nuut = [];
   });
   if (kode && kaste) {

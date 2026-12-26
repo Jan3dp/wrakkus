@@ -706,7 +706,7 @@
  "duikboek": {
   "titel": "The diver’s book",
   "binne": "My finds",
-  "onder": "Dive to an old wreck. What you find there goes into your book.",
+  "onder": "Dive to an old wreck. Everything you find has a true story.",
   "wrak": "The wreck in the game is made up, but the things come from real ships. Real ones lie in the shipwreck museum in St Francis.",
   "tel": "{n} of {m} found",
   "stempels": "{n} of {m} stamps",
@@ -714,7 +714,7 @@
   "grys": "Found. No stamp yet.",
   "stempel": "Found in the museum",
   "soek": "Find this object in the museum and scan the code at its case. Then you get the colour, a gold stamp and the true story.",
-  "leeglang": "This page is still empty. Dive again, and see what you find.",
+  "leeglang": "This page is still empty. Can you guess what it is? Dive, and see if you find it.",
   "maakof": "Pretend to scan",
   "demo": "This is a demo. The museum has not joined in yet, and there are no codes at the cases yet.",
   "storie": "Read the ship’s story",
@@ -762,7 +762,8 @@
     "leidraad": "A rope runs over my wheel, and then heavy things feel lighter. Look for me at the Zeepaard.",
     "storie": "With ropes and pulleys, sailors could pull heavy things more easily. The museum has only the frame of this pulley. We added the wooden wheel in the picture."
    }
-  }
+  },
+  "nog": "Next find"
  },
  "nog": "More ships"
 }

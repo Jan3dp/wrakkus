@@ -368,3 +368,5 @@ html.speloop { overflow: hidden; }
   .sopas .stempel { animation: stempel .45s .75s backwards cubic-bezier(.3, 1.5, .5, 1); } @keyframes stempel { from { transform: scale(3.2) rotate(20deg); opacity: 0; } }
   .sopas .grootding img { animation: kleurin 1.1s .1s backwards; } @keyframes kleurin { from { filter: grayscale(1) sepia(.35) contrast(.72) brightness(1.22); opacity: .72; } }
 }
+
+.boekblad .ikoonknop { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; } .boekblad .ikoonknop > span:last-child { font: 700 1.3rem/1 Rokkitt, Rockwell, serif; }

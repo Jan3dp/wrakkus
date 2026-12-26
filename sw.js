@@ -1,7 +1,7 @@
 // Die hele werf is klein, so alles word met die eerste besoek gebêre en werk dan sonder internet.
 // Ons deel die adres met Ons Helde: raak net aan kasse wat met "skeepswrakke:" begin.
 // Verhoog WEERGAWE as LÊERS verander.
-const VOOR = "skeepswrakke:", WEERGAWE = "0.15", KAS = VOOR + WEERGAWE;
+const VOOR = "skeepswrakke:", WEERGAWE = "0.16", KAS = VOOR + WEERGAWE;
 const LÊERS = [
   "index.html",
   "manifest.webmanifest",

@@ -706,7 +706,7 @@
  "duikboek": {
   "titel": "Die duikersboek",
   "binne": "My vondse",
-  "onder": "Duik na ’n ou wrak. Wat jy daar kry, kom in jou boek.",
+  "onder": "Duik na ’n ou wrak. Elke ding wat jy vind, het ’n ware storie.",
   "wrak": "Die wrak in die speletjie is uitgedink, maar die dinge kom van regte skepe. Regtes lê in die skeepswrakmuseum in St Francis.",
   "tel": "{n} van {m} gevind",
   "stempels": "{n} van {m} stempels",
@@ -714,7 +714,7 @@
   "grys": "Gevind. Nog geen stempel nie.",
   "stempel": "In die museum gevind",
   "soek": "Kry hierdie ding in die museum en skandeer die kode by sy kas. Dan kry jy die kleur, ’n goue stempel en die ware storie.",
-  "leeglang": "Hierdie bladsy is nog leeg. Duik weer, en kyk wat jy kry.",
+  "leeglang": "Hierdie bladsy is nog leeg. Kan jy raai wat dit is? Duik, en kyk of jy dit kry.",
   "maakof": "Maak of jy skandeer",
   "demo": "Dit is ’n demo. Die museum het nog nie hieraan meegedoen nie, en daar is nog geen kodes by die kaste nie.",
   "storie": "Lees die skip se storie",
@@ -762,7 +762,8 @@
     "leidraad": "’n Tou loop oor my wiel, en dan voel swaar goed ligter. Soek my by die Zeepaard.",
     "storie": "Met toue en katrolle kon matrose swaar goed makliker trek. In die museum is net die raam van hierdie katrol. Die houtwiel op die prent het ons bygesit."
    }
-  }
+  },
+  "nog": "Volgende vonds"
  },
  "nog": "Nog skepe"
 }

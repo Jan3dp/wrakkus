@@ -1,11 +1,12 @@
 // Die reëls van die wrak-soektog, sonder enige skerm, sodat dit apart getoets kan word.
 // Wrakke lê reguit, en raak nooit aan mekaar nie, ook nie skuins nie. Hulle lê elke keer op ’n nuwe plek:
 // die rooster is nie ’n regte kaart nie en wys nooit waar ’n wrak werklik lê nie.
-// lewens: hoeveel keer jy mag mis raai. terug: hoeveel lewens jy by elke hele wrak kry.
+// Tussen die wrakke lê seemyne, en niks wys waar nie. Oop water kos niks, ’n myn kos ’n lewe. Net die eerste blok is altyd veilig.
+// Sien sim3.mjs: wie net alles tik, wen omtrent 3 uit 10 keer op die maklike vlak en byna nooit op die ander nie.
 export const VLAKKE = {
-  klein: { n: 6, lengtes: [4, 3, 2], lewens: 8, terug: 2 },
-  medium: { n: 8, lengtes: [5, 4, 3, 3, 2], lewens: 8, terug: 3 },
-  groot: { n: 10, lengtes: [5, 4, 3, 3, 2], lewens: 14, terug: 3 },
+  klein: { n: 6, lengtes: [4, 3, 2], myne: 8, lewens: 4 },
+  medium: { n: 8, lengtes: [5, 4, 3, 3, 2], myne: 11, lewens: 4 },
+  groot: { n: 10, lengtes: [5, 4, 3, 3, 2], myne: 13, lewens: 5 },
 };
 
 export function skommel(ry, kans = Math.random) {
@@ -34,32 +35,35 @@ export function plaas(n, lengtes, kans = Math.random) {
 }
 
 export function maakSpel(vlak, kans = Math.random) {
-  const { n, lengtes, lewens, terug } = VLAKKE[vlak];
-  return spelMet(n, plaas(n, lengtes, kans), lewens, terug);
+  const { n, lengtes, lewens, myne } = VLAKKE[vlak];
+  return spelMet(n, plaas(n, lengtes, kans), lewens, myne, null, kans);
 }
-/** Die oefening: een wrak op ’n vaste plek, en die blokke wat die speler een vir een moet raak. */
-export const maakOefening = () => ({ ...spelMet(4, [{ selle: [9, 10], af: false }], 5, 0), pad: [4, 9, 10] });
+/** Die oefening: een wrak en een myn, elk op ’n vaste plek, en die blokke wat die speler een vir een moet raak. */
+export const maakOefening = () => ({ ...spelMet(4, [{ selle: [9, 10], af: false }], 3, 1, new Set([3])), pad: [4, 3, 9, 10] });
 
-function spelMet(n, wrakke, lewens, terug) {
-  const oop = new Set();
+function spelMet(n, wrakke, lewens, aantal, vas = null, kans = Math.random) {
+  const oop = new Set(), geraak = new Set();
+  let myne = vas;
   const heel = (w) => w.selle.every((s) => oop.has(s));
   const by = (s) => wrakke.findIndex((w) => w.selle.includes(s));
+  const alle = Array.from({ length: n * n }, (_, i) => i);
   return {
-    n, wrakke, oop, by, heel, lewens, terug,
+    n, wrakke, oop, geraak, by, heel, lewens,
     beurte: 0,
+    isMyn: (s) => Boolean(myne?.has(s)),
     klaar: () => wrakke.every(heel),
-    verloor() { return this.lewens < 1 && !this.klaar(); },
-    /** Gee null as die blok reeds oop is, anders { wrak, heel }. Die blokke om ’n klaar wrak gaan vanself oop. */
+    verloor() { return this.lewens < 1; },
+    /** Gee null as die blok reeds oop is, anders { wrak, heel, myn }. Die blokke om ’n klaar wrak gaan vanself oop, en ’n myn daar kos niks. */
     soek(s) {
       if (oop.has(s) || this.verloor()) return null;
+      myne ??= new Set(skommel(alle.filter((x) => by(x) < 0 && x !== s), kans).slice(0, aantal));
       oop.add(s);
       this.beurte += 1;
+      if (myne.has(s)) { geraak.add(s); this.lewens -= 1; return { wrak: -1, heel: false, myn: true }; }
       const i = by(s);
-      if (i < 0) this.lewens -= 1;
-      if (i < 0 || !heel(wrakke[i])) return { wrak: i, heel: false };
-      this.lewens += terug;
-      for (let x = 0; x < n * n; x++) if (wrakke[i].selle.some((a) => ver(n, a, x) === 1)) oop.add(x);
-      return { wrak: i, heel: true };
+      if (i < 0 || !heel(wrakke[i])) return { wrak: i, heel: false, myn: false };
+      for (const x of alle) if (wrakke[i].selle.some((a) => ver(n, a, x) === 1)) oop.add(x);
+      return { wrak: i, heel: true, myn: false };
     },
   };
 }

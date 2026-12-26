@@ -2,7 +2,7 @@
 // Is die kanse op, spoel die skerwe weg. Daar is geen horlosie nie. Met die sleutelbord tel net die hulp, want elke stap is ’n los.
 import { el } from "./gedeel.js";
 import { breek, C, f, R, rng } from "./bordprent.js";
-import { ikoonknop, vlakpil } from "./ikone.js";
+import { ikoon, ikoonknop, vlakpil } from "./ikone.js";
 import { kanse, maakVel, slot } from "./slot.js";
 import { vul } from "./taal.js";
 import * as klank from "./klank.js";
@@ -10,14 +10,14 @@ import * as klank from "./klank.js";
 const NS = "http://www.w3.org/2000/svg";
 const vorm = (n, a = {}, ...kinders) => { const e = document.createElementNS(NS, n); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); e.append(...kinders); return e; };
 // saad: watter breek. spook: hoe sterk die bord deurskyn. draai: skerwe lê gedraai. weg: een skerf ontbreek. kanse: hoeveel foute voor die see hier is.
-const VLAKKE = [{ n: 6, saad: 11, spook: 0.22, kanse: 3 }, { n: 10, saad: 5, spook: 0.1, kanse: 4 }, { n: 16, saad: 23, spook: 0, draai: true, weg: 1, kanse: 6 }];
+const VLAKKE = [{ n: 6, saad: 11, spook: 0.22, kanse: 3 }, { n: 10, saad: 5, spook: 0.1, draai: true, kanse: 4 }, { n: 16, saad: 23, spook: 0, draai: true, weg: 1, kanse: 6 }];
 
 /** T: die woorde. wrak.bord: die bronne by elke vlak se slotsin. bronne(lys): ’n element met die skakels. */
 export function bord({ T, wrak, bronne }) {
   const W = T.bord;
-  let vlak = 0, skerwe = [], plan = null, klaar = false, sleep = null, wag = null, oor = 0;
+  let vlak = 0, skerwe = [], plan = null, klaar = false, sleep = null, wag = null, oor = 0, wysdraai = [];
   const pille = VLAKKE.map((V, i) => {
-    const b = vlakpil(i, vul(W.vlak, { n: V.n - (V.weg ?? 0) }));
+    const b = vlakpil(i, `${T.graad[i]}: ${vul(W.vlak, { n: V.n - (V.weg ?? 0) })}`);
     b.addEventListener("click", () => { vlak = i; bou(); });
     return b;
   });
@@ -47,7 +47,26 @@ export function bord({ T, wrak, bronne }) {
     const { tr, k } = plan, b = tr[2] / k, h = tr[3] / Math.ceil(skerwe.length / k);
     plaas(s, tr[0] + ((s.i % k) + 0.5) * b, tr[1] + (Math.floor(s.i / k) + 0.5) * h, Math.min(0.72, (Math.min(b, h) * 0.47) / s.s), gly);
     s.vang.setAttribute("r", f(Math.min(b, h) / 2 / s.g));
+    if (plan.gekies === s) kies(s);
   }
+  /** Die draai-ikoon sit op die hoek van die skerf wat ’n mens laas aangeraak het. */
+  function kies(s) {
+    plan.gekies = s;
+    plan.draaier.style.display = s && VLAKKE[vlak].draai ? "" : "none";
+    if (!s) return;
+    const [x0, y0, w, h] = plan.tr;
+    plan.draaier.setAttribute("transform", `translate(${f(Math.min(x0 + w - 24, s.x + s.s * s.g * 0.72))} ${f(Math.max(y0 + 22, s.y - s.s * s.g * 0.72))})`);
+    plan.los.append(plan.draaier);
+  }
+  /** Een skerf wieg een keer self heen en weer, sodat ’n mens sonder woorde sien dat skerwe draai. */
+  function wysHoe() {
+    const s = skerwe.find((k) => k.h % 360);
+    kies(s);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    s.e.classList.add("gly");
+    wysdraai = [40, -12, 40, 0].map((h, i) => setTimeout(() => { s.e.style.transform = `translate(${f(s.x)}px,${f(s.y)}px) scale(${s.g.toFixed(3)}) rotate(${s.h + h}deg)`; }, 700 + i * 380));
+  }
+  const stopWys = () => { wysdraai.forEach(clearTimeout); wysdraai = []; };
   function skik() {
     Object.assign(plan, uitleg(skerwe.length));
     sv.setAttribute("viewBox", plan.vb.join(" "));
@@ -75,6 +94,7 @@ export function bord({ T, wrak, bronne }) {
     for (const s of skerwe) if (!s.vas) { s.e.classList.add("gly", "weggespoel"); s.e.removeAttribute("tabindex"); }
     wag = setTimeout(() => wysEinde(true), 1500);
   }
+  const gips = (s) => vorm("g", { class: "gips" }, vorm("path", { d: s.d }), vorm("text", { x: s.cx, y: s.cy, "text-anchor": "middle", "dominant-baseline": "central" }, "✕"));
   function bou() {
     const V = VLAKKE[vlak];
     klaar = false;
@@ -92,10 +112,12 @@ export function bord({ T, wrak, bronne }) {
     st = st.map((s) => [r(), s]).sort((a, b) => a[0] - b[0]).map((a) => a[1]);
     const prent = vorm("g", { id: "bordprent" }, vorm("circle", { cx: C, cy: C, r: R - 1, fill: "#eef3f1" }), vorm("image", { href: "beelde/porselein.webp", x: C - R, y: C - R, width: 2 * R, height: 2 * R }));
     const defs = vorm("defs", {}, prent);
-    plan = { sand: vorm("rect", { class: "sand", width: 5000, height: 5000 }), see: vorm("path", { class: "gety", d: `M-3000 0${"q25 -14 50 0t50 0".repeat(60)}V4000H-3000Z` }), vas: vorm("g"), los: vorm("g") };
+    plan = { weg, sand: vorm("rect", { class: "sand", width: 5000, height: 5000 }), see: vorm("path", { class: "gety", d: `M-3000 0${"q25 -14 50 0t50 0".repeat(60)}V4000H-3000Z` }), vas: vorm("g"), los: vorm("g"), gekies: null, draaier: vorm("g", { class: "draaier", "aria-hidden": "true" }, vorm("circle", { r: 21 })) };
+    plan.draaier.insertAdjacentHTML("beforeend", `<g transform="translate(-14 -14) scale(1.17)">${ikoon("draai").querySelector("svg").innerHTML}</g>`);
+    stopWys();
     sv.replaceChildren(defs, plan.sand, vorm("circle", { class: "plek", cx: C, cy: C, r: R + 4 }));
     if (V.spook) sv.append(vorm("use", { href: "#bordprent", opacity: V.spook }));
-    if (weg) sv.append(vorm("path", { class: "weg", d: weg.d }));
+    if (weg) sv.append(gips(weg)); // soos ’n museum: gewone wit gips waar die stuk weg is
     sv.append(plan.see, plan.vas, plan.los);
     skerwe = st.map((s, i) => {
       defs.append(vorm("clipPath", { id: `skerf${i}` }, vorm("path", { d: s.d })));
@@ -109,20 +131,25 @@ export function bord({ T, wrak, bronne }) {
       return s;
     });
     skik();
-    sê.textContent = V.draai ? W.hoedraai : W.hoe;
+    sê.textContent = V.weg ? W.hoedraai : V.draai ? W.hoetik : W.hoe;
+    kies(null);
+    if (V.draai) wysHoe();
   }
 
   const punt = (ev) => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(sv.getScreenCTM().inverse());
   function vat(ev, s) {
     if (s.vas || klaar || sleep || ev.button) return;
     ev.preventDefault();
+    stopWys();
+    if (plan.gekies && plan.gekies !== s) plaas(plan.gekies, plan.gekies.x, plan.gekies.y, plan.gekies.g, true);
     s.e.focus({ preventScroll: true });
+    kies(s);
     sv.setPointerCapture(ev.pointerId);
     sleep = { s, id: ev.pointerId, x: ev.clientX, y: ev.clientY, weg: false, op: ev.pointerType === "mouse" ? 0 : 46 }; // bo die vinger, sodat ’n mens kan sien
   }
   sv.addEventListener("pointermove", (ev) => {
     if (!sleep || ev.pointerId !== sleep.id || (!sleep.weg && Math.hypot(ev.clientX - sleep.x, ev.clientY - sleep.y) < 7)) return;
-    if (!sleep.weg) { sleep.weg = true; plan.los.append(sleep.s.e); }
+    if (!sleep.weg) { sleep.weg = true; plan.los.append(sleep.s.e); plan.draaier.style.display = "none"; }
     const p = punt(ev);
     plaas(sleep.s, p.x, p.y - sleep.op, 1);
   });
@@ -134,8 +161,9 @@ export function bord({ T, wrak, bronne }) {
     else if (!weg) draai(s);
     else if (!pas(s)) {
       const mis = Math.hypot(s.x - C, s.y - C) < R && Math.hypot(s.x - s.cx, s.y - s.cy) > 75; // amper reg, of terug op die sand, kos niks
+      const opGips = plan.weg && Math.hypot(s.x - plan.weg.cx, s.y - plan.weg.cy) < plan.weg.s; // daar pas niks nie, en dit kos ook niks
       tuis(s, true);
-      if (mis) golf(W.mis);
+      if (opGips) { sê.textContent = W.gips; klank.kraak(); } else if (mis) golf(W.mis);
     }
   }
   sv.addEventListener("pointerup", los);
@@ -145,11 +173,13 @@ export function bord({ T, wrak, bronne }) {
     if (!VLAKKE[vlak].draai) { sê.textContent = W.sleep; return; }
     s.h += 90;
     plaas(s, s.x, s.y, s.g, true);
+    kies(s);
   }
   function pas(s) {
     if (Math.hypot(s.x - s.cx, s.y - s.cy) > (vlak ? 42 : 60)) return false;
     if (s.h % 360) { sê.textContent = W.draai; return false; }
     s.vas = true;
+    kies(null);
     s.e.classList.add("vas");
     s.e.removeAttribute("tabindex");
     s.skadu.remove();
@@ -165,7 +195,9 @@ export function bord({ T, wrak, bronne }) {
     const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
     if (s.vas || klaar || !(k || ev.key === "Enter" || ev.key === " ")) return;
     ev.preventDefault();
+    stopWys();
     if (!k) { draai(s); return; }
+    kies(null);
     const g = ev.shiftKey ? 8 : 26, tussen = (x, m) => Math.max(0, Math.min(m, x));
     plaas(s, tussen(s.x + k[0] * g, plan.vb[2]), tussen(s.y + k[1] * g, plan.vb[3]), 1);
     if (pas(s)) skerwe.find((x) => !x.vas)?.e.focus({ preventScroll: true });
@@ -185,7 +217,7 @@ export function bord({ T, wrak, bronne }) {
 
   function wysEinde(verloor) {
     const heel = vorm("svg", { viewBox: "0 0 520 520", "aria-hidden": "true", class: "heelbord" });
-    heel.innerHTML = `<circle class="agter" cx="${C}" cy="${C}" r="${R + 4}"/>${verloor ? '<use href="#bordprent" opacity=".25"/>' : ""}${skerwe.map((s, i) => (!s.vas ? "" : `<g clip-path="url(#skerf${i})"><use href="#bordprent"/></g><path class="breuk" d="${s.d}"/>`)).join("")}`;
+    heel.innerHTML = `<circle class="agter" cx="${C}" cy="${C}" r="${R + 4}"/>${plan.weg && !verloor ? `<path class="gipsheel" d="${plan.weg.d}"/>` : ""}${verloor ? '<use href="#bordprent" opacity=".25"/>' : ""}${skerwe.map((s, i) => (!s.vas ? "" : `<g clip-path="url(#skerf${i})"><use href="#bordprent"/></g><path class="breuk" d="${s.d}"/>`)).join("")}`;
     slot({ veld, vel, W, teks: verloor ? W.verloor : W.einde[vlak], verloor, laaste: vlak === VLAKKE.length - 1, prent: heel, bron: !verloor && wrak.bord[vlak].length ? bronne(wrak.bord[vlak]) : null, verder: () => { vlak += 1; bou(); }, weer: bou });
   }
   new ResizeObserver(() => { if (plan && !sleep && sv.clientWidth) skik(); }).observe(sv);

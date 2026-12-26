@@ -26,7 +26,7 @@ export function mynveer({ T, wrak, bronne }) {
   const W = T.myne;
   let vlak = 0, n = 6, myne = null, oop = new Set(), boeie = new Set(), geraak = new Set(), harte = 0, klaar = true, merk = false, knoppies = [], druk = null, wag = null;
   const pille = VLAKKE.map((_, i) => {
-    const b = vlakpil(i, W.vlakke[i]);
+    const b = vlakpil(i, `${T.graad[i]}: ${W.vlakke[i]}`);
     b.addEventListener("click", () => bou(i));
     return b;
   });

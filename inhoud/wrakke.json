@@ -206,15 +206,19 @@
      "zeepaard"
     ]
    ],
-   "leidrade": [
-    [],
+   "mis": [
+    [
+     "zeepaard",
+     "mass"
+    ],
     [
      "zeepaard"
     ],
     [
      "museum"
     ]
-   ]
+   ],
+   "feiteprent": "leidrade-zeepaard"
   },
   {
    "id": "osprey",

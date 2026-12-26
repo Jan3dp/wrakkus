@@ -1,5 +1,5 @@
 // Die wrak-soektog, soos die ou speletjie met skepe op ruitjiespapier: kies ’n blok (B4), en hoor of dit raak of mis is.
-// Elke mis kos ’n lewe, en ’n hele wrak gee lewens terug. Is die lewens op, wys ons waar die wrakke gelê het.
+// Oop water kos niks, maar tref jy ’n seemyn, kos dit ’n lewe. Niks wys waar die myne is nie. Is die lewens op, wys ons waar alles gelê het.
 // Die reëls self is in js/reels.js.
 import { el, lees, stoor, skildery } from "./gedeel.js";
 import { maakOefening, maakSpel, skommel, VLAKKE } from "./reels.js";
@@ -23,7 +23,7 @@ export function sonar({ T, wrakke, gevind, storie }) {
   const einde = el("div", { class: "spelklaar", hidden: true });
   const vel = el("div", { class: "vel", role: "dialog", "aria-modal": "true", "aria-label": T.spel.title, hidden: true });
   const pille = Object.keys(VLAKKE).map((v, i) => {
-    const b = vlakpil(i, T.vlakke[v].join(", "));
+    const b = vlakpil(i, `${T.graad[i]}: ${T.vlakke[v].join(", ")}`);
     b.addEventListener("click", () => kies(v));
     return b;
   });
@@ -40,7 +40,7 @@ export function sonar({ T, wrakke, gevind, storie }) {
   function kies(v) {
     stoor("geleer", "ja");
     if (!spelle[v] || spelle[v].verloor()) nuut(v);
-    begin(v, spelle[v], vul(T.hoe, { n: spelle[v].terug }));
+    begin(v, spelle[v], T.hoe);
     Object.keys(VLAKKE).forEach((x, i) => pille[i].setAttribute("aria-pressed", String(x === v)));
     wysEinde();
   }
@@ -59,7 +59,7 @@ export function sonar({ T, wrakke, gevind, storie }) {
     wysHoe.hidden = false;
     stelIkoon(wysHoe, v === "leer" ? "speel" : "vraag", v === "leer" ? T.leerskip : T.leerweer);
     if (v === "leer") hoe.textContent = wat;
-    else hoe.replaceChildren(el("span", { class: "sr", text: wat }), el("span", { class: "sleutel", "aria-hidden": "true" }, ikoon("mis"), "−1", ikoon("hart")), el("span", { class: "sleutel", "aria-hidden": "true" }, ikoon("skip"), `+${s.terug}`, ikoon("hart")));
+    else hoe.replaceChildren(el("span", { class: "sr", text: wat }), el("span", { class: "sleutel", "aria-hidden": "true" }, ikoon("myn"), "−1", ikoon("hart")));
     sê.textContent = "";
     bou();
     verf();
@@ -107,9 +107,18 @@ export function sonar({ T, wrakke, gevind, storie }) {
     bord.append(v);
   }
 
+  function wysMyn(b, s) {
+    b.className = `blok oop seemyn${spel.geraak.has(s) ? " geraak" : ""}`;
+    b.replaceChildren(ikoon("myn"));
+    b.setAttribute("aria-label", `${naam(s)}, ${T.selmyn}`);
+  }
+  /** Aan die einde: wys ook die myne wat niemand gekry het nie. */
+  const wysMyne = () => knoppies.forEach((b, s) => { if (spel.isMyn(s)) wysMyn(b, s); });
+
   function verf() {
     knoppies.forEach((b, s) => {
       if (!spel.oop.has(s)) { b.setAttribute("aria-label", `${naam(s)}, ${T.toe}`); return; }
+      if (spel.isMyn(s)) { wysMyn(b, s); return; }
       const i = spel.by(s);
       b.className = `blok oop ${i < 0 ? "mis" : spel.heel(spel.wrakke[i]) ? "heel" : "raak"}`;
       b.setAttribute("aria-label", `${naam(s)}, ${i < 0 ? T.selleeg : T.selwrak}`);
@@ -158,7 +167,7 @@ export function sonar({ T, wrakke, gevind, storie }) {
   function antwoord(s) {
     const uit = spel.soek(s);
     verf();
-    if (uit.heel) { klank.brander(); wysWrak(uit.wrak, true); } else if (uit.wrak >= 0) klank.kraak(); else klank.plas();
+    if (uit.heel) { klank.brander(); wysWrak(uit.wrak, true); } else if (uit.myn) klank.brander(); else if (uit.wrak >= 0) klank.kraak(); else klank.plas();
     if (vlak === "leer") {
       if (!uit.heel) { wysTeiken(); knoppies[teiken()].focus({ preventScroll: true }); return; }
       hoe.textContent = T.leerklaar;
@@ -172,20 +181,23 @@ export function sonar({ T, wrakke, gevind, storie }) {
     }
     if (uit.heel) {
       gevind(spel.name[uit.wrak].id);
-      sê.textContent = vul(T.gevind, { n: spel.terug });
+      sê.textContent = T.gevind;
+      if (spel.klaar()) wysMyne();
       besig = true;
       wag = setTimeout(() => { besig = false; wysVel(spel.name[uit.wrak], knoppies[s]); }, 900);
       return;
     }
-    sê.textContent = `${naam(s)}: ${uit.wrak >= 0 ? T.raak : T.leeg}`;
+    sê.textContent = `${naam(s)}: ${uit.myn ? T.myn : uit.wrak >= 0 ? T.raak : T.leeg}`;
+    if (uit.myn) knoppies[s].classList.add("pieng");
     if (!spel.verloor()) return;
     sê.textContent = T.op;
+    wysMyne();
     spel.wrakke.forEach((w, i) => { if (!spel.heel(w)) wysWrak(i, "gemis"); });
     besig = true;
     wag = setTimeout(() => {
       besig = false;
       slot({ veld: speelveld, vel, W: { ...T.spel, probeer: T.bord.probeer }, teks: T.verloor, verloor: true, laaste: true, bron: null,
-        prent: skildery("tuis"), weer: () => { vel.hidden = true; speelveld.inert = false; nuut(vlak); kies(vlak); } });
+        prent: skildery("myne-helmspey"), weer: () => { vel.hidden = true; speelveld.inert = false; nuut(vlak); kies(vlak); } });
     }, 2600);
   }
 

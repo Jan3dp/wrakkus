@@ -33,12 +33,27 @@ function rat(n, k, klas = "") {
   return { e: vorm("g", { class: `rat ${klas}` }, draai, vorm("circle", { class: "naaf", r: naaf }), Object.assign(vorm("text", { "text-anchor": "middle", y: naaf * 0.38, "font-size": naaf * 1.12 }), { textContent: n })), draai };
 }
 
+const MERK = 5; // die meter loop van 0 tot 5 draaie
+const meterhoek = (n) => ((Math.min(MERK + 0.4, n) / MERK) * 270 - 135) * (Math.PI / 180);
+/** Die spoedmeter: hoeveel keer die skroef vir elke draai van die enjin draai. Die pers stuk is die doel. wys(n) stel die wyser. */
+function meter(doel) {
+  const punt = (r, h) => `${(r * Math.sin(h)).toFixed(1)} ${(-r * Math.cos(h)).toFixed(1)}`;
+  const boog = (r, a, b) => `M${punt(r, meterhoek(a))}A${r} ${r} 0 0 1 ${punt(r, meterhoek(b))}`;
+  const wyser = vorm("path", { class: "wyser", d: "M-5 12L0 -78L5 12Z" });
+  const e = vorm("g", { class: "meter" }, vorm("circle", { class: "meterring", r: 100 }), vorm("circle", { class: "metergesig", r: 86 }), vorm("path", { class: "meterdoel", d: boog(74, doel - 0.36, doel + 0.36) }),
+    ...Array.from({ length: MERK + 1 }, (_, i) => Object.assign(vorm("text", { class: i === doel ? "doelgetal" : "", "text-anchor": "middle", x: 46 * Math.sin(meterhoek(i)), y: 9 - 46 * Math.cos(meterhoek(i)) }), { textContent: i })),
+    wyser, vorm("circle", { class: "wyserpen", r: 10 }));
+  const wys = (n) => wyser.setAttribute("transform", `rotate(${((meterhoek(n) * 180) / Math.PI).toFixed(1)})`);
+  wys(0);
+  return { e, wys };
+}
+
 /** wrak.ratte: die bronne by elke vlak se slotsin. bronne(lys): ’n element met die skakels. */
 export function ingenieur({ T, wrak, bronne }) {
   const W = T.ratte;
-  let vlak = 0, L = null, asse = [], kis = [], gekies = null, oor = 0, besig = false, wag = null, loop = 0, plan = null, vorige = [-1, -1, -1], sleep = null, hoeke = [];
+  let vlak = 0, L = null, asse = [], kis = [], gekies = null, oor = 0, besig = false, wag = null, loop = 0, plan = null, vorige = [-1, -1, -1], sleep = null, hoeke = [], gehaal = 0;
   const pille = W.vlakke.map((naam, i) => {
-    const b = vlakpil(i, naam);
+    const b = vlakpil(i, `${T.graad[i]}: ${naam}`);
     b.addEventListener("click", () => bou(i));
     return b;
   });
@@ -48,7 +63,8 @@ export function ingenieur({ T, wrak, bronne }) {
   const stoom = ikoonknop("stoom", W.toets, "groot stoom");
   const telbord = kanse(W.kanse, "stoom");
   const vel = maakVel();
-  const veld = el("div", { class: "bordspel kanonspel ratspel" }, el("div", { class: "vlakke", role: "group", "aria-label": T.vlak }, ...pille), sv, telbord.e, el("div", { class: "bordvoet" }, sê, lade, stoom));
+  const opdrag = el("div", { class: "opdrag", hidden: true }); // die doel, groot, voordat ’n mens begin
+  const veld = el("div", { class: "bordspel kanonspel ratspel" }, el("div", { class: "vlakke", role: "group", "aria-label": T.vlak }, ...pille), sv, opdrag, telbord.e, el("div", { class: "bordvoet" }, sê, lade, stoom));
 
   /** Waar die asse staan: in ’n sagte sigsag, so groot as wat die toneel toelaat. */
   function skik() {
@@ -65,7 +81,8 @@ export function ingenieur({ T, wrak, bronne }) {
     const k = Math.min((B - 14 - regs) / (x1 - x0), (H - bo - onder) / (y1 - y0), 9);
     const mx = (B - regs + 6) / 2 - (k * (x0 + x1)) / 2, my = bo + (H - bo - onder) / 2 - (k * (y0 + y1)) / 2;
     asse.forEach((a, i) => { a.x = mx + P[i][0] * k; a.y = my + P[i][1] * k; });
-    plan = { B, H, k, skroef: smal ? [B - water - 14, H - water - 8] : [B - water - 14, H / 2], water, smal };
+    const mr = smal ? water : Math.min(water, (H - 2 * water - 44) / 2); // die meter staan langs die skroef, of bo hom
+    plan = { B, H, k, skroef: smal ? [B - water - 14, H - water - 8] : [B - water - 14, L.doel ? H - water - 8 : H / 2], water, smal, meter: smal ? [mr + 14, H - mr - 8, mr] : [B - water - 14, mr + 10, mr] };
     sv.setAttribute("viewBox", `0 0 ${B} ${H.toFixed(0)}`);
     teken();
   }
@@ -97,7 +114,12 @@ export function ingenieur({ T, wrak, bronne }) {
       ...asse.map((a) => a.g),
       Object.assign(vorm("text", { class: "naamplaat", x: Math.max(8, asse[0].x - 30), y: Math.min(H - 8, asse[0].y + ((asse[0].n || 12) + 3) * k + 12) }), { textContent: W.enjin }),
       Object.assign(vorm("text", { class: "naamplaat", x: sx, y: sy - s - 7, "text-anchor": "middle" }), { textContent: W.skroef }));
-    if (L.doel) sv.append(Object.assign(vorm("text", { class: "doel", x: B - 10, y: 29, "text-anchor": "end" }), { textContent: vul(W.doel, { n: L.doel }) }));
+    if (L.doel) {
+      const [x, y, r] = plan.meter;
+      plan.wyser = meter(L.doel);
+      plan.wyser.wys(gehaal); // hier het jy laas gekom
+      sv.append(vorm("g", { transform: `translate(${x} ${y}) scale(${r / 100})` }, plan.wyser.e));
+    }
     fases();
     draai(0);
   }
@@ -200,6 +222,31 @@ export function ingenieur({ T, wrak, bronne }) {
   veld.addEventListener("pointerup", los);
   veld.addEventListener("pointercancel", los);
 
+  /** Wys die doel groot: een draai van die enjin moet soveel draaie van die skroef gee. */
+  function wysOpdrag() {
+    const n = L.doel, m = vorm("svg", { viewBox: "-104 -104 208 208", "aria-hidden": "true" }), M = meter(n);
+    m.append(M.e);
+    const skets = vorm("svg", { viewBox: "0 0 300 90", "aria-hidden": "true", class: "opdragskets" });
+    const g = rat(12, 3.1, "yster"), blad = vorm("g", {}, ...[0, 120, 240].map((d) => vorm("path", { class: "blad", d: "M0 0Q-17 -17 -4 -32Q15 -25 0 0Z", transform: `rotate(${d})` })), vorm("circle", { class: "naaf", r: 6 }));
+    g.e.querySelector("text").remove();
+    skets.append(vorm("g", { transform: "translate(45 45)" }, g.e), Object.assign(vorm("text", { x: 96, y: 56 }), { textContent: "×1" }), Object.assign(vorm("text", { x: 137, y: 56 }), { textContent: "→" }), vorm("g", { transform: "translate(212 45)" }, vorm("circle", { class: "patrys", r: 38 }), blad), Object.assign(vorm("text", { class: "doelgetal", x: 256, y: 56 }), { textContent: `×${n}` }));
+    const reg = ikoonknop("speel", W.begin, "groot");
+    reg.addEventListener("click", () => { opdrag.hidden = true; veld.classList.remove("wag"); lade.querySelector("button")?.focus({ preventScroll: true }); });
+    opdrag.replaceChildren(m, el("p", { text: vul(W.opdrag, { n }) }), skets, reg);
+    opdrag.hidden = false;
+    veld.classList.add("wag");
+    M.wys(n);
+    const t0 = performance.now(), leef = (nou) => { // die skroef draai n keer vir elke draai van die enjin
+      if (opdrag.hidden || !opdrag.isConnected || !opdrag.contains(m)) return;
+      const h = ((nou - t0) / 1000) * 80;
+      g.draai.setAttribute("transform", `rotate(${h.toFixed(1)})`);
+      blad.setAttribute("transform", `rotate(${(h * n).toFixed(1)})`);
+      if (opdrag.clientWidth) requestAnimationFrame(leef);
+    };
+    if (!stil.matches) requestAnimationFrame(leef);
+    reg.focus({ preventScroll: true });
+  }
+
   function toets() {
     if (besig || asse.some((a) => !a.n)) return;
     besig = true;
@@ -215,6 +262,7 @@ export function ingenieur({ T, wrak, bronne }) {
     const beweeg = (nou) => {
       const s = Math.min(duur, nou - t0) / 1000;
       if (plan === P && (heel || pas(saam) < 0)) draai(Math.max(0, s - 0.15) * spoed / Math.max(1, keer / 1.6), saam);
+      if (L.doel && plan === P) { gehaal = heel ? keer * Math.min(1, s / 1.1) : 0; P.wyser.wys(gehaal); }
       if (nou - t0 < duur) { loop = requestAnimationFrame(beweeg); return; }
       if (wen) { klank.brander(); wysEinde(false); return; }
       sê.textContent = fout;
@@ -234,6 +282,7 @@ export function ingenieur({ T, wrak, bronne }) {
     veld.inert = false;
     besig = false;
     gekies = null;
+    gehaal = 0;
     oor = KANSE;
     telbord.wys(oor);
     const keuse = skommel(LEGKAARTE[v].map((_, i) => i)).find((i) => i !== vorige[v]); // nie twee keer agtermekaar dieselfde nie
@@ -245,6 +294,9 @@ export function ingenieur({ T, wrak, bronne }) {
     sê.textContent = L.doel ? vul(W.hoedoel, { n: L.doel }) : W.hoe;
     wysKis();
     skik();
+    opdrag.hidden = true;
+    veld.classList.remove("wag");
+    if (L.doel) wysOpdrag();
   }
   function wysEinde(verloor) {
     slot({ veld, vel, W, teks: verloor ? W.verloor[vlak === 2 ? 1 : 0] : W.einde[vlak], verloor, laaste: vlak === LEGKAARTE.length - 1,

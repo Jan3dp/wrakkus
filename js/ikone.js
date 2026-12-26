@@ -19,6 +19,11 @@ const PRENTE = {
   mis: '<circle cx="12" cy="12" r="7" fill="#fff" stroke="#35566a" stroke-width="2.500"/>',
   myn: '<circle cx="12" cy="12" r="6.800" fill="currentColor"/>' + lyn("M12 2v20M2 12h20M5 5l14 14M19 5 5 19", 2.2) + '<circle cx="9.800" cy="9.800" r="1.700" fill="#fff"/>',
   vlag: lyn("M6.500 21.500V3.500", 2.4) + vol("M7.500 3.500 20 8 7.500 12.500z") + lyn("M3 21.500h7.500", 2.4),
+  klank: vol("M3 9h4.500L13 4.500v15L7.500 15H3z") + lyn("M16 9q2.500 3 0 6M18.800 6.500q4.500 5.500 0 11", 2.2),
+  stil: vol("M3 9h4.500L13 4.500v15L7.500 15H3z") + lyn("M16.500 9.500l5 5M21.500 9.500l-5 5", 2.2),
+  draai: lyn("M4.500 12a7.500 7.500 0 0 1 13-5M18.500 2.800v5h-5M19.500 12a7.500 7.500 0 0 1-13 5M5.500 21.200v-5h5", 2.600),
+  ster: vol("M12 2.500l2.900 6.300 6.900.800-5.100 4.700 1.400 6.800L12 17.700l-6.100 3.400 1.400-6.800L2.200 9.600l6.900-.800z"),
+  leester: lyn("M12 3.500l2.600 5.600 6.100.700-4.500 4.200 1.200 6L12 17l-5.400 3 1.200-6L3.300 9.800l6.100-.700z", 1.500),
   skip: vol("M2.500 13.500h19L18.500 20h-13zM11 3v9H4.800zM13 5.500l5.500 6.500H13z"),
 };
 
@@ -34,5 +39,7 @@ export function stelIkoon(knop, prent, naam) {
   knop.setAttribute("aria-label", naam);
   knop.title = naam;
 }
-/** Vlakke is net 1, 2 en 3; die woord bly vir ’n skermleser. */
-export const vlakpil = (i, naam) => el("button", { class: "pil", type: "button", "aria-label": naam, title: naam, text: String(i + 1) });
+/** Een, twee of drie sterre wys hoe moeilik ’n vlak is, oral dieselfde. Die woorde bly vir ’n skermleser. */
+export function vlakpil(i, naam) {
+  return el("button", { class: "pil", type: "button", "aria-label": naam, title: naam }, ...[0, 1, 2].map((k) => ikoon(k <= i ? "ster" : "leester")));
+}

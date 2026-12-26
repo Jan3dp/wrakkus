@@ -2,14 +2,14 @@
  "_naam": "Afrikaans",
  "_nota": "",
  "naam": "Wrakkus",
- "onder": "Skepe wat nooit verby hierdie kus gekom het nie. Duik af en soek hulle.",
+ "onder": "Ware stories van skepe wat nooit verby hierdie kus gekom het nie.",
  "proef": "Proefweergawe. Dit is nie ’n amptelike museumwebwerf nie, en kenners moet die feite nog nagaan.",
  "taalkies": "Taal",
  "klank": "Klank",
- "tuis": "Al die skepe",
+ "tuis": "Al die stories",
  "spel": {
   "title": "Soek die wrakke",
-  "text": "Kies ’n blok, soos B4. Raak of mis? Vind die hele vloot voordat jou lewens op is.",
+  "text": "Kies ’n blok, soos B4. Vind die hele vloot, maar pasop vir seemyne.",
   "begin": "Begin soek",
   "resume": "Soek verder",
   "again": "Soek weer",
@@ -18,7 +18,8 @@
  },
  "leer": [
   "Tik die blok.",
-  "Wit is mis: 1 lewe minder.",
+  "Wit is mis. Dit kos niks.",
+  "’n Seemyn kos ’n lewe!",
   "Rooi is raak! Soek langsaan."
  ],
  "leerklaar": "Jy het die hele skip gekry. Nou weet jy hoe dit werk!",
@@ -40,20 +41,17 @@
    "Groot see"
   ]
  },
- "hoe": "Elke mis kos ’n lewe. ’n Hele wrak gee jou {n} lewens terug. Wrakke raak nooit aan mekaar nie.",
+ "hoe": "Oop water kos niks. ’n Seemyn kos ’n lewe. Wrakke raak nooit aan mekaar nie.",
  "lewens": "Lewens: {n}",
  "op": "Daar was hulle!",
  "verloor": [
-  "Die see hou sy geheime",
-  "Jou lewens is op. Wenk: soek eers oral rond, nie blok langs blok nie. Kry jy een raak, soek dan reg langs hom."
+  "Die myne wen",
+  "Jou lewens is op. Wrakke raak nooit aan mekaar nie, en kry jy een raak, soek dan reg langs hom. So waag jy minder blokke."
  ],
- "speletjies": [
-  "Nog speletjies",
-  "Elkeen hoort by ’n ware storie en het sy eie kenteken."
- ],
+ "speletjies": "Elke speletjie hoort by ’n ware storie. Wen hom, en jy kry die skip se kenteken.",
  "leeg": "Mis!",
  "raak": "Raak!",
- "gevind": "Hele wrak! +{n}",
+ "gevind": "Hele wrak!",
  "verder": "Soek verder",
  "lees": "Lees die storie",
  "klaar": "Jy het almal gevind!",
@@ -65,18 +63,9 @@
  "toe": "nog nie gesoek nie",
  "selleeg": "leeg",
  "selwrak": "wrak",
- "nuweplek": "Die wrakke lê elke keer op ’n nuwe plek. Dit is ’n speelbord, nie ’n regte kaart nie.",
- "groepe": {
-  "museum": [
-   "In die museum",
-   "Iets van hierdie skepe kan jy in die skeepswrakmuseum op St Francisbaai sien."
-  ],
-  "kus": [
-   "Langs die kus",
-   "Hierdie skepe het ook hier naby vergaan."
-  ]
- },
- "merk": "Gevind",
+ "selmyn": "seemyn",
+ "myn": "’n Myn!",
+ "nuweplek": "Alles lê elke keer op ’n nuwe plek. Dit is ’n speelbord, nie ’n kaart nie. Regte seemyne is in die Tweede Wêreldoorlog by Kaapstad en Kaap Agulhas gelê.",
  "storie": "Die storie",
  "feite": "Die ware feite",
  "bron": "Bron:",
@@ -106,7 +95,7 @@
   "vlak": "{n} skerwe",
   "help": "Help my (1 kans)",
   "hoe": "Sleep die skerwe.",
-  "hoedraai": "Tik om te draai. Sleep dan.",
+  "hoedraai": "Een stuk (✕) is vir altyd weg. Tik om te draai.",
   "sleep": "Sleep hom na die bord.",
   "draai": "Amper! Tik om te draai.",
   "nog": "Pas! Nog {n}.",
@@ -117,7 +106,7 @@
   "einde": [
    [
     "Jy het hom heel gemaak!",
-    "Hierdie bord het ons self geteken. Regte blou en wit skerwe van die skip lê in die museum."
+    "Hierdie bord is met KI geskilder. Regte blou en wit skerwe van die skip lê in die museum."
    ],
    [
     "Heelpad van China af",
@@ -134,11 +123,13 @@
   "verloor": [
    "Die see was eerste",
    "Die water het die ander skerwe weggespoel. Kyk mooi na die lyne en die rand van elke skerf, en probeer weer."
-  ]
+  ],
+  "gips": "Daardie stuk is vir altyd weg.",
+  "hoetik": "Tik ’n skerf om hom te draai."
  },
  "kanon": {
   "title": "Tref die teiken",
-  "text": "Rig die kanon van die Osprey op teikens in die see. Niemand is op die teikens nie.",
+  "text": "Rig die kanon van die Osprey op teikens wat in die see dryf. Niemand is op die teikens nie.",
   "begin": "Begin skiet",
   "resume": "Skiet verder",
   "again": "Skiet weer",
@@ -146,16 +137,17 @@
   "close": "Maak toe",
   "vlakke": [
    "Stil see",
-   "Sonder hulp",
+   "Die teikens dryf",
    "Hoë golwe"
   ],
-  "loop": "Lig die loop",
   "skiet": "Skiet!",
-  "hoe": "Mik en skiet.",
-  "hoewieg": "Skiet as die skip reg lê.",
+  "hoe": [
+   "Sleep die ring en skiet.",
+   "Skiet voor die teiken.",
+   "Wag vir die golf."
+  ],
   "kort": "Te kort! Hoër.",
   "ver": "Te ver! Laer.",
-  "wieg": "Amper! Wag vir die golf.",
   "raak": "Raak!",
   "meer": "Volgende vlak",
   "einde": [
@@ -164,8 +156,8 @@
     "As jy die loop lig, vlieg die koeël verder. Regte kanonne soos hierdie se loop kon net omtrent 15 grade op."
    ],
    [
-    "Jou foute het jou gehelp",
-    "Elke skoot wat mis was, het jou iets gewys. ’n Kanon soos die Osprey s’n kon ’n koeël van 31 kilogram meer as 3 kilometer ver skiet."
+    "Mik waar hy gaan wees",
+    "Die teiken dryf verder terwyl die koeël vlieg. ’n Kanon soos die Osprey s’n kon ’n koeël van 31 kilogram meer as 3 kilometer ver skiet."
    ],
    [
     "Jy het vir die golf gewag",
@@ -176,71 +168,56 @@
   "kanse": "Koeëls oor: {n}",
   "verloor": [
    "Jou koeëls is op",
-   "Daar dryf nog teikens in die see. Kyk waar elke skoot val, en skuif die loop net ’n bietjie op ’n slag."
-  ]
- },
- "leidrade": {
-  "title": "Die speurder se kers",
-  "text": "Wat het met die Zeepaard gebeur? Sit die leidrade in volgorde voordat jou kers uitbrand.",
-  "begin": "Begin speur",
-  "resume": "Speur verder",
-  "again": "Speur weer",
-  "meer": "Volgende saak",
-  "vlakke": [
-   "4 leidrade",
-   "6 leidrade",
-   "Waar of vals?"
+   "Daar dryf nog teikens in die see. Kyk watter kant toe elkeen dryf, skiet voor hom, en wag tot die golf die ring reg lig."
   ],
-  "hoe": "Wat was eerste?",
-  "hoevals": "Twee is vals! Wat was eerste?",
-  "gebeur": {
-   "mis": "Dik mis",
-   "rif": "Skip tref rif",
-   "kers": "Kers val om",
-   "boot": "Eerste boot land",
-   "almal": "Almal kom aan land",
-   "boere": "Boere help",
-   "verkoop": "Wrak word verkoop",
-   "brand": "Hele skip brand af",
-   "son": "Son skyn oor die rif"
-  },
-  "nognie": {
-   "mis": "Wat was voor die rif?",
-   "rif": "Mis en land. Wat volg?",
-   "kers": "Dit is nog nag.",
-   "boot": "Eers kom die son op.",
-   "almal": "Wie is nog op die skip?",
-   "boere": "Wie help op die strand?",
-   "verkoop": "Wat word van die wrak?"
-  },
-  "vals": {
-   "brand": "Nee! Die wrak is later verkoop.",
-   "son": "Nee! Dit was aand, met mis."
-  },
-  "reg": "Reg! Nog {n}.",
-  "klaar": "Saak opgelos!",
+  "sleutels": "Draai die kanon met die pyltjies en skiet met spasie.",
+  "agter": "Agter hom! Mik voor hom.",
+  "voor": "Te ver voor hom!"
+ },
+ "mis": {
+  "title": "Deur die mis",
+  "text": "Jy stuur die Zeepaard. Kry jy haar tussen die rotse deur?",
+  "begin": "Begin vaar",
+  "resume": "Vaar verder",
+  "again": "Vaar weer",
+  "meer": "Dikker mis",
+  "vlakke": [
+   "Skemer",
+   "Nag",
+   "Nag en stroom"
+  ],
+  "hoe": [
+   "Skuif jou vinger. Mis die rotse!",
+   "Gryp die lanterns vir meer lig.",
+   "Pasop, die see trek jou skeef!"
+  ],
+  "raak": "Rots! Pasop.",
+  "vas": "Sy sit vas!",
+  "lig": "Meer lig!",
+  "oop": "Die oop see!",
+  "sleutels": "Stuur met jou vinger, die muis of die pyltjies links en regs.",
+  "kanse": "Harte oor: {n}",
   "einde": [
    [
-    "Eers dit, dan dat",
-    "’n Speurder soek nie net leidrade nie. Hy vra ook wat eerste gebeur het."
+    "Veilig verby!",
+    "Op 29 Maart 1823 het niemand op die regte Zeepaard die land in die mis gesien nie. Sy het ’n rif by Sardiniëbaai getref."
    ],
    [
     "Die kers was onskuldig",
-    "Die skip het al op die rif gesit toe die kers omval. Die kers het haar nie laat vergaan nie."
+    "Op die regte skip het ’n kers in die nag omgeval. Maar toe het sy al klaar op die rif gesit. Die kers het haar nie laat vergaan nie."
    ],
    [
-    "Jy het die vals stories gevang",
-    "’n Kandelaar van die skip is in die museum. Niemand weet of dit die kers se kandelaar was nie. Nie elke saak kry ’n antwoord nie."
+    "Jy het dit reggekry!",
+    "Die regte Zeepaard kon nie. ’n Kandelaar van haar is vandag in die museum."
    ]
   ],
   "verloor": [
-   "Jou kers is uit",
-   "Nou is dit te donker om te speur. Soek leidrade in die prente: Is dit dag of nag? Wie is nog op die skip?"
+   "Die rif wen",
+   "Die regte Zeepaard het ook in die mis ’n rif getref. Kyk na die rand van die lig, en draai vroeg."
   ],
   "back": "Terug na die storie",
   "close": "Maak toe",
-  "probeer": "Probeer weer",
-  "kanse": "Kanse oor: {n}"
+  "probeer": "Probeer weer"
  },
  "ratte": {
   "title": "Laat die skroef draai",
@@ -260,8 +237,8 @@
   "haalaf": "Haal die rat met {n} tande af",
   "enjin": "Enjin",
   "skroef": "Skroef",
-  "doel": "Skroef × {n}",
   "hoe": "Sit ’n rat in.",
+  "opdrag": "Een draai van die enjin moet die skroef {n} keer draai.",
   "hoedoel": "Laat die skroef {n} keer draai.",
   "waar": "Waar?",
   "kies": "Kies eers ’n rat.",
@@ -491,8 +468,8 @@
     "Die wrak is op 16 Mei 1823 verkoop. Die koper het ’n nuwe skip uit die romp gebou."
    ],
    "kenteken": [
-    "Speurder",
-    "Goeie speurders glo nie die eerste storie wat hulle hoor nie. Hulle vra eers: kon dit so gebeur het?"
+    "Stuurman",
+    "’n Goeie stuurman kyk ver vorentoe en draai vroeg."
    ]
   },
   "bosphorus": {
@@ -669,5 +646,21 @@
     "Mynveërs dink voor elke tree. Hulle maak die pad veilig vir mense wat ná hulle kom."
    ]
   }
- }
+ },
+ "graad": [
+  "Maklik",
+  "Medium",
+  "Moeilik"
+ ],
+ "dele": [
+  "Stories",
+  "Speletjies"
+ ],
+ "rak": [
+  "Die boekrak",
+  "Elke boek is ’n ware storie, van die oudste skip na die nuutste."
+ ],
+ "beginhier": "Begin hier",
+ "leesverder": "Lees hierdie een volgende",
+ "gelees": "Gelees"
 }

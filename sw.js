@@ -1,7 +1,7 @@
 // Die hele werf is klein, so alles word met die eerste besoek gebêre en werk dan sonder internet.
 // Ons deel die adres met Ons Helde: raak net aan kasse wat met "skeepswrakke:" begin.
 // Verhoog WEERGAWE as LÊERS verander.
-const VOOR = "skeepswrakke:", WEERGAWE = "0.9", KAS = VOOR + WEERGAWE;
+const VOOR = "skeepswrakke:", WEERGAWE = "0.11", KAS = VOOR + WEERGAWE;
 const LÊERS = [
   "index.html",
   "manifest.webmanifest",
@@ -28,6 +28,7 @@ const LÊERS = [
   "beelde/sand.svg",
   "beelde/water.svg",
   "css/rokkitt.woff2",
+  "css/literata.woff2",
   "css/styl.css",
   "inhoud/tale.json",
   "inhoud/wrakke.json",
@@ -56,20 +57,10 @@ const LÊERS = [
   "ikoon/ikoon-192.png",
   "beelde/kenteken-bosphorus.svg",
   "beelde/kenteken-zeepaard.svg",
-  "beelde/leidraad-almal.svg",
-  "beelde/leidraad-boere.svg",
-  "beelde/leidraad-boot.svg",
-  "beelde/leidraad-brand.svg",
-  "beelde/leidraad-kers.svg",
-  "beelde/leidraad-mis.svg",
-  "beelde/leidraad-rif.svg",
-  "beelde/leidraad-son.svg",
-  "beelde/leidraad-verkoop.svg",
   "beelde/kenteken-helmspey.svg",
   "js/ikone.js",
   "js/myne.js",
   "js/ingenieur.js",
-  "js/speurder.js",
   "beelde/bord-sacramento-klein.webp",
   "beelde/bosphorus-klein.webp",
   "beelde/cape-recife-klein.webp",
@@ -90,7 +81,10 @@ const LÊERS = [
   "beelde/tuis-klein.webp",
   "beelde/wrak-hout-klein.webp",
   "beelde/wrak-yster-klein.webp",
-  "beelde/zeepaard-klein.webp"];
+  "beelde/zeepaard-klein.webp",
+  "beelde/mis-zeepaard-klein.webp",
+  "beelde/rots.webp",
+  "js/mis.js"];
 const WAG = 4000;
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(KAS)

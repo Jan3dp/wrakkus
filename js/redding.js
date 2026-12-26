@@ -31,7 +31,7 @@ export function redding({ T, wrak, bronne }) {
   const W = T.redding;
   let vlak = 0, plan = null, stap = 0, gered = 0, t = 0, trek = false, sedert = 0, terug = false, golf = null, laaste = 0, loop = 0, wag = null, nat = false, klaar = true, oor = 0, misluk = false;
   const pille = VLAKKE.map((_, i) => {
-    const b = vlakpil(i, W.vlakke[i]);
+    const b = vlakpil(i, `${T.graad[i]}: ${W.vlakke[i]}`);
     b.addEventListener("click", () => bou(i));
     return b;
   });

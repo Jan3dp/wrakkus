@@ -2,14 +2,14 @@
  "_naam": "English",
  "_nota": "",
  "naam": "Wreck Coast",
- "onder": "Ships that never got past this coast. Go down and find them.",
+ "onder": "True stories of ships that never got past this coast.",
  "proef": "Trial version. This is not an official museum website, and experts still need to check the facts.",
  "taalkies": "Language",
  "klank": "Sound",
- "tuis": "All the ships",
+ "tuis": "All the stories",
  "spel": {
   "title": "Find the wrecks",
-  "text": "Choose a square, like B4. Hit or miss? Find the whole fleet before your lives run out.",
+  "text": "Choose a square, like B4. Find the whole fleet, but watch out for sea mines.",
   "begin": "Start searching",
   "resume": "Keep searching",
   "again": "Search again",
@@ -18,7 +18,8 @@
  },
  "leer": [
   "Tap the square.",
-  "White is a miss: 1 life less.",
+  "White is a miss. It costs nothing.",
+  "A sea mine costs a life!",
   "Red is a hit! Search next to it."
  ],
  "leerklaar": "You found the whole ship. Now you know how it works!",
@@ -40,20 +41,17 @@
    "Big sea"
   ]
  },
- "hoe": "Every miss costs a life. A whole wreck gives you {n} lives back. Wrecks never touch each other.",
+ "hoe": "Open water costs nothing. A sea mine costs a life. Wrecks never touch each other.",
  "lewens": "Lives: {n}",
  "op": "There they were!",
  "verloor": [
-  "The sea keeps its secrets",
-  "You are out of lives. Tip: search all over first, not square by square. When you get a hit, search right next to it."
+  "The mines win",
+  "You are out of lives. Wrecks never touch each other, and when you get a hit, search right next to it. That way you risk fewer squares."
  ],
- "speletjies": [
-  "More games",
-  "Each one belongs to a true story and has its own badge."
- ],
+ "speletjies": "Every game belongs to a true story. Win it and you earn the ship’s badge.",
  "leeg": "Miss!",
  "raak": "Hit!",
- "gevind": "Whole wreck! +{n}",
+ "gevind": "Whole wreck!",
  "verder": "Keep searching",
  "lees": "Read the story",
  "klaar": "You found them all!",
@@ -65,18 +63,9 @@
  "toe": "not searched",
  "selleeg": "empty",
  "selwrak": "wreck",
- "nuweplek": "The wrecks lie in a new place every time. This is a game board, not a real map.",
- "groepe": {
-  "museum": [
-   "In the museum",
-   "You can see something from each of these ships in the shipwreck museum in St Francis Bay."
-  ],
-  "kus": [
-   "Along the coast",
-   "These ships were wrecked near here too."
-  ]
- },
- "merk": "Found",
+ "selmyn": "sea mine",
+ "myn": "A mine!",
+ "nuweplek": "Everything lies in a new place every time. This is a game board, not a map. Real sea mines were laid near Cape Town and Cape Agulhas in the Second World War.",
  "storie": "The story",
  "feite": "The true facts",
  "bron": "Source:",
@@ -106,7 +95,7 @@
   "vlak": "{n} pieces",
   "help": "Help me (1 chance)",
   "hoe": "Drag the pieces.",
-  "hoedraai": "Tap to turn. Then drag.",
+  "hoedraai": "One piece (✕) is gone for ever. Tap to turn.",
   "sleep": "Drag it to the plate.",
   "draai": "Almost! Tap to turn.",
   "nog": "It fits! {n} to go.",
@@ -117,7 +106,7 @@
   "einde": [
    [
     "You put it back together!",
-    "We drew this plate ourselves. Real blue and white pieces from the ship lie in the museum."
+    "This plate was painted with AI. Real blue and white pieces from the ship lie in the museum."
    ],
    [
     "All the way from China",
@@ -134,11 +123,13 @@
   "verloor": [
    "The sea got there first",
    "The water washed the other pieces away. Look closely at the lines and the edge of each piece, and try again."
-  ]
+  ],
+  "gips": "That piece is gone for ever.",
+  "hoetik": "Tap a piece to turn it."
  },
  "kanon": {
   "title": "Hit the target",
-  "text": "Aim the Osprey’s gun at targets in the sea. Nobody is on the targets.",
+  "text": "Aim the Osprey’s gun at targets that drift in the sea. Nobody is on the targets.",
   "begin": "Start",
   "resume": "Keep going",
   "again": "Play again",
@@ -146,16 +137,17 @@
   "close": "Close",
   "vlakke": [
    "Calm sea",
-   "No help",
+   "The targets drift",
    "High waves"
   ],
-  "loop": "Raise the barrel",
   "skiet": "Fire!",
-  "hoe": "Aim and fire.",
-  "hoewieg": "Fire when the ship is level.",
+  "hoe": [
+   "Drag the ring and fire.",
+   "Fire ahead of the target.",
+   "Wait for the wave."
+  ],
   "kort": "Too short! Higher.",
   "ver": "Too far! Lower.",
-  "wieg": "Almost! Wait for the wave.",
   "raak": "Hit!",
   "meer": "Next level",
   "einde": [
@@ -164,8 +156,8 @@
     "When you raise the barrel, the ball flies further. The barrel of a real gun like this could only go up about 15 degrees."
    ],
    [
-    "Your misses helped you",
-    "Every shot that missed showed you something. A gun like the Osprey’s could fire a ball of 31 kilograms more than 3 kilometres."
+    "Aim where it is going to be",
+    "The target drifts on while the ball flies. A gun like the Osprey’s could fire a ball of 31 kilograms more than 3 kilometres."
    ],
    [
     "You waited for the wave",
@@ -176,71 +168,56 @@
   "kanse": "Cannonballs left: {n}",
   "verloor": [
    "You are out of cannonballs",
-   "There are still targets floating in the sea. Watch where each shot lands, and move the barrel just a little at a time."
-  ]
- },
- "leidrade": {
-  "title": "The detective’s candle",
-  "text": "What happened to the Zeepaard? Put the clues in order before your candle burns out.",
-  "begin": "Start the case",
-  "resume": "Keep going",
-  "again": "Investigate again",
-  "meer": "Next case",
-  "vlakke": [
-   "4 clues",
-   "6 clues",
-   "True or false?"
+   "There are still targets floating in the sea. See which way each one drifts, fire ahead of it, and wait until the wave lifts the ring to the right place."
   ],
-  "hoe": "What was first?",
-  "hoevals": "Two are false! What was first?",
-  "gebeur": {
-   "mis": "Thick fog",
-   "rif": "Ship hits reef",
-   "kers": "Candle falls over",
-   "boot": "First boat lands",
-   "almal": "Everyone comes ashore",
-   "boere": "Farmers help",
-   "verkoop": "Wreck is sold",
-   "brand": "Whole ship burns down",
-   "son": "Sun shines on the reef"
-  },
-  "nognie": {
-   "mis": "What came before the reef?",
-   "rif": "Fog and land. What next?",
-   "kers": "It is still night.",
-   "boot": "First the sun comes up.",
-   "almal": "Who is still on the ship?",
-   "boere": "Who helps on the beach?",
-   "verkoop": "What happens to the wreck?"
-  },
-  "vals": {
-   "brand": "No! The wreck was sold later.",
-   "son": "No! It was evening, with fog."
-  },
-  "reg": "Right! {n} to go.",
-  "klaar": "Case solved!",
+  "sleutels": "Turn the gun with the arrow keys and fire with the space bar.",
+  "agter": "Behind it! Aim ahead.",
+  "voor": "Too far ahead!"
+ },
+ "mis": {
+  "title": "Through the fog",
+  "text": "You steer the Zeepaard. Can you get her past the rocks?",
+  "begin": "Set sail",
+  "resume": "Keep sailing",
+  "again": "Sail again",
+  "meer": "Thicker fog",
+  "vlakke": [
+   "Dusk",
+   "Night",
+   "Night and current"
+  ],
+  "hoe": [
+   "Slide your finger. Miss the rocks!",
+   "Grab the lanterns for more light.",
+   "Careful, the sea pulls you sideways!"
+  ],
+  "raak": "Rock! Careful.",
+  "vas": "She is stuck!",
+  "lig": "More light!",
+  "oop": "The open sea!",
+  "sleutels": "Steer with your finger, the mouse or the left and right arrow keys.",
+  "kanse": "Hearts left: {n}",
   "einde": [
    [
-    "First this, then that",
-    "A detective does not only look for clues. A detective also asks what happened first."
+    "Safely past!",
+    "On 29 March 1823 nobody on the real Zeepaard saw the land in the fog. She hit a reef at Sardinia Bay."
    ],
    [
     "The candle was innocent",
-    "The ship was already on the reef when the candle fell over. The candle did not wreck her."
+    "On the real ship a candle fell over in the night. But by then she was already on the reef. The candle did not wreck her."
    ],
    [
-    "You caught the false stories",
-    "A candlestick from the ship is in the museum. Nobody knows whether it held that candle. Not every case gets an answer."
+    "You did it!",
+    "The real Zeepaard could not. A candlestick from her is in the museum today."
    ]
   ],
   "verloor": [
-   "Your candle is out",
-   "Now it is too dark to investigate. Look for clues in the pictures: Is it day or night? Who is still on the ship?"
+   "The reef wins",
+   "The real Zeepaard hit a reef in the fog too. Watch the edge of the light, and turn early."
   ],
   "back": "Back to the story",
   "close": "Close",
-  "probeer": "Try again",
-  "kanse": "Chances left: {n}"
+  "probeer": "Try again"
  },
  "ratte": {
   "title": "Make the propeller turn",
@@ -260,8 +237,8 @@
   "haalaf": "Take off the gear with {n} teeth",
   "enjin": "Engine",
   "skroef": "Propeller",
-  "doel": "Propeller × {n}",
   "hoe": "Put in a gear.",
+  "opdrag": "One turn of the engine must turn the propeller {n} times.",
   "hoedoel": "Make the propeller turn {n} times.",
   "waar": "Where?",
   "kies": "Choose a gear first.",
@@ -491,8 +468,8 @@
     "The wreck was sold on 16 May 1823. The buyer built a new ship from the hull."
    ],
    "kenteken": [
-    "Detective",
-    "Good detectives do not believe the first story they hear. They ask: could it have happened like that?"
+    "Navigator",
+    "A good navigator looks far ahead and turns early."
    ]
   },
   "bosphorus": {
@@ -647,7 +624,7 @@
    ]
   },
   "helmspey": {
-   "kop": "The Helmspey and the minesweepers",
+   "kop": "The Helmspey and the mine­sweepers",
    "kort": "Who keeps ships safe in a war?",
    "storie": [
     "In the Second World War ships carried food and goods along our coast. German submarines, called U-boats, hunted them.",
@@ -669,5 +646,21 @@
     "Minesweepers think before every step. They make the way safe for the people who come after them."
    ]
   }
- }
+ },
+ "graad": [
+  "Easy",
+  "Medium",
+  "Hard"
+ ],
+ "dele": [
+  "Stories",
+  "Games"
+ ],
+ "rak": [
+  "The bookshelf",
+  "Every book is a true story, from the oldest ship to the newest."
+ ],
+ "beginhier": "Start here",
+ "leesverder": "Read this one next",
+ "gelees": "Read"
 }

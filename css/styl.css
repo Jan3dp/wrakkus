@@ -44,6 +44,7 @@ section { margin-top: 2.8rem; }
 .skipnaam { display: block; margin-top: .1rem; color: #40535c; }
 .oor { max-width: 38rem; padding-top: 1.2rem; border-top: 2px solid var(--lyn); }
 .oor p { margin-top: .6rem; }
+:root:not([data-tel]) .telnota { display: none; } /* js/teller.js */
 
 /* Die twee dele: stories en speletjies */
 .dele { flex: 1 0 100%; display: flex; gap: 1.6rem; border-bottom: 1px solid var(--lyn); }

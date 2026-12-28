@@ -33,6 +33,10 @@ Die lêers in hierdie vouer is die webwerf self. Maak ’n repo met die naam `wr
 - `beelde/`: die `.webp`-prente is met ChatGPT gemaak volgens ons eie sketse en opdragte. Elkeen het ’n groot (1200) en ’n `-klein` (600) weergawe. Die kentekens gebruik dieselfde prente, in ’n koperring wat `css/styl.css` teken (`kenteken` in `js/gedeel.js`). Die `ding-*.svg` is ons eie tekeninge. `romp` in `inhoud/wrakke.json` (`hout` of `yster`) kies die wrak onder die see.
 - Verander jy lêers, verhoog `WEERGAWE` in `sw.js`.
 
+## Besoekers tel
+
+`js/teller.js` tel anoniem, met GoatCounter en sonder koekies. Die diens en die kode staan net daar; die diens se adres staan ook in die Content-Security-Policy in `index.html`. Is `KODE` leeg, tel dit niks. Maak die werf een keer met `?tel=nee` oop om jou eie toestel uit te laat (`?tel=ja` sit dit weer aan).
+
 ## Sterre
 
 Die beste vlak wat iemand by ’n speletjie gewen het, is sy sterre: 1, 2 of 3. Dit bly net op die foon self (`skeepswrakke:sterre:<speletjie>`).

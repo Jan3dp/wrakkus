@@ -79,7 +79,7 @@ try {
       el("header", { class: "kop" }, el("h1", { text: t.naam }), el("p", { class: "onder", text: t.onder }), nota()),
       el("ol", { class: "boeke", "aria-label": t.rak[0] }, ...stories.map((w) => el("li", {}, boek(w, klaar)))),
       el("section", { class: "nogskepe", "aria-labelledby": "nogkop" }, el("h2", { id: "nogkop", text: t.nog }), el("ul", {}, ...ander.map((w) => el("li", {}, el("a", { href: `#${w.id}` }, skildery(w.id, null, "240px"), el("b", { text: w.naam ?? t.wrakke[w.id].naam }), el("small", { text: String(w.jaar) })))))),
-      el("section", { class: "oor", "aria-labelledby": "oorkop" }, el("h2", { id: "oorkop", text: t.bronkop }), el("p", { text: t.bronsê }), el("p", { text: t.proef }))];
+      el("section", { class: "oor", "aria-labelledby": "oorkop" }, el("h2", { id: "oorkop", text: t.bronkop }), el("p", { text: t.bronsê }), el("p", { text: t.proef }), el("p", { class: "telnota", text: t.tel }))];
   }
 
   /** Die tweede deel: al die speletjies as kentekens. Elkeen maak in sy eie storie oop, want daar hoort dit. */
